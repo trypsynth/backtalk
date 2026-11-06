@@ -1645,8 +1645,23 @@ public class TalkBackService extends AccessibilityServiceCompat
     return handleOnGestureById(Display.DEFAULT_DISPLAY, gestureId);
   }
 
+  /**
+   * Called with a gesture that Android's own gesture detection found. While Backtalk's gesture
+   * detection is set up, Android sends none, so one arriving means Android dropped Backtalk's
+   * detection. Gestures only Backtalk detects, such as the two-finger rotation, would stop working
+   * until Backtalk restarts, so detection is set up again.
+   */
   @Override
   public boolean onGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
+    if (displayIdToTouchInteractionMonitors.size() != 0) {
+      LogUtils.w(TAG, "Android detected a gesture, setting up gesture detection again");
+      refreshGestureDetection();
+    }
+    return onDetectedGesture(accessibilityGestureEvent);
+  }
+
+  /** Performs a gesture that Android or {@link TouchInteractionMonitor} detected. */
+  boolean onDetectedGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
     if (handleOnGestureById(
         accessibilityGestureEvent.getDisplayId(), accessibilityGestureEvent.getGestureId())) {
       pipeline
@@ -4749,7 +4764,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * Sets up gesture detection again, after Android set up touch handling again and dropped it, as
    * when another accessibility service is turned off.
    */
-  private void refreshGestureDetection() {
+  void refreshGestureDetection() {
     if (isServiceActive() && shouldUseTalkbackGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();

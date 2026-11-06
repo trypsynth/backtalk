@@ -91,10 +91,16 @@ class TouchInteractionMonitorTest {
       earlySwipesUndone++
     }
 
-    override fun onGesture(accessibilityGestureEvent: AccessibilityGestureEvent): Boolean {
+    var gestureDetectionRefreshes = 0
+
+    override fun onDetectedGesture(accessibilityGestureEvent: AccessibilityGestureEvent): Boolean {
       threads.add(Thread.currentThread())
       gestures.add(accessibilityGestureEvent.gestureId)
       return true
+    }
+
+    override fun refreshGestureDetection() {
+      gestureDetectionRefreshes++
     }
 
     override fun onGestureDetectionStarted() {
@@ -315,6 +321,45 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf<Thread>(), reporter.requests)
     assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
     assertEquals(setOf(mainThread), service.threads)
+  }
+
+  /** Lists the monitor as set up on the main display, as TalkBackService.registerGestureDetection() does. */
+  private fun listMonitorInService() {
+    TalkBackService::class.java.getDeclaredField("displayIdToTouchInteractionMonitors").apply {
+      isAccessible = true
+      @Suppress("UNCHECKED_CAST")
+      (get(service) as android.util.SparseArray<TouchInteractionMonitor>).put(
+        Display.DEFAULT_DISPLAY,
+        monitor,
+      )
+    }
+  }
+
+  @Test
+  fun gestureFromAndroidWhileBacktalkDetectsGesturesSetsDetectionUpAgain() {
+    listMonitorInService()
+
+    service.onGesture(
+      AccessibilityGestureEvent(GESTURE_SWIPE_RIGHT, Display.DEFAULT_DISPLAY, listOf())
+    )
+
+    assertEquals(1, service.gestureDetectionRefreshes)
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+  }
+
+  @Test
+  fun gestureBacktalkDetectedLeavesDetectionAsItIs() {
+    listMonitorInService()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 40f, 200f, 0)
+    for (step in 1..6) {
+      touchAt(ACTION_MOVE, 40f + 40f * step, 200f, 15L * step)
+    }
+    touchAt(ACTION_UP, 280f, 200f, 100)
+    runUntil(450)
+
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+    assertEquals(0, service.gestureDetectionRefreshes)
   }
 
   private fun swipeRightWithoutLifting() {
