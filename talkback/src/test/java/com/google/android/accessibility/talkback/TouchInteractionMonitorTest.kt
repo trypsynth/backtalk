@@ -76,6 +76,7 @@ class TouchInteractionMonitorTest {
     val earlySwipes = mutableListOf<Int>()
     val earlySwipesFinished = mutableListOf<Int>()
     var earlySwipesUndone = 0
+    var gestureDetectionRefreshes = 0
 
     override fun canStartSwipeEarly(gestureId: Int) = swipesCanStartEarly
 
@@ -90,8 +91,6 @@ class TouchInteractionMonitorTest {
     override fun undoSwipeEarly() {
       earlySwipesUndone++
     }
-
-    var gestureDetectionRefreshes = 0
 
     override fun onDetectedGesture(accessibilityGestureEvent: AccessibilityGestureEvent): Boolean {
       threads.add(Thread.currentThread())
@@ -323,7 +322,10 @@ class TouchInteractionMonitorTest {
     assertEquals(setOf(mainThread), service.threads)
   }
 
-  /** Lists the monitor as set up on the main display, as TalkBackService.registerGestureDetection() does. */
+  /**
+   * Lists the monitor as set up on the main display, as TalkBackService.registerGestureDetection()
+   * does.
+   */
   private fun listMonitorInService() {
     TalkBackService::class.java.getDeclaredField("displayIdToTouchInteractionMonitors").apply {
       isAccessible = true
@@ -348,13 +350,19 @@ class TouchInteractionMonitorTest {
   }
 
   @Test
+  fun gestureFromAndroidWithoutBacktalkDetectionLeavesDetectionOff() {
+    service.onGesture(
+      AccessibilityGestureEvent(GESTURE_SWIPE_RIGHT, Display.DEFAULT_DISPLAY, listOf())
+    )
+
+    assertEquals(0, service.gestureDetectionRefreshes)
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+  }
+
+  @Test
   fun gestureBacktalkDetectedLeavesDetectionAsItIs() {
     listMonitorInService()
-    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
-    touchAt(ACTION_DOWN, 40f, 200f, 0)
-    for (step in 1..6) {
-      touchAt(ACTION_MOVE, 40f + 40f * step, 200f, 15L * step)
-    }
+    swipeRightWithoutLifting()
     touchAt(ACTION_UP, 280f, 200f, 100)
     runUntil(450)
 

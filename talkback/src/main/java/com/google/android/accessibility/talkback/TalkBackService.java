@@ -94,6 +94,7 @@ import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.UserManagerCompat;
@@ -1652,8 +1653,9 @@ public class TalkBackService extends AccessibilityServiceCompat
    * until Backtalk restarts, so detection is set up again.
    */
   @Override
+  @RequiresApi(Build.VERSION_CODES.R)
   public boolean onGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
-    if (displayIdToTouchInteractionMonitors.size() != 0) {
+    if (displayIdToTouchInteractionMonitors.get(accessibilityGestureEvent.getDisplayId()) != null) {
       LogUtils.w(TAG, "Android detected a gesture, setting up gesture detection again");
       refreshGestureDetection();
     }
@@ -1661,6 +1663,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /** Performs a gesture that Android or {@link TouchInteractionMonitor} detected. */
+  @RequiresApi(Build.VERSION_CODES.R)
   boolean onDetectedGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
     if (handleOnGestureById(
         accessibilityGestureEvent.getDisplayId(), accessibilityGestureEvent.getGestureId())) {
