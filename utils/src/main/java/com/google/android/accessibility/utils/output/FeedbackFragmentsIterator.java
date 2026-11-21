@@ -41,6 +41,29 @@ class FeedbackFragmentsIterator {
   // was paused and resumed, rather than a new one.
   private boolean nextIsContinuation = false;
 
+  @Nullable private volatile NumbersAsDigits.Result numberSpeech;
+  private boolean preparedContinuation;
+
+  /** Prepares only the outgoing copy; the fragment retains original text for resume and history. */
+  @Nullable
+  CharSequence prepareSpeechText(@Nullable CharSequence text) {
+    NumbersAsDigits.Result speech = NumbersAsDigits.process(text);
+    numberSpeech = speech;
+    if (speech != null) {
+      return speech.text;
+    }
+    return preparedContinuation && text != null ? NumbersAsDigits.protect(text) : text;
+  }
+
+  int sourceOffset(int speechOffset) {
+    NumbersAsDigits.Result speech = numberSpeech;
+    return speech == null ? speechOffset : speech.sourceOffset(speechOffset);
+  }
+
+  boolean matchesUtteranceId(String utteranceId) {
+    return TextUtils.equals(utteranceId, feedBackItemUtteranceId);
+  }
+
   public FeedbackFragmentsIterator(
       @NonNull Iterator<FeedbackFragment> currentFragmentIterator, String feedBackItemUtteranceId) {
     this.currentFragmentIterator = currentFragmentIterator;
@@ -56,8 +79,10 @@ class FeedbackFragmentsIterator {
     nextIsContinuation = feedbackFragment != null;
     if (feedbackFragment != null) {
       // Has pending Fragment.
-      feedbackFragment.updateContentByFragmentStartIndex();
+      preparedContinuation |= numberSpeech != null;
+      feedbackFragment.updateContentByFragmentStartIndex(preparedContinuation);
     } else if (currentFragmentIterator.hasNext()) {
+      preparedContinuation = false;
       feedbackFragment = currentFragmentIterator.next();
       currentFeedbackFragment.set(feedbackFragment);
     }
@@ -96,7 +121,7 @@ class FeedbackFragmentsIterator {
    * SpeechControllerImpl#onFragmentCompleted(String, boolean, boolean, boolean)}.
    */
   void onFragmentCompleted(String utteranceId, boolean success) {
-    if (!TextUtils.equals(utteranceId, feedBackItemUtteranceId)) {
+    if (!matchesUtteranceId(utteranceId)) {
       // Assume it's failed.
       LogUtils.w(
           TAG,
@@ -115,7 +140,7 @@ class FeedbackFragmentsIterator {
    * SpeechControllerImpl#onFragmentRangeStarted(String, int, int)}.
    */
   void onFragmentRangeStarted(String utteranceId, int start, int end) {
-    if (TextUtils.equals(utteranceId, feedBackItemUtteranceId)) {
+    if (matchesUtteranceId(utteranceId)) {
       recordUtteranceStartIndex(start);
       FeedbackFragment feedbackFragment = currentFeedbackFragment.get();
       LogUtils.v(
@@ -146,6 +171,8 @@ class FeedbackFragmentsIterator {
     FeedbackFragmentsIterator clone =
         new FeedbackFragmentsIterator(list.iterator(), feedBackItemUtteranceId);
     clone.currentFeedbackFragment.set(currentFeedbackFragment.get());
+    clone.numberSpeech = numberSpeech;
+    clone.preparedContinuation = preparedContinuation;
 
     currentFragmentIterator = ((ArrayList<FeedbackFragment>) list.clone()).iterator();
 
