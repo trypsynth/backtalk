@@ -253,8 +253,11 @@ It changes only the text sent for speech; the app's text and
 accessibility navigation stay unchanged. Existing spaces and punctuation characters are kept.
 Commas, periods, plus and minus signs, and currency symbols immediately next to
 a digit are separated too. For example, `$1,500.00` is sent for speech as
-`$ 1 , 5 0 0 . 0 0`. Letters stay attached to adjacent digits, so `A12B`
-becomes `A1 2B`. Punctuation is still spoken according to the existing
+`$ 1 , 5 0 0 . 0 0`. A digit run immediately followed by a letter stays intact,
+including connected numerical separators and signs, as in `21st`, `10am`,
+`2026年`, `1.5kg` and `-10am`. A preceding letter allows expansion, so
+`AB12345` becomes `AB1 2 3 4 5`. This rule applies within each speech fragment.
+Punctuation is still spoken according to the existing
 punctuation setting and speech engine.
 
 On an Oppo CPH2197 running Android 13 with Vocalizer Tessa, turning this option

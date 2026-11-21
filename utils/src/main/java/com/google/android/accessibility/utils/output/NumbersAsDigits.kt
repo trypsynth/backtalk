@@ -39,17 +39,31 @@ object NumbersAsDigits {
     val length = source.length
     val insertBefore = BooleanArray(length + 1)
     var spaces = 0
-    var previous = -1
     var index = 0
     while (index < length) {
       val point = Character.codePointAt(source, index)
-      if ((Character.isDigit(previous) && isNumericNeighbour(point)) ||
-        (Character.isDigit(point) && isNumericNeighbour(previous))) {
-        insertBefore[index] = true
-        spaces++
+      if (!isNumericNeighbour(point)) {
+        index += Character.charCount(point)
+        continue
       }
-      previous = point
-      index += Character.charCount(point)
+      val start = index
+      do {
+        index += Character.charCount(Character.codePointAt(source, index))
+      } while (index < length && isNumericNeighbour(Character.codePointAt(source, index)))
+      // Keep a letter-suffixed quantity, including its existing signs and separators, intact.
+      if (index < length && Character.isLetter(Character.codePointAt(source, index)) &&
+        Character.isDigit(Character.codePointBefore(source, index))) continue
+      var previous = -1
+      var boundary = start
+      while (boundary < index) {
+        val current = Character.codePointAt(source, boundary)
+        if (boundary > start && (Character.isDigit(previous) || Character.isDigit(current))) {
+          insertBefore[boundary] = true
+          spaces++
+        }
+        previous = current
+        boundary += Character.charCount(current)
+      }
     }
     if (spaces == 0) return null
 

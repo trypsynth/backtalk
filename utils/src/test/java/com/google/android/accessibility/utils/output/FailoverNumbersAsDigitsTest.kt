@@ -184,8 +184,8 @@ class FailoverNumbersAsDigitsTest {
     FeedbackProcessingUtils.splitLongText(feedback)
     assertSame(fragment, feedback.fragments.single())
 
-    // One trailing letter gives the digit run an even prepared length without an extra space.
-    val atLimit = NumbersAsDigits.process("1".repeat(limit / 2) + "x")!!.text
+    // A trailing space gives the prepared digit run an even length.
+    val atLimit = NumbersAsDigits.process("1".repeat(limit / 2) + " ")!!.text
     val overLimit = NumbersAsDigits.process("1".repeat(limit / 2 + 1))!!.text
     assertEquals(limit, atLimit.length)
     assertEquals(limit + 1, overLimit.length)
@@ -238,17 +238,17 @@ class FailoverNumbersAsDigitsTest {
   }
 
   @Test fun unchangedSpeechCanUseCacheWhileDigitSettingIsOn() {
-    val cache = installCache("Ordinary speech", "3rd", "6")
+    val cache = installCache("Ordinary speech", "10am", "6")
     speakPrepared("Ordinary speech", "ordinary")
     finishCachedSpeech("ordinary")
-    speakPrepared("3rd", "ordinal")
+    speakPrepared("10am", "ordinal")
     finishCachedSpeech("ordinal")
 
     // A resumed suffix may carry the protection marker without having any inserted spaces.
     speakRequest(NumbersAsDigits.protect("6"), "suffix")
 
-    assertEquals(listOf("Ordinary speech", "3rd", "6"), cache.probes)
-    assertEquals(listOf("Ordinary speech", "3rd", "6"), cache.playbackLookups)
+    assertEquals(listOf("Ordinary speech", "10am", "6"), cache.probes)
+    assertEquals(listOf("Ordinary speech", "10am", "6"), cache.playbackLookups)
     assertEquals(listOf("", "", ""), RecordingTts.calls.map { it.toString() })
   }
 
@@ -340,7 +340,7 @@ class FailoverNumbersAsDigitsTest {
 
   @Test fun matchingRangesMapAcrossEngineChunkBoundary() {
     val controller = rangeController()
-    val fragment = FeedbackFragment("1".repeat(3000), null)
+    val fragment = FeedbackFragment("1".repeat(3000) + " 10am", null)
     val iterator = activateFragment(controller, fragment)
     val ranges = mutableListOf<Pair<Int, Int>>()
     controller.setUtteranceRangeStartCallback(1) { start, end -> ranges.add(start to end) }
@@ -351,9 +351,11 @@ class FailoverNumbersAsDigitsTest {
 
     reportRange(RecordingTts.utteranceIds[0]!!, boundary - 1, boundary)
     reportRange(RecordingTts.utteranceIds[1]!!, 0, 1)
+    reportRange(RecordingTts.utteranceIds[1]!!, 6000 - boundary, 6004 - boundary)
 
     assertEquals(listOf(boundary / 2 to (boundary + 1) / 2,
-      (boundary + 1) / 2 to (boundary + 2) / 2), ranges)
+      (boundary + 1) / 2 to (boundary + 2) / 2, 3001 to 3005), ranges)
+    assertTrue(RecordingTts.calls.last().toString().endsWith(" 10am"))
   }
 
   @Test fun rangesWithoutAnActiveIteratorStillDispatchThroughTheHandler() {

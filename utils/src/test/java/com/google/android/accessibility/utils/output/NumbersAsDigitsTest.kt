@@ -43,6 +43,7 @@ class NumbersAsDigitsTest {
     assertEquals("8 8 2 8 5", spoken("88285"))
     assertEquals("2 8 3 4 8 2", spoken("283482"))
     assertEquals("0 0 0 1 2 3", spoken("000123"))
+    assertEquals("0 0 1 2 3 4 5 6 7 8", spoken("0012345678"))
     assertEquals("Your code is 9 2 3 8 8 6", spoken("Your code is 923886"))
     assertEquals("5 6 3 7 1 4 4 8 7 4 5 1 1 5 9 4 1 6 3 3", spoken("5637 1448 7451 1594 1633"))
   }
@@ -83,11 +84,20 @@ class NumbersAsDigitsTest {
 
   @Test fun lettersStayAdjacentToDigits() {
     assertEquals("3rd", spoken("3rd"))
-    assertEquals("1 0am", spoken("10am"))
-    assertEquals("A1 2B", spoken("A12B"))
+    assertEquals("21st", spoken("21st"))
+    assertEquals("10am", spoken("10am"))
+    assertEquals("5G", spoken("5G"))
+    assertEquals("A12B", spoken("A12B"))
+    assertEquals("AB1 2 3 4 5", spoken("AB12345"))
     assertEquals("sg1 1 5", spoken("sg115"))
-    assertEquals("2 0 2 6年3月5日", spoken("2026年3月5日"))
-    assertEquals("第1 2ページ", spoken("第12ページ"))
+    assertEquals("123ABC4 5 6", spoken("123ABC456"))
+    assertEquals("2026年", spoken("2026年"))
+    assertEquals("2026年3月5日", spoken("2026年3月5日"))
+    assertEquals("第12ページ", spoken("第12ページ"))
+    for (source in listOf("1.5kg", "-10am", "−12.5kg", "$1,500kg", "١٢年", "𝟙𝟚𐐀")) {
+      assertNull(source, NumbersAsDigits.process(source, true))
+    }
+    assertEquals("1 2 .foo", spoken("12.foo"))
   }
 
   @Test fun unicodeDigitsAreSeparatedAtCodePointBoundaries() {
@@ -98,17 +108,47 @@ class NumbersAsDigitsTest {
     intArrayOf(0, 1, 2, 2, 3, 4).forEachIndexed { index, offset ->
       assertEquals(offset, result.sourceOffset(index))
     }
-    assertEquals("𐐀𝟙 𝟚𐐀", spoken("𐐀𝟙𝟚𐐀"))
+    assertEquals("𐐀𝟙 𝟚", spoken("𐐀𝟙𝟚"))
     assertEquals("😀1 2😀", spoken("😀12😀"))
   }
 
   @Test fun positionsMapBackBeforeInsertedSpacesAndAfterTheNumber() {
-    val result = NumbersAsDigits.process("A12B", true)!!
-    assertEquals("A1 2B", result.text.toString())
-    val expected = intArrayOf(0, 1, 2, 2, 3, 4)
+    val result = NumbersAsDigits.process("A12", true)!!
+    assertEquals("A1 2", result.text.toString())
+    val expected = intArrayOf(0, 1, 2, 2, 3)
     expected.forEachIndexed { index, offset -> assertEquals(offset, result.sourceOffset(index)) }
     assertEquals(0, result.sourceOffset(-1))
-    assertEquals(4, result.sourceOffset(100))
+    assertEquals(3, result.sourceOffset(100))
+  }
+
+  @Test fun preservedQuantityKeepsSpansAndOffsetsBesideExpandedCodeAndOnResume() {
+    NumbersAsDigits.setEnabled(true)
+    val original = SpannableString("10am AB123")
+    val quantity = TtsSpan.CardinalBuilder("10").build()
+    val style = StyleSpan(Typeface.BOLD)
+    original.setSpan(quantity, 0, 2, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    original.setSpan(style, 7, 10, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    val result = NumbersAsDigits.process(original)!!
+    val speech = result.text as Spanned
+    assertEquals("10am AB1 2 3", speech.toString())
+    assertEquals(0, speech.getSpanStart(quantity))
+    assertEquals(2, speech.getSpanEnd(quantity))
+    assertEquals(7, speech.getSpanStart(style))
+    assertEquals(12, speech.getSpanEnd(style))
+    intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 9, 10).forEachIndexed { index, offset ->
+      assertEquals(offset, result.sourceOffset(index))
+    }
+    assertEquals("10am AB123", original.toString())
+    assertEquals(10, original.getSpanEnd(style))
+    assertFalse(NumbersAsDigits.isPreparedText(original))
+    val fragment = FeedbackFragment(original, null)
+    val iterator = iterator(fragment)
+    iterator.next()
+    iterator.prepareSpeechText(fragment.text)
+    iterator.onFragmentRangeStarted("test", 1, 2)
+    iterator.next()
+    assertEquals("0am AB1 2 3", iterator.prepareSpeechText(fragment.text).toString())
+    assertEquals(1, iterator.feedbackItemOffset)
   }
 
   @Test fun languageStyleAndPunctuationSpansAreRemappedWithoutMutatingSource() {
@@ -202,10 +242,11 @@ class NumbersAsDigitsTest {
     val original = SpannableString("00FF")
     val digits = TtsSpan.DigitsBuilder("00FF").build()
     original.setSpan(digits, 0, 4, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-    val speech = NumbersAsDigits.process(original, true)!!.text as Spanned
-    assertEquals("0 0FF", speech.toString())
+    assertNull(NumbersAsDigits.process(original, true))
+    val speech = original
+    assertEquals("00FF", speech.toString())
     assertEquals(0, speech.getSpanStart(digits))
-    assertEquals(5, speech.getSpanEnd(digits))
+    assertEquals(4, speech.getSpanEnd(digits))
     assertEquals("00FF", digits.args.getString(TtsSpan.ARG_DIGITS))
   }
 
@@ -305,15 +346,15 @@ class NumbersAsDigitsTest {
 
   @Test fun aPlainStringFragmentCanResumeAfterDigitPreparation() {
     NumbersAsDigits.setEnabled(true)
-    val fragment = FeedbackFragment("123456B", null)
-    fragment.text = "123456B"
+    val fragment = FeedbackFragment("123456", null)
+    fragment.text = "123456"
     val iterator = iterator(fragment)
     iterator.next()
     iterator.prepareSpeechText(fragment.text)
     iterator.onFragmentRangeStarted("test", iterator.sourceOffset(10), iterator.sourceOffset(11))
     iterator.next()
     val speech = iterator.prepareSpeechText(fragment.text)!!
-    assertEquals("6B", speech.toString())
+    assertEquals("6", speech.toString())
     assertTrue(NumbersAsDigits.isPreparedText(speech))
     assertFalse(NumbersAsDigits.isDigitExpandedText(speech))
     assertEquals(5, iterator.feedbackItemOffset)
