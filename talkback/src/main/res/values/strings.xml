@@ -168,7 +168,7 @@
       Description: Explains that enabling this routes TalkBack speech through the accessibility stream,
       allowing independent volume control. [CHAR LIMIT=NONE]
     -->
-    <string name="summary_pref_use_accessibility_stream">Speech and sounds use the accessibility volume, so you can set them apart from media. When off, they use the media volume.</string>
+    <string name="summary_pref_use_accessibility_stream">Speech and sounds use the accessibility volume, so you can set them apart from media. When off, they use the media volume. Sounds from other apps, such as the beeps of voice typing, still use the accessibility volume.</string>
     <!--
       Source: Title for the "speak long text in phrases" toggle.
       Description: When on, Backtalk sends long text to the speech engine as separate phrases. [CHAR LIMIT=NONE]
@@ -2210,6 +2210,8 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="summary_lines">Read one line at a time</string>
     <!-- Summary for the navigation options menu or quick menu containing paragraphs. [CHAR_LIMIT=190] -->
     <string name="summary_paragraphs">Read one paragraph at a time</string>
+    <!-- Summary for the reading control that moves through text one sentence at a time. [CHAR_LIMIT=190] -->
+    <string name="summary_sentences">Read one sentence at a time</string>
     <!-- Summary for the navigation options menu containing windows. [CHAR_LIMIT=100] -->
     <string name="summary_windows">Jump to other windows, like volume controls or the navigation bar</string>
     <!-- Summary for the navigation options menu containing containers. [CHAR_LIMIT=70] -->
@@ -2542,6 +2544,12 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="value_multi_tap_timeout_200ms">0.2 seconds</string>
     <!-- Label for multi-tap timeout. [CHAR LIMIT=NONE]-->
     <string name="value_multi_tap_timeout_250ms">0.25 seconds (default)</string>
+    <!-- Title for how long the finger must rest on the screen after a one-finger swipe for a swipe and hold gesture to count. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_swipe_hold_timeout">Hold time after a swipe</string>
+    <!-- Label for the hold time after a swipe. [CHAR LIMIT=NONE]-->
+    <string name="value_swipe_hold_timeout_75ms">0.075 seconds</string>
+    <!-- Label for the hold time after a swipe. [CHAR LIMIT=NONE]-->
+    <string name="value_swipe_hold_timeout_125ms">0.125 seconds</string>
     <!-- Title for how far 2 fingers must turn on the screen to move the rotor by one reading control. [CHAR LIMIT=NONE]-->
     <string name="title_pref_rotor_step_degrees">Rotor turn per step</string>
     <!-- Label for rotor turn per step. [CHAR LIMIT=NONE]-->
@@ -2567,6 +2575,11 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="title_pref_low_latency_audio">Low-latency audio</string>
     <!-- Reduce delays: summary of the low-latency audio switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_low_latency_audio">Play Backtalk\'s sounds and speech through the phone\'s fastest audio path, so you hear them sooner. Turn it off if speech or sounds break up or sound wrong.</string>
+
+    <!-- Reduce delays: switch that moves to the next item as soon as a swipe starts. [CHAR LIMIT=50] -->
+    <string name="title_pref_swipe_before_lift">Move before you lift your finger</string>
+    <!-- Reduce delays: summary of the switch that moves to the next item as soon as a swipe starts. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_swipe_before_lift">Move to the next or previous item as soon as your finger starts a swipe, rather than when it lifts. If the swipe turns into another gesture, such as right then down, you may briefly hear the next item before Backtalk moves back.</string>
 
     <!-- Label for touch explore time out. [CHAR LIMIT=NONE]-->
     <string name="value_touch_explore_time_out_150ms">0.15 seconds</string>
@@ -2610,6 +2623,10 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="title_pref_volume_keys_adjust_sliders">Volume keys adjust sliders</string>
     <!-- Summary of the switch that makes the volume keys adjust the focused slider instead of the volume. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_volume_keys_adjust_sliders">When a slider has focus, volume up and down change its value instead of the volume</string>
+    <!-- Title of the switch that makes the volume keys move the cursor of the text field being edited instead of changing the volume. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_keys_move_cursor">Volume keys move the cursor</string>
+    <!-- Summary of the switch that makes the volume keys move the cursor of the text field being edited, one character at a time, instead of changing the volume. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_volume_keys_move_cursor">While you type in a text field, volume up moves the cursor back one character and volume down moves it forward, instead of changing the volume</string>
     <!-- Summary of the wrap around setting in the reading controls list. [CHAR LIMIT=NONE]-->
     <string name="summary_support_wrap_around">Turn wrapping from the last item to the first on or off</string>
     <!-- Spoken when wrap around is turned on. [CHAR LIMIT=NONE]-->
@@ -4380,6 +4397,10 @@ Do not use any markdown in your response."</string>
       Description: This preference controlling whether automatically enters the table navigation. [CHAR_LIMIT=NONE]
     -->
   <string name="pref_auto_enter_table_navigation_title">Switch to table navigation in tables</string>
+  <!-- Title of the navigation setting that keeps the selected reading control in web content. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_preserve_web_reading_control">Keep selected reading control on web pages</string>
+  <!-- Explains that automatic Actions selection is suppressed during web reading. [CHAR_LIMIT=NONE] -->
+  <string name="summary_pref_preserve_web_reading_control">Stay on your selected reading control while navigating web content. You can still choose Actions manually.</string>
 
   <!-- The title of menu item to provide text formatting information from a text. [CHAR_LIMIT=60] -->
   <string name="title_text_formatting_menu">Describe text formatting</string>

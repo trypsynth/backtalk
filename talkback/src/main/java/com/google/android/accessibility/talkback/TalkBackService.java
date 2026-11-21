@@ -152,6 +152,7 @@ import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeIm
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleImeImpl.TalkBackPrivateMethodProvider;
 import com.google.android.accessibility.talkback.compositor.Compositor;
 import com.google.android.accessibility.talkback.compositor.CompositorUtils;
+import com.google.android.accessibility.talkback.compositor.EarlyClickState;
 import com.google.android.accessibility.talkback.compositor.EarlyFocusSpeech;
 import com.google.android.accessibility.talkback.compositor.EventFilter;
 import com.google.android.accessibility.talkback.compositor.GlobalVariables;
@@ -184,6 +185,7 @@ import com.google.android.accessibility.talkback.focusmanagement.interpreter.Scr
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.TouchExplorationInterpreter;
 import com.google.android.accessibility.talkback.focusmanagement.record.AccessibilityFocusActionHistory;
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
+import com.google.android.accessibility.talkback.gesture.EarlySwipePolicy;
 import com.google.android.accessibility.talkback.gesture.GestureController;
 import com.google.android.accessibility.talkback.gesture.GestureHistory;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
@@ -832,9 +834,15 @@ public class TalkBackService extends AccessibilityServiceCompat
   // Records whether the last press of VolumeUp or VolumeDown adjusted the focused slider.
   private boolean volumeUpKeyAdjustsSlider = false;
   private boolean volumeDownKeyAdjustsSlider = false;
+  // Records whether the last press of VolumeUp or VolumeDown moved the cursor of a text field.
+  private boolean volumeUpKeyMovesCursor = false;
+  private boolean volumeDownKeyMovesCursor = false;
 
   /** "Volume keys adjust sliders" setting. */
   private boolean volumeKeysAdjustSliders = false;
+
+  /** "Volume keys move the cursor" setting. */
+  private boolean volumeKeysMoveCursor = false;
 
   private final @NonNull SparseArray<TouchInteractionMonitor> displayIdToTouchInteractionMonitors =
       new SparseArray<>();
@@ -923,6 +931,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public boolean onUnbind(Intent intent) {
+    if (voiceCommandProcessor != null) {
+      voiceCommandProcessor.shutdown();
+    }
     if (screenFocusRestorer != null) {
       screenFocusRestorer.shutdown();
     }
@@ -963,6 +974,9 @@ public class TalkBackService extends AccessibilityServiceCompat
 
   @Override
   public void onDestroy() {
+    if (voiceCommandProcessor != null) {
+      voiceCommandProcessor.shutdown();
+    }
     unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
     if (screenFocusRestorer != null) {
       screenFocusRestorer.shutdown();
@@ -1096,13 +1110,6 @@ public class TalkBackService extends AccessibilityServiceCompat
           .getFeedbackReturner()
           .returnFeedback(
               EVENT_ID_UNTRACKED, Feedback.deviceInfo(Action.CONFIG_CHANGED, newConfig));
-    }
-  }
-
-  /** Says why the model on the phone could not answer, such as low memory. */
-  private void speakOnDeviceAiProblem(String text) {
-    if (pipeline != null) {
-      pipeline.getFeedbackReturner().returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(text));
     }
   }
 
@@ -1433,6 +1440,12 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (adjustSliderWithVolumeKey(keyEvent, triggerModifierPressed)) {
       return true;
     }
+    // Backtalk: a held volume key is said once, when it's released. This follows the keys that
+    // Backtalk routes to its own volume too, so the release is seen even if routing changes.
+    if (volumeMonitor != null
+        && (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
+      volumeMonitor.onVolumeKeyEvent(keyEvent);
+    }
     if (keyAction == KeyEvent.ACTION_DOWN) {
       boolean handleVolumeKeyInTalkBack =
           isTouchInteracting
@@ -1529,10 +1542,11 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   /**
-   * Adjusts the focused slider with the volume keys, when the setting is on, and returns whether
-   * the key was consumed. Volume keys pressed while touching the screen, with the keyboard
-   * shortcut modifier, or during continuous reading keep adjusting speech volume. The key up that
-   * ends a press which adjusted the slider is consumed too.
+   * Adjusts the focused slider, or moves the cursor of the text field being edited, with the volume
+   * keys, when their settings are on, and returns whether the key was consumed. Volume keys pressed
+   * while touching the screen, with the keyboard shortcut modifier, or during continuous reading
+   * keep adjusting speech volume. The key up that ends a press which adjusted the slider or moved
+   * the cursor is consumed too.
    */
   private boolean adjustSliderWithVolumeKey(KeyEvent keyEvent, boolean triggerModifierPressed) {
     int keyCode = keyEvent.getKeyCode();
@@ -1541,34 +1555,61 @@ public class TalkBackService extends AccessibilityServiceCompat
       return false;
     }
     if (keyEvent.getAction() != KeyEvent.ACTION_DOWN) {
-      boolean adjusted;
+      boolean handled;
       if (isUp) {
-        adjusted = volumeUpKeyAdjustsSlider;
+        handled = volumeUpKeyAdjustsSlider || volumeUpKeyMovesCursor;
         volumeUpKeyAdjustsSlider = false;
+        volumeUpKeyMovesCursor = false;
       } else {
-        adjusted = volumeDownKeyAdjustsSlider;
+        handled = volumeDownKeyAdjustsSlider || volumeDownKeyMovesCursor;
         volumeDownKeyAdjustsSlider = false;
+        volumeDownKeyMovesCursor = false;
       }
-      return adjusted;
+      return handled;
     }
-    // Holding the key repeats the adjustment, even if focus leaves the slider meanwhile.
+    // Holding the key repeats the adjustment, even if focus leaves the slider or field meanwhile.
     if (keyEvent.getRepeatCount() == 0) {
-      boolean adjusts =
-          volumeKeysAdjustSliders
+      boolean available =
+          (volumeKeysAdjustSliders || volumeKeysMoveCursor)
               && isServiceActive()
               && !isTouchInteracting
               && !triggerModifierPressed
               && !isBrailleImeTouchInteracting()
               && !pipeline.getActorState().getContinuousRead().isActive()
               && ringerModeAndScreenMonitor != null
-              && ringerModeAndScreenMonitor.isInteractive()
+              && ringerModeAndScreenMonitor.isInteractive();
+      boolean adjusts =
+          available
+              && volumeKeysAdjustSliders
               && Role.getRole(accessibilityFocusMonitor.getSupportedAdjustableNode())
                   == Role.ROLE_SEEK_CONTROL;
+      boolean movesCursor = available && !adjusts && volumeKeysMoveCursor && isEditingText();
       if (isUp) {
         volumeUpKeyAdjustsSlider = adjusts;
+        volumeUpKeyMovesCursor = movesCursor;
       } else {
         volumeDownKeyAdjustsSlider = adjusts;
+        volumeDownKeyMovesCursor = movesCursor;
       }
+    }
+    if (isUp ? volumeUpKeyMovesCursor : volumeDownKeyMovesCursor) {
+      // Up goes back and down goes forward, as swiping up and down does with a reading control.
+      pipeline
+          .getFeedbackReturner()
+          .returnFeedback(
+              Performance.EVENT_ID_UNTRACKED,
+              Feedback.focusDirection(
+                      isUp
+                          ? com.google.android.accessibility.utils.traversal.TraversalStrategy
+                              .SEARCH_FOCUS_BACKWARD
+                          : com.google.android.accessibility.utils.traversal.TraversalStrategy
+                              .SEARCH_FOCUS_FORWARD)
+                  .setInputMode(
+                      com.google.android.accessibility.utils.monitor.InputModeTracker
+                          .INPUT_MODE_KEYBOARD)
+                  .setGranularity(
+                      com.google.android.accessibility.utils.input.CursorGranularity.CHARACTER));
+      return true;
     }
     if (!(isUp ? volumeUpKeyAdjustsSlider : volumeDownKeyAdjustsSlider)) {
       return false;
@@ -1581,6 +1622,19 @@ public class TalkBackService extends AccessibilityServiceCompat
                 isUp ? Feedback.AdjustValue.Action.INCREASE_VALUE
                     : Feedback.AdjustValue.Action.DECREASE_VALUE));
     return true;
+  }
+
+  /**
+   * Whether a text field is being edited: it has input focus, and accessibility focus is on it or
+   * on the keyboard.
+   */
+  private boolean isEditingText() {
+    AccessibilityNodeInfoCompat node =
+        accessibilityFocusMonitor.getNodeForEditingActions(
+            accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true));
+    return node != null
+        && node.isFocused()
+        && (node.isEditable() || Role.getRole(node) == Role.ROLE_EDIT_TEXT);
   }
 
   private boolean isBrailleImeTouchInteracting() {
@@ -1603,6 +1657,79 @@ public class TalkBackService extends AccessibilityServiceCompat
       return true;
     }
     return false;
+  }
+
+  // Where accessibility focus was before the swipe that was performed before its finger lifted.
+  private @Nullable AccessibilityNodeInfoCompat earlySwipePivot;
+  private @Nullable DirectionNavigationActor earlySwipeNavigation;
+  private boolean earlySwipeHandled;
+
+  /**
+   * Whether a swipe that has just started can be performed before its finger lifts: only one that
+   * moves to the next or previous item, whose effect can be undone if the finger goes on to draw
+   * another gesture.
+   */
+  boolean canStartSwipeEarly(int gestureId) {
+    return isServiceActive()
+        && !PauseController.isPaused()
+        && getBooleanPref(
+            R.string.pref_swipe_before_lift_key, R.bool.pref_swipe_before_lift_default)
+        && (menuManager == null || !menuManager.isMenuShowing())
+        && EarlySwipePolicy.onlyMovesToAdjacentItem(
+            this,
+            gestureId,
+            gestureController,
+            gestureShortcutMapping,
+            pipeline.getActorState().getDirectionNavigation().getCurrentGranularity());
+  }
+
+  void startSwipeEarly(int gestureId, int displayId) {
+    earlySwipePivot =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    earlySwipeHandled = handleOnGestureById(displayId, gestureId);
+  }
+
+  /** Called when the finger lifts and the swipe performed early turns out to be the gesture. */
+  void finishSwipeEarly(AccessibilityGestureEvent gestureEvent) {
+    earlySwipePivot = null;
+    if (earlySwipeHandled) {
+      pipeline
+          .getFeedbackReturner()
+          .returnFeedback(EVENT_ID_UNTRACKED, Feedback.saveGesture(gestureEvent));
+    }
+  }
+
+  void undoSwipeEarly() {
+    interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
+    AccessibilityNodeInfoCompat movedTo =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (earlySwipeNavigation != null) {
+      // A scroll the swipe started must not move focus on when it ends.
+      earlySwipeNavigation.cancelAutoScrollFocus();
+    }
+    if (earlySwipePivot == null) {
+      // Nothing had focus before the swipe.
+      pipeline
+          .getFeedbackReturner()
+          .returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(Feedback.Focus.Action.CLEAR));
+    } else if (earlySwipePivot.refresh()) {
+      pipeline
+          .getFeedbackReturner()
+          .returnFeedback(
+              EVENT_ID_UNTRACKED,
+              Feedback.focus(
+                  earlySwipePivot,
+                  new FocusActionInfo.Builder()
+                      .setSourceAction(FocusActionInfo.FOCUS_SYNCHRONIZATION)
+                      .setForceMuteFeedback(true)
+                      .build()));
+    }
+    // A swipe and hold is performed straight after this, before the app's focus event updates
+    // Android's copy of where focus is, and would otherwise move on from the item undone.
+    if (movedTo != null && BuildVersionUtils.isAtLeastT()) {
+      clearCachedSubtree(movedTo.unwrap());
+    }
+    earlySwipePivot = null;
   }
 
   private void provisionTouchExplore(boolean enabled) {
@@ -2202,6 +2329,7 @@ public class TalkBackService extends AccessibilityServiceCompat
             globalVariables,
             processorPhoneticLetters,
             getCompositorFlavor());
+    accessibilityEventProcessor.setCompositor(compositor);
     // TODO: Make pipeline run Compositor, which returns speech feedback, no callback.
 
     analytics =
@@ -2298,6 +2426,7 @@ public class TalkBackService extends AccessibilityServiceCompat
             universalSearchActor.state,
             compositor.getTextComposer());
     directionNavigationActorStateReader = directionNavigationActor.state;
+    earlySwipeNavigation = directionNavigationActor;
     userInterface.registerListener(directionNavigationActor);
     TextEditActor editor =
         new TextEditActor(
@@ -2345,6 +2474,8 @@ public class TalkBackService extends AccessibilityServiceCompat
 
     voiceCommandProcessor =
         new VoiceCommandProcessor(this, accessibilityFocusMonitor, selectorController, analytics);
+    voiceCommandProcessor.setBatteryMonitor(batteryMonitor);
+    voiceCommandProcessor.setStatusReader(statusReader);
     voiceCommandActor =
         new VoiceCommandActor(
             this,
@@ -2371,7 +2502,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                 : new GeminiRestEndpoint(
                     this,
                     BuildConfig.GEMINI_API_KEY,
-                    new LocalGemmaRequestPerformer(this, this::speakOnDeviceAiProblem)),
+                    new LocalGemmaRequestPerformer(this)),
             new AiCoreEndpoint(this));
 
     KeyboardActor keyboardActor = new KeyboardActor(this);
@@ -2441,7 +2572,7 @@ public class TalkBackService extends AccessibilityServiceCompat
                 directionNavigationActor,
                 editor,
                 labelManager,
-                new NodeActionPerformer(),
+                new NodeActionPerformer(new EarlyClickState(compositor::sayClickStateEarly)),
                 systemActionPerformer,
                 languageActor,
                 passThroughModeActor,
@@ -2507,6 +2638,15 @@ public class TalkBackService extends AccessibilityServiceCompat
     focuser.setMenuManager(menuManager);
 
     volumeMonitor = new VolumeMonitor(pipeline.getFeedbackReturner(), this, callStateMonitor);
+    // Backtalk: a focused slider that the user just moved says its own value, and continuous
+    // reading must not be cut off. A change from elsewhere, such as headphones, is still said.
+    volumeMonitor.setSliderFocused(
+        () ->
+            RecentUserInput.isRecent()
+                && Role.getRole(accessibilityFocusMonitor.getSupportedAdjustableNode())
+                    == Role.ROLE_SEEK_CONTROL);
+    volumeMonitor.setContinuousReading(
+        () -> pipeline.getActorState().getContinuousRead().isActive());
     selectorController =
         new SelectorController(
             this,
@@ -3124,6 +3264,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (volumeMonitor != null) {
       ContextCompat.registerReceiver(
           this, volumeMonitor, volumeMonitor.getFilter(), RECEIVER_EXPORTED);
+      volumeMonitor.startAnnouncing();
       if (FeatureSupport.hasAccessibilityAudioStream(this)) {
         // Cache the initial volume in case that the volume is never changed during runtime.
         volumeMonitor.cacheAccessibilityStreamVolume();
@@ -3276,6 +3417,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (volumeMonitor != null) {
       volumeMonitor.releaseControl();
       volumeMonitor.clearVolumeChangedListener();
+      volumeMonitor.stopAnnouncing();
     }
 
     if (headphoneStateMonitor != null) {
@@ -3322,6 +3464,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     // before connected).
     if (dimScreenController != null) {
       dimScreenController.shutdown();
+    }
+
+    if (selectorController != null) {
+      selectorController.shutdown();
     }
 
     // The saved reading order holds nodes, which would outlive the service and could be reused,
@@ -3565,6 +3711,12 @@ public class TalkBackService extends AccessibilityServiceCompat
             this,
             R.string.pref_echo_recognized_text_speech_key,
             R.bool.pref_echo_recognized_text_default));
+    voiceCommandActor.setOpenAppsEnabled(
+        SharedPreferencesUtils.getBooleanPref(
+            prefs,
+            res,
+            R.string.pref_voice_open_apps_key,
+            R.bool.pref_voice_open_apps_default));
 
     // Reload speech preferences.
     pipeline.setOverlayEnabled(
@@ -3713,6 +3865,9 @@ public class TalkBackService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_volume_keys_adjust_sliders_key,
             R.bool.pref_volume_keys_adjust_sliders_default);
+    volumeKeysMoveCursor =
+        getBooleanPref(
+            R.string.pref_volume_keys_move_cursor_key, R.bool.pref_volume_keys_move_cursor_default);
 
     boolean useAudioFocus =
         getBooleanPref(R.string.pref_use_audio_focus_key, R.bool.pref_use_audio_focus_default);

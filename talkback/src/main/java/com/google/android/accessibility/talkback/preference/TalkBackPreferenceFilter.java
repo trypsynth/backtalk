@@ -175,6 +175,9 @@ public class TalkBackPreferenceFilter {
     // Taps are timed by Backtalk's own gesture detection, so without it this does nothing.
     MULTI_TAP_TIMEOUT(
         R.string.pref_multi_tap_timeout_key, HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    SWIPE_HOLD_TIMEOUT(
+        R.string.pref_swipe_hold_timeout_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     PRIVACY_POLICY(R.string.pref_policy_key, HIDDEN_SETUP),
     TERMS_OF_SERVICE(R.string.pref_show_tos_key, HIDDEN_SETUP),
     // Help & Tutorial.
@@ -218,6 +221,7 @@ public class TalkBackPreferenceFilter {
     CUSTOMIZE_CONTEXT_MENU(R.string.pref_category_manage_context_menu_key, HIDDEN_ON_TV),
     CUSTOMIZE_SELECTOR_MENU(R.string.pref_category_manage_selector_menu_key, HIDDEN_ON_TV),
     // TalkBack/Reading Menu
+    OPEN_APPS_BY_VOICE(R.string.pref_voice_open_apps_key, HIDDEN_ON_WATCH | HIDDEN_ON_TV),
     CUSTOMIZE_TALKBACK_MENU_VOICE_COMMAND_CONTROLS(
         R.string.pref_show_context_menu_voice_commands_setting_key, HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     CUSTOMIZE_TALKBACK_MENU_SCREEN_SEARCH(
