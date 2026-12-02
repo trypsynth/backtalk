@@ -25,6 +25,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import com.google.android.accessibility.utils.preference.SystemBarsPadding;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
 import java.util.regex.Pattern;
@@ -51,6 +52,8 @@ public class WebActivity extends Activity {
     }
 
     setContentView(R.layout.web_activity);
+    // Backtalk: keeps the page clear of the title bar on Android 15 and later.
+    SystemBarsPadding.apply(this);
 
     webView = (WebView) findViewById(R.id.web);
     webView.setWebViewClient(new AllowlistWebViewClient());

@@ -761,6 +761,10 @@ Backtalk doesn't stop on a slider's title as a separate item when you swipe thro
 
 When you choose the action for a gesture, the actions are in collapsed groups, such as **Basic navigation** and **System actions**, as the gestures themselves are. Double-tap a group to expand or collapse it. The group with the gesture's current action starts expanded, and focus starts on that action.
 
+### Nothing hidden under the title bar
+
+On Android 15 and later, the first item on a settings screen could sit under the title bar, so swiping skipped it and it couldn't be scrolled into view. On the **Braille display** screen, that item is the **Use braille display** switch. Backtalk's settings screens and help pages now start below the title bar and stop above the navigation bar and the keyboard.
+
 ## Updates and installing
 
 ### Separate app
