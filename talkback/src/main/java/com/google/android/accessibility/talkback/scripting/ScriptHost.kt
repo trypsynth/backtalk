@@ -56,6 +56,8 @@ interface ScriptHost {
     fallback: Runnable,
   ): Boolean
 
+  fun onVoiceCommand(command: String, fuzzyOnly: Boolean, fallback: Runnable): Boolean
+
   fun menuItems(): List<ScriptMenuItem>
 
   fun readingControls(): List<ScriptReadingControl>
@@ -245,6 +247,10 @@ object Scripts {
 
   @JvmStatic
   fun readingControls(): List<ScriptReadingControl> = host?.readingControls().orEmpty()
+
+  @JvmStatic
+  fun onVoiceCommand(command: String, fuzzyOnly: Boolean, fallback: Runnable): Boolean =
+    host?.onVoiceCommand(command, fuzzyOnly, fallback) == true
 
   @JvmStatic
   fun itemActions(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> =
