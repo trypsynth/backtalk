@@ -12,3 +12,8 @@
 
 # LiteRT-LM's native library calls back into its Java classes by name, and it has no rules.
 -keep class com.google.ai.edge.litertlm.** { *; }
+
+# Room creates each database by calling its generated _Impl class's constructor by name. The rule in
+# WorkManager's old Room keeps the class but not the constructor, so newer R8 removes it and
+# BackTalk crashes on startup.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
