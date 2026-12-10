@@ -84,13 +84,45 @@ jobs:
           path: build/outputs/apk/**/*.apk
           if-no-files-found: error
 
+  # Installs the phone APK on an emulator, turns Backtalk on, and checks that it starts and stays
+  # running. Nothing else in CI runs the APK, so a build that crashes on startup, as one did when
+  # a newer R8 removed a constructor that is only called by reflection, would otherwise reach
+  # everyone through the updater. The development build is published only if this passes.
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: apks
+          path: apks
+
+      # Lets the emulator use hardware acceleration on the runner.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start Backtalk on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: tools/smoke_test.sh "$(find apks -name 'backtalk-phone-debug.apk' -path '*phone*' | head -n 1)"
+
   # Replaces the rolling "dev" pre-release that the in-app updater checks when Development builds
   # is on. The Stable release workflow copies a build from here to "stable". The first line of the
   # notes is "build: <commit count>", and each later line is "- <short hash> <subject>", newest
   # first. The "latest" pre-release stays frozen on the last build with the old app ID,
   # com.android.talkback, which moves people on older builds to this one with their settings.
   publish:
-    needs: build
+    needs: [build, smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
