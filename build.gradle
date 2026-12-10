@@ -63,11 +63,15 @@ android {
         checkReleaseBuilds = false
         // Lint the library modules too, where most of the code is, in one report.
         checkDependencies = true
-        // The issues that were already there when lint was added to CI, for the phone and the
-        // watch. Only new ones fail the build. After accepting new ones on purpose with
-        // ./gradlew updateLintBaseline, check that :lintPhoneDebug and :lintWearDebug both pass.
+        // The errors that were already there when lint was added to CI, for the phone and the
+        // watch. Only new ones fail the build. updateLintBaseline writes the errors of one
+        // variant only, so after it, add back the entries that only the other variant has, and
+        // check that :lintPhoneDebug and :lintWearDebug both pass.
         baseline = file("lint-baseline.xml")
         abortOnError = true
+        // Only errors fail the build, so warnings aren't reported, and the baseline holds only
+        // the errors that were already there.
+        ignoreWarnings = true
     }
     productFlavors {
         phone {
