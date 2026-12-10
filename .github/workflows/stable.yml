@@ -7,6 +7,11 @@ name: Stable release
 # that development users have tried.
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: The version of this stable release, such as 0.1.0
+        required: true
+        type: string
 
 concurrency:
   group: stable-release
@@ -27,8 +32,17 @@ jobs:
       - name: Promote the development build
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "The version must be three numbers with dots between them, such as 0.1.0." >&2
+            exit 1
+          fi
+          if git rev-parse --verify --quiet "refs/tags/v$VERSION" > /dev/null; then
+            echo "Version $VERSION has already been released." >&2
+            exit 1
+          fi
           hash=$(git rev-parse 'refs/tags/dev^{commit}')
           short=${hash:0:7}
           # The offset as it was in the promoted commit, as the build job read it.
@@ -71,7 +85,7 @@ jobs:
               echo "- ${line:0:7} ${line:41}"
             done
           } > release-notes.md
-          title="Backtalk build $count ($short)"
+          title="Backtalk $VERSION (build $count)"
           tag=stable
           if gh release view "$tag" > /dev/null 2>&1; then
             git tag -f "$tag" "$hash"
@@ -81,3 +95,8 @@ jobs:
           else
             gh release create "$tag" apks/backtalk.apk apks/backtalk-wear.apk apks/backtalk-nogms.apk --latest --target "$hash" --title "$title" --notes-file release-notes.md
           fi
+          # A tag that stays on this version's commit. The release itself is the rolling "stable"
+          # one, which the updater reads. It comes last, so that a run that failed can be run
+          # again with the same version.
+          git tag "v$VERSION" "$hash"
+          git push origin "refs/tags/v$VERSION"
