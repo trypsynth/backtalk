@@ -195,6 +195,12 @@ class ManifestParser(private val strict: Boolean) {
     }
     manifestCheck(!nested || !json.has("inside")) { "inside can't hold another inside" }
     json.optJSONObject("inside")?.let { query(it, nested = true) }
+    manifestCheck(!json.has("not") || json.opt("not") is JSONObject) { "not is an object, like match" }
+    manifestCheck(!nested || !json.has("not")) { "not can't be inside not, inside or has" }
+    json.optJSONObject("not")?.let {
+      manifestCheck(!it.has("inside") && !it.has("has")) { "not can't hold inside or has" }
+      query(it, nested = true)
+    }
     manifestCheck(!json.has("has") || json.opt("has") is JSONObject) { "has is an object, like match" }
     manifestCheck(!nested || !json.has("has")) { "has can't hold another has, and inside can't hold has" }
     json.optJSONObject("has")?.let {

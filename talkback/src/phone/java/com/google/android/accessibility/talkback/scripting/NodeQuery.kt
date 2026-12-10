@@ -34,6 +34,7 @@ data class NodeQuery(
   val inside: NodeQuery? = null,
   val has: NodeQuery? = null,
   val textStartsWith: String? = null,
+  val not: NodeQuery? = null,
 ) {
   fun matches(node: AccessibilityNodeInfoCompat, textOf: TextOf = PLAIN_TEXT): Boolean =
     (id == null || idMatches(id, node.viewIdResourceName)) &&
@@ -45,6 +46,7 @@ data class NodeQuery(
       (textStartsWith == null || startsWith(node, textOf, textStartsWith)) &&
       (role == null || ScriptRoles.appRole(node) == role) &&
       (parentId == null || idMatches(parentId, node.parent?.viewIdResourceName)) &&
+      (not == null || !not.matches(node, textOf)) &&
       // Last, because every ancestor is a call to the app.
       (inside == null || node.ancestors().any { inside.matches(it, textOf) }) &&
       // After that, because it can look at many more items.
@@ -125,6 +127,7 @@ data class NodeQuery(
         "parentId",
         "inside",
         "has",
+        "not",
       )
 
     fun of(json: JSONObject, nested: Boolean = false): NodeQuery {
@@ -143,6 +146,8 @@ data class NodeQuery(
         inside = if (nested) null else json.optJSONObject("inside")?.let { of(it, nested = true) },
         // One level too: a nested one would search everything inside every item it looks at.
         has = if (nested) null else json.optJSONObject("has")?.let { of(it, nested = true) },
+        // One level, and about the item itself only, so it costs no more calls to the app.
+        not = if (nested) null else json.optJSONObject("not")?.let { of(it, nested = true) },
       )
     }
 
