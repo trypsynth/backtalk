@@ -1,0 +1,102 @@
+name: Stable release
+
+# Promotes the current development build to the rolling "stable" release, which the in-app updater
+# checks unless the user turned on Development builds. Run it by hand from the Actions tab once the
+# development build has been in use for a while without problems. It publishes the same APKs that
+# are on the "dev" pre-release, without building them again, so stable users get exactly the build
+# that development users have tried.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version of this stable release, such as 0.1.0
+        required: true
+        type: string
+
+concurrency:
+  group: stable-release
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The full history and the tags give the build number and the release notes.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Promote the development build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "The version must be three numbers with dots between them, such as 0.1.0." >&2
+            exit 1
+          fi
+          if git rev-parse --verify --quiet "refs/tags/v$VERSION" > /dev/null; then
+            echo "Version $VERSION has already been released." >&2
+            exit 1
+          fi
+          hash=$(git rev-parse 'refs/tags/dev^{commit}')
+          short=${hash:0:7}
+          # The offset as it was in the promoted commit, as the build job read it.
+          offset=$(git show "$hash:version.gradle" | awk '/^def buildNumberOffset = /{print $4}')
+          count=$(( $(git rev-list --count "$hash") + offset ))
+          # The dev tag moves before its APKs are replaced. If the release doesn't name this build
+          # yet, its APKs may still be the previous build's, so stop and try again later.
+          published=$(gh release view dev --json body --jq .body | awk '/^build: /{print $2; exit}')
+          if [ "$published" != "$count" ]; then
+            echo "The dev release holds build $published, but its tag is build $count. Try again when the development build has been published." >&2
+            exit 1
+          fi
+          gh release download dev --pattern 'backtalk*.apk' --dir apks
+          for apk in backtalk.apk backtalk-wear.apk backtalk-nogms.apk; do
+            if [ ! -s "apks/$apk" ]; then
+              echo "The dev release has no $apk." >&2
+              exit 1
+            fi
+          done
+          # The same format as the development build's notes, which the updater reads: the first
+          # line is "build: <commit count>", and each later line is "- <short hash> <subject>",
+          # newest first. It lists enough commits to reach the previous stable release, so that
+          # the updater shows everything that changed since then. The updater ignores any other
+          # lines, so the notes can be edited on GitHub afterwards.
+          commits=50
+          if previous=$(git rev-parse --verify --quiet 'refs/tags/stable^{commit}'); then
+            since=$(git rev-list --count "$previous..$hash")
+            if [ "$since" -eq 0 ]; then
+              echo "Build $count is already the stable release." >&2
+              exit 1
+            fi
+            # One more, so that the previous stable build is in the list for the updater to find.
+            commits=$(( since + 1 ))
+            if [ "$commits" -gt 500 ]; then commits=500; fi
+          fi
+          {
+            echo "build: $count"
+            echo
+            git log -n "$commits" --format='%H %s' "$hash" | while IFS= read -r line; do
+              echo "- ${line:0:7} ${line:41}"
+            done
+          } > release-notes.md
+          title="Backtalk $VERSION (build $count)"
+          tag=stable
+          if gh release view "$tag" > /dev/null 2>&1; then
+            git tag -f "$tag" "$hash"
+            git push -f origin "refs/tags/$tag"
+            gh release upload "$tag" apks/backtalk.apk apks/backtalk-wear.apk apks/backtalk-nogms.apk --clobber
+            gh release edit "$tag" --title "$title" --notes-file release-notes.md --prerelease=false --latest
+          else
+            gh release create "$tag" apks/backtalk.apk apks/backtalk-wear.apk apks/backtalk-nogms.apk --latest --target "$hash" --title "$title" --notes-file release-notes.md
+          fi
+          # A tag that stays on this version's commit. The release itself is the rolling "stable"
+          # one, which the updater reads. It comes last, so that a run that failed can be run
+          # again with the same version.
+          git tag "v$VERSION" "$hash"
+          git push origin "refs/tags/v$VERSION"

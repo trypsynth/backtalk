@@ -116,7 +116,8 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: tools/smoke_test.sh "$(find apks -name 'backtalk-phone-debug.apk' -path '*phone*' | head -n 1)"
 
-  # Replaces the rolling "dev" pre-release that the in-app updater checks. The first line of the
+  # Replaces the rolling "dev" pre-release that the in-app updater checks when Development builds
+  # is on. The Stable release workflow copies a build from here to "stable". The first line of the
   # notes is "build: <commit count>", and each later line is "- <short hash> <subject>", newest
   # first. The "latest" pre-release stays frozen on the last build with the old app ID,
   # com.android.talkback, which moves people on older builds to this one with their settings.

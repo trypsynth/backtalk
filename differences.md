@@ -787,7 +787,7 @@ Backtalk installs as `fyi.quin.backtalk`, so it installs next to Google's TalkBa
 
 ### Built-in updates
 
-Backtalk checks GitHub for new development builds and installs them when you tap its notification. For more information, see [Updates](README.md#updates).
+Backtalk checks GitHub for new stable releases and installs them when you tap its notification. To get each change as soon as it's made instead, turn on **Development builds** in Backtalk settings. For more information, see [Updates](README.md#updates).
 
 ## Android TV
 
