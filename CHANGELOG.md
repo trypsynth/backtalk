@@ -19,6 +19,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - In some apps, an item you touched was cut off and read again from the start while your finger rested on it. It's now read once.
 - Taps with two or more fingers run as your fingers lift when no gesture with more taps is assigned, without the short wait.
 - Typing echo by word reads a hyphenated word such as "well-known" whole, and no longer reads the first part of "don't" when you type the apostrophe.
+- Removed the experimental Verbosity switch Match volume announcements to speech on Bluetooth.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.

@@ -52,7 +52,6 @@ class VolumeAnnouncer(
 ) {
   private val audioManager = context.getSystemService(AudioManager::class.java)
   private val handler = Handler(Looper.getMainLooper())
-  private val quietBeforeAnnouncement = QuietBeforeAnnouncement(context)
 
   /** Whether a volume key is held, so that its repeated changes are kept quiet. */
   private var volumeKeyHeld = false
@@ -98,7 +97,7 @@ class VolumeAnnouncer(
     if (change != null) announceVolumeNow(change.streamType, change.brief)
   }
 
-  /** Starts following outputs, and accessibility audio for announcements made on Bluetooth. */
+  /** Starts following outputs. */
   fun start() {
     for (stream in PER_OUTPUT_STREAMS) {
       lastLevels[stream] = StreamLevel(outputOf(stream), audioManager.getStreamVolume(stream))
@@ -109,7 +108,6 @@ class VolumeAnnouncer(
       IntentFilter(AudioManagerCompatUtils.STREAM_DEVICES_CHANGED_ACTION),
       ContextCompat.RECEIVER_NOT_EXPORTED,
     )
-    quietBeforeAnnouncement.start()
   }
 
   /** Stops following outputs and audio, and drops a held key's volume still to be said. */
@@ -117,7 +115,6 @@ class VolumeAnnouncer(
     context.unregisterReceiver(outputReceiver)
     lastLevels.clear()
     forgetHold()
-    quietBeforeAnnouncement.stop()
   }
 
   /**
@@ -129,7 +126,6 @@ class VolumeAnnouncer(
    * the same level again, which isn't a change either.
    */
   fun isIgnoredChange(streamType: Int, volume: Int): Boolean {
-    if (quietBeforeAnnouncement.isOwnChange(streamType, volume)) return true
     if (streamType !in PER_OUTPUT_STREAMS) return false
     val last = lastLevels[streamType]
     val byKey = changedByVolumeKey()
@@ -213,23 +209,8 @@ class VolumeAnnouncer(
 
   /** @param brief whether to say only the percentage, without the stream name */
   private fun announceVolumeNow(streamType: Int, brief: Boolean) {
-    // A newer change replaces an announcement still waiting for quiet.
-    quietBeforeAnnouncement.cancel()
     if (!monitor.speakVolumeChanges() || isInCall()) return
-    // On Bluetooth, a new media volume is said at the level speech has from now on, after a nudge
-    // of the accessibility volume or once earlier speech has stopped. Continuous reading is not
-    // stopped for it.
-    quietBeforeAnnouncement.announce(
-      streamType,
-      /* keepSpeech= */ continuousReading.asBoolean,
-      {
-        pipeline.returnFeedback(
-          EVENT_ID_UNTRACKED,
-          Feedback.Part.builder().setInterruptAllFeedback(true),
-        )
-      },
-      { speakVolume(streamType, brief) },
-    )
+    speakVolume(streamType, brief)
   }
 
   private fun speakVolume(streamType: Int, brief: Boolean) {
