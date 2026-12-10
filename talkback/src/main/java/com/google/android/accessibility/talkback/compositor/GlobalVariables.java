@@ -196,7 +196,6 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   private boolean controlSoundsOn = false;
   private Set<Integer> controlSounds = Collections.emptySet();
   private Set<Integer> heardControlSounds = Collections.emptySet();
-  private boolean speakControlSoundRoles = false;
   // The control sound playing for the focus being described, or 0.
   private int roleSoundOfFocus = 0;
   @DescriptionOrder private int descriptionOrder = DESC_ORDER_ROLE_NAME_STATE_POSITION;
@@ -680,16 +679,14 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   }
 
   /**
-   * Sets whether control sounds are heard, the ones that are heard or felt as vibrations, the ones
-   * of those that are heard, and whether the kind of control is still spoken when its sound
-   * plays.
+   * Sets whether control sounds are heard, the ones that are heard or felt as vibrations, and the
+   * ones of those that are heard.
    */
   public void setControlSounds(
-      boolean on, Set<Integer> sounds, Set<Integer> heard, boolean speakRoles) {
+      boolean on, Set<Integer> sounds, Set<Integer> heard) {
     controlSoundsOn = on;
     controlSounds = sounds;
     heardControlSounds = heard;
-    speakControlSoundRoles = speakRoles;
   }
 
   /**
@@ -719,7 +716,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
    * Controls of that kind do not have their kind spoken, unless the user asked for it.
    */
   public void setRoleSoundOfFocus(int sound) {
-    roleSoundOfFocus = speakControlSoundRoles ? 0 : sound;
+    roleSoundOfFocus = sound;
   }
 
   /** Returns whether the sound playing for the focus already tells what kind of control it is. */

@@ -3941,8 +3941,7 @@ public class TalkBackService extends AccessibilityServiceCompat
     globalVariables.setControlSounds(
         auditoryEnabled && ControlSoundsSettings.isOn(prefs),
         controlFeedback,
-        heardControls,
-        ControlSoundsSettings.speakRoles(prefs));
+        heardControls);
 
     if (audioDeviceRouter != null) {
       String audioOutputPref =

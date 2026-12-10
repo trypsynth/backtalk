@@ -20,6 +20,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Taps with two or more fingers run as your fingers lift when no gesture with more taps is assigned, without the short wait.
 - Typing echo by word reads a hyphenated word such as "well-known" whole, and no longer reads the first part of "don't" when you type the apostrophe.
 - Removed the experimental Verbosity switch Match volume announcements to speech on Bluetooth.
+- Removed Still say the kind of control from Sound and vibration. A control sound replaces the word, and each sound has its own switch.
 - With lift to activate on the navigation bar, Backtalk always says the button a tap pressed. The switch for it is gone.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.

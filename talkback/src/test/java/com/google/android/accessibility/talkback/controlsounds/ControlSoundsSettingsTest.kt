@@ -35,7 +35,6 @@ class ControlSoundsSettingsTest {
   @Test
   fun offByDefault() {
     assertFalse(ControlSoundsSettings.isOn(prefs))
-    assertFalse(ControlSoundsSettings.speakRoles(prefs))
     assertTrue(ControlSoundsSettings.playingSounds(prefs, true, emptySet(), allChosen).isEmpty())
   }
 

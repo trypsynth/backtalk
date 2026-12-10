@@ -374,7 +374,7 @@ Backtalk has no control sounds or vibrations of its own: they come from the soun
 
 A row that isn't a control itself, such as a row in Settings, plays the sound of the control in it, such as its switch, and otherwise the sound for its kind of item, such as a list item. Plain text and keys on the keyboard keep the usual focus sound. Moving into or out of a list plays the list sound and the control's sound together, with the control's vibration.
 
-To keep hearing the kind of control as well, turn on **Still say the kind of control** in **Sound and vibration**. Each control sound and vibration also has its own switch in **Individual sounds and vibrations**.
+Each control sound and vibration also has its own switch in **Individual sounds and vibrations**.
 
 ### 3D audio
 
