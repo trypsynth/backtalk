@@ -29,11 +29,6 @@
       android:key="@string/pref_touch_stops_speech_key"
       android:title="@string/title_pref_touch_stops_speech" />
   <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
-      android:defaultValue="true"
-      android:key="pref_speak_nav_bar_buttons"
-      android:summary="@string/summary_pref_speak_nav_bar_buttons"
-      android:title="@string/title_pref_speak_nav_bar_buttons" />
-  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_volume_keys_adjust_sliders_default"
       android:key="@string/pref_volume_keys_adjust_sliders_key"
       android:summary="@string/summary_pref_volume_keys_adjust_sliders"

@@ -389,7 +389,7 @@ class DirectTouchController(
    * bar would act without a word. The app that draws the bar reports the press, sometimes twice.
    */
   private fun speakNavBarButton(event: AccessibilityEvent) {
-    if (!isNavBarDirect() || !DirectTouchSettings.isNavBarSpeechEnabled(prefs)) {
+    if (!isNavBarDirect()) {
       return
     }
     val label =
