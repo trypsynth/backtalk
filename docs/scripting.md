@@ -192,6 +192,14 @@ adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.t
 
 Each action has a `title` and one of `click`, `longClick`, `focus`, `scrollForward`, `scrollBackward` or `speak`. All but `speak` take the item to act on, as an id or a query, and need the `actions` permission. `speak` takes text, or `{ textOf: item }`, which needs `screen`. Actions in rules need the `input` permission.
 
+An action can go on with up to 5 more steps in `then`, each a verb and its item without a title:
+
+```js
+{ title: 'Add to queue', click: 'menu_button', then: [{ click: { text: 'Add to queue' } }] }
+```
+
+Backtalk does a step once its item is on the screen, looking in the window in front every 150 milliseconds for up to 3 seconds, so a step can act on a menu or dialog that the step before it opened. If the item doesn't appear, the action stops there with a sound and a line in the script's log. An older build ignores `then` and does only the first step, so set `minBuild`. Needs build 577.
+
 Backtalk looks for the item inside the focused item first, and then on the whole screen. In a list where every row has the same button, the second search finds the first row's button, so use the [`onActions` hook](#hooks) there and search from the row yourself.
 
 ## Queries

@@ -34,6 +34,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Scripts: stopSpeech, isSpeaking and lastSpoken stop speech, tell whether Backtalk is speaking, and give the last text it said.
 - Scripts: screen.inputFocused gives the field with the cursor, system.openUrl opens a link, and device.battery gives the battery level.
 - Scripts: a query can match an item's text with a regular expression, textMatches.
+- Scripts: an action in a rule can go on with more steps in then, such as pressing a menu button and then an item in the menu, without code.
 - Scripts: a computer can read the screen as Backtalk sees it, load a script and read its log over adb, for writing scripts. See the scripting guide.
 
 ## 0.1.0

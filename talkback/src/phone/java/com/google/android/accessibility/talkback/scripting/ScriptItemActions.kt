@@ -23,7 +23,12 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils
 import org.json.JSONObject
 
-class ScriptItemActions(private val handler: Handler, private val feedback: ScriptFeedback) {
+class ScriptItemActions(
+  private val handler: Handler,
+  private val feedback: ScriptFeedback,
+  /** The top item of the window in front, where the item of a later step appears. */
+  private val activeRoot: () -> AccessibilityNodeInfoCompat? = { null },
+) {
   private class Offered(
     val node: AccessibilityNodeInfoCompat,
     val time: Long,
@@ -77,7 +82,7 @@ class ScriptItemActions(private val handler: Handler, private val feedback: Scri
     rules
       .actions(node)
       .filter { (runtime, action) ->
-        action.permission?.let { runtime.allowed(it, "The action ${action.title}") } != false
+        action.permissions.all { runtime.allowed(it, "The action ${action.title}") }
       }
       .map { (runtime, action) ->
         @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
@@ -115,6 +120,45 @@ class ScriptItemActions(private val handler: Handler, private val feedback: Scri
     node: AccessibilityNodeInfoCompat,
   ) {
     val target = action.target?.let { find(node, it) ?: return missing(runtime, action) }
+    perform(runtime, action, target)
+    continueWith(runtime, action.then, node)
+  }
+
+  /**
+   * Does the steps after the first, each once its item is on the screen. A press usually opens
+   * what the next step acts on, such as a menu, a moment later and in a window of its own.
+   */
+  private fun continueWith(
+    runtime: ScriptRuntime,
+    steps: List<RuleItemAction>,
+    node: AccessibilityNodeInfoCompat,
+    waitUntil: Long = SystemClock.uptimeMillis() + STEP_WAIT_MS,
+  ) {
+    val step = steps.firstOrNull() ?: return
+    handler.postDelayed(
+      {
+        ScriptThread.busy {
+          val target = step.target?.let { findOnScreen(node, it) }
+          when {
+            !runtime.isLoaded -> Unit
+            step.target == null || target != null -> {
+              perform(runtime, step, target)
+              continueWith(runtime, steps.drop(1), node)
+            }
+            SystemClock.uptimeMillis() < waitUntil -> continueWith(runtime, steps, node, waitUntil)
+            else -> missing(runtime, step)
+          }
+        }
+      },
+      STEP_POLL_MS,
+    )
+  }
+
+  private fun perform(
+    runtime: ScriptRuntime,
+    action: RuleItemAction,
+    target: AccessibilityNodeInfoCompat?,
+  ) {
     when (action.verb) {
       RuleItemAction.Verb.SPEAK -> {
         val text = action.text ?: target?.let { runtime.textOf(it) ?: it.contentDescription }
@@ -129,6 +173,13 @@ class ScriptItemActions(private val handler: Handler, private val feedback: Scri
     ScriptLog.add(runtime.id, ScriptLog.Level.WARN, "${action.title}: found no ${action.target}")
     feedback.playSound(R.raw.complete)
   }
+
+  private fun findOnScreen(
+    node: AccessibilityNodeInfoCompat,
+    query: NodeQuery,
+  ): AccessibilityNodeInfoCompat? =
+    activeRoot()?.let { query.firstIn(it, SystemClock.uptimeMillis() + FIND_LIMIT_MS) }
+      ?: find(node, query)
 
   private fun find(node: AccessibilityNodeInfoCompat, query: NodeQuery): AccessibilityNodeInfoCompat? {
     val deadline = SystemClock.uptimeMillis() + FIND_LIMIT_MS
@@ -170,5 +221,7 @@ class ScriptItemActions(private val handler: Handler, private val feedback: Scri
     private const val LIMIT_MS = 250L
     private const val REUSE_MS = 1000L
     private const val FIND_LIMIT_MS = 1000L
+    private const val STEP_POLL_MS = 150L
+    private const val STEP_WAIT_MS = 3000L
   }
 }

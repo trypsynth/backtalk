@@ -47,7 +47,7 @@ class ScriptManager(
     !closed && speechStateVersion == appliedSpeechStateVersion
   }
   private val events = ScriptEventDelivery(scriptHandler) { loaded.values }
-  private val actions = ScriptItemActions(scriptHandler, feedback)
+  private val actions = ScriptItemActions(scriptHandler, feedback, ::activeRoot)
   private val navigator = ScriptNavigator(this)
   private val errors = ErrorCounter()
   private val compatibilityWarned = HashSet<String>()

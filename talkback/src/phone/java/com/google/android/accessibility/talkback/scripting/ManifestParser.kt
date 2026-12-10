@@ -235,11 +235,25 @@ class ManifestParser(private val strict: Boolean) {
     array.objects("action", MAX_RULE_ACTIONS).mapNotNull { unlessUnsupported { itemAction(it) } }
 
   private fun itemAction(json: JSONObject): RuleItemAction? {
-    val verbs = RuleItemAction.Verb.entries
-    val unknown = json.unknownKeys(verbs.map { it.key }.toSet() + "title")
-    unknown.forEach(::leaveOut)
     val title = json.optionalString("title")?.trim().orEmpty()
     manifestCheck(title.isNotEmpty()) { "An action needs a title" }
+    val first = actionStep(json, title, setOf("title", "then")) ?: return null
+    manifestCheck(!json.has("then") || json.opt("then") is JSONArray) {
+      "then is a list of steps, such as [{ click: 'ok_button' }]"
+    }
+    val then =
+      json.optJSONArray("then").objects("step", MAX_ACTION_STEPS).map {
+        // A step this Backtalk doesn't know would leave the action half done.
+        actionStep(it, title, emptySet()) ?: throw UnsupportedField("then")
+      }
+    return first.copy(then = then)
+  }
+
+  /** One thing an action does: a verb and what it acts on. */
+  private fun actionStep(json: JSONObject, title: String, otherKeys: Set<String>): RuleItemAction? {
+    val verbs = RuleItemAction.Verb.entries
+    val unknown = json.unknownKeys(verbs.map { it.key }.toSet() + otherKeys)
+    unknown.forEach(::leaveOut)
     if (unknown.isNotEmpty() && verbs.none { json.has(it.key) }) return null
     val verb =
       verbs.singleOrNull { json.has(it.key) }
@@ -417,6 +431,7 @@ class ManifestParser(private val strict: Boolean) {
     const val MAX_RULES = 500
     const val MAX_MATCH_RULES = 100
     const val MAX_RULE_ACTIONS = 10
+    const val MAX_ACTION_STEPS = 5
     const val MAX_COMMANDS = 50
     const val MAX_NAVIGATION = 20
     const val MIN_LONG_PRESS_AFTER = 100

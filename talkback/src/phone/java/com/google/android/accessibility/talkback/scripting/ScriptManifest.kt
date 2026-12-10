@@ -159,6 +159,8 @@ data class RuleItemAction(
   val verb: Verb,
   val target: NodeQuery? = null,
   val text: String? = null,
+  /** What to do next, each once its item has appeared. */
+  val then: List<RuleItemAction> = emptyList(),
 ) {
   enum class Verb(val key: String) {
     CLICK("click"),
@@ -176,6 +178,10 @@ data class RuleItemAction(
         target != null -> ScriptPermission.SCREEN
         else -> null
       }
+
+  /** What the action and the steps after it need. */
+  val permissions: Set<ScriptPermission>
+    get() = (listOf(this) + then).mapNotNull { it.permission }.toSet()
 }
 
 sealed class CommandBinding(val key: String) {

@@ -281,6 +281,54 @@ class ManifestParserTest {
   }
 
   @Test
+  fun aRuleActionCanGoOnWithMoreSteps() {
+    val action =
+      rule(
+          """{"id":"row","actions":[{"title":"Add to queue","click":"menu","then":[
+            {"click":{"text":"Add to queue"}},
+            {"speak":"Added"}]}]}"""
+        )
+        .actions
+        .single()
+
+    assertEquals(NodeQuery(id = "menu"), action.target)
+    assertEquals(2, action.then.size)
+    assertEquals(RuleItemAction.Verb.CLICK, action.then[0].verb)
+    assertEquals(NodeQuery(text = "Add to queue"), action.then[0].target)
+    assertEquals("Added", action.then[1].text)
+    assertEquals(setOf(ScriptPermission.ACTIONS), action.permissions)
+  }
+
+  @Test
+  fun theStepsOfARuleActionAddTheirPermissions() {
+    val action =
+      rule("""{"id":"row","actions":[{"title":"Open and read","click":"menu","then":[
+        {"speak":{"textOf":"status"}}]}]}""")
+        .actions
+        .single()
+    assertEquals(setOf(ScriptPermission.ACTIONS, ScriptPermission.SCREEN), action.permissions)
+  }
+
+  @Test
+  fun stepsThatAreNotAListOrDoNothingAreRejected() {
+    assertTrue(
+      "then is a list" in
+        rejectsRule("""{"id":"row","actions":[{"title":"A","click":"menu","then":{"click":"x"}}]}""")
+    )
+    assertTrue(
+      "needs one of" in
+        rejectsRule("""{"id":"row","actions":[{"title":"A","click":"menu","then":[{}]}]}""")
+    )
+    assertTrue(
+      "At most 5 steps" in
+        rejectsRule(
+          """{"id":"row","actions":[{"title":"A","click":"menu","then":[
+            {"click":"a"},{"click":"b"},{"click":"c"},{"click":"d"},{"click":"e"},{"click":"f"}]}]}"""
+        )
+    )
+  }
+
+  @Test
   fun aSpeakActionSaysTextOrAnItemsText() {
     val actions =
       rule(
