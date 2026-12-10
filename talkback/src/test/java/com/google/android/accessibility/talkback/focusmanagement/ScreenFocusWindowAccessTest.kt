@@ -100,9 +100,9 @@ class ScreenFocusWindowAccessTest {
   private fun event(type: Int) = restorer.onAccessibilityEvent(AccessibilityEvent.obtain(type))
   private fun settle(ms: Long = 160) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
 
-  @Test fun defaultOffDoesNotCaptureOrRestoreEvenWithScrollingEnabled() {
+  @Test fun offDoesNotCaptureOrRestoreEvenWithScrollingEnabled() {
     val prefs = service.getSharedPreferences("window-access", Context.MODE_PRIVATE)
-    prefs.edit().remove(ScreenFocusRestorer.ENABLE_PREFERENCE)
+    prefs.edit().putBoolean(ScreenFocusRestorer.ENABLE_PREFERENCE, false)
       .putBoolean(ScreenFocusRestorer.SCROLL_PREFERENCE, true).commit()
     settle()
     activeRoot = screen("List")

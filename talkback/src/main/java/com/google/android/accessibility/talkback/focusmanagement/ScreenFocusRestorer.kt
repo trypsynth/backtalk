@@ -135,7 +135,7 @@ class ScreenFocusRestorer internal constructor(
   }
 
   private fun enabled() = !stopped && !FormFactorUtils.isAndroidWear() &&
-    !FormFactorUtils.isAndroidTv() && prefs.getBoolean(ENABLE_PREFERENCE, false)
+    !FormFactorUtils.isAndroidTv() && prefs.getBoolean(ENABLE_PREFERENCE, true)
 
   private fun authorized(now: Long = SystemClock.uptimeMillis()): Boolean =
     history.pending(now) != null || backRequestedAt?.let {
