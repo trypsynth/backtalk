@@ -124,7 +124,20 @@ class ScriptStore private constructor(private val context: Context) {
     }
   }
 
+  /** Where the script was installed from, if that was a source. */
+  fun origin(id: String): ScriptOrigin? =
+    index.getString(ORIGIN + id, null)?.split('\n')?.takeIf { it.size == 2 }?.let {
+      ScriptOrigin(it[0], it[1])
+    }
+
+  /** Remembers where the script came from, or forgets it when [origin] is null. */
+  fun setOrigin(id: String, origin: ScriptOrigin?) =
+    index.edit {
+      if (origin == null) remove(ORIGIN + id) else putString(ORIGIN + id, "${origin.source}\n${origin.file}")
+    }
+
   fun remove(id: String) {
+    setOrigin(id, null)
     updateScripts { list -> list.filterNot { it.id == id } }
     codeDir(id).deleteRecursively()
     dataPrefs(id).edit { clear() }
@@ -326,6 +339,7 @@ class ScriptStore private constructor(private val context: Context) {
   companion object {
     private const val TAG = "ScriptStore"
     private const val INDEX_PREFS = "backtalk_scripts"
+    private const val ORIGIN = "origin_"
     private const val KEY_INDEX = "index"
     private const val KEY_ALL_OFF = "all_off"
     const val EXAMPLE_ID = "example-plugin"

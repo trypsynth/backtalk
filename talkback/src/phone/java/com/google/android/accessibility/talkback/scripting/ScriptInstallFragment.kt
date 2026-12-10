@@ -23,16 +23,44 @@ import java.util.concurrent.Executors
 /** A screen that installs scripts, after listing what each one can do. */
 abstract class ScriptInstallFragment : ScriptScreenFragment() {
 
-  protected fun read(bytes: () -> ByteArray) {
+  /** Reads a script and asks to install it. [origin] is where it came from, if that is a source. */
+  protected fun read(origin: ScriptOrigin? = null, bytes: () -> ByteArray) {
     executor.execute {
       val result = runCatching { ScriptPackage.read(bytes()) }
       view?.post {
-        if (isAdded) result.fold(::confirmInstall) { importFailed(it.message) }
+        if (isAdded) result.fold({ confirmInstall(it, origin) }) { importFailed(it.message) }
       }
     }
   }
 
-  private fun confirmInstall(pkg: ScriptPackage) {
+  /**
+   * Looks in the user's script sources for another version of an installed script, and asks to
+   * install it. A version is another one when its number differs, so a source can also take a
+   * script back to an older one.
+   */
+  protected fun checkForUpdate(installed: ScriptManifest) {
+    val context = requireContext().applicationContext
+    val origin = store.origin(installed.id)
+    toast(R.string.script_update_checking)
+    executor.execute {
+      val result = runCatching { ScriptUpdates.find(context, installed.id, origin) }
+      view?.post {
+        if (!isAdded) return@post
+        result.fold({ found ->
+          when {
+            found == null -> toast(getString(R.string.script_update_not_found, installed.name))
+            found.pkg.manifest.version == installed.version ->
+              toast(getString(R.string.script_up_to_date, installed.name, installed.version))
+            else -> confirmInstall(found.pkg, found.origin)
+          }
+        }) {
+          toast(getString(R.string.script_source_failed, it.message ?: it.javaClass.simpleName))
+        }
+      }
+    }
+  }
+
+  private fun confirmInstall(pkg: ScriptPackage, origin: ScriptOrigin?) {
     val context = requireContext()
     val translations =
       ScriptTranslations.load(ScriptTranslations.languageOf(context)) { pkg.files[it] }
@@ -58,7 +86,7 @@ abstract class ScriptInstallFragment : ScriptScreenFragment() {
     val message =
       if (existing == null) installMessage(manifest, warning)
       else updateMessage(existing.manifest, manifest, added, warning)
-    confirm(title, message, button) { install(pkg, granted, done) }
+    confirm(title, message, button) { install(pkg, granted, done, origin) }
   }
 
   private fun installMessage(manifest: ScriptManifest, warning: String?): String {
@@ -105,9 +133,16 @@ abstract class ScriptInstallFragment : ScriptScreenFragment() {
       )
       .joinToString("\n\n")
 
-  private fun install(pkg: ScriptPackage, granted: Set<ScriptPermission>, done: String) =
+  private fun install(
+    pkg: ScriptPackage,
+    granted: Set<ScriptPermission>,
+    done: String,
+    origin: ScriptOrigin?,
+  ) =
     try {
       store.install(pkg, granted)
+      // A file imported by hand over a script from a source keeps that source for later checks.
+      origin?.let { store.setOrigin(pkg.manifest.id, it) }
       toast(done)
     } catch (e: IOException) {
       importFailed(e.message)

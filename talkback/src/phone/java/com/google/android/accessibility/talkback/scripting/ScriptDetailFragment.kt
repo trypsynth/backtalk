@@ -23,7 +23,7 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import com.google.android.accessibility.talkback.R
 
-class ScriptDetailFragment : ScriptScreenFragment() {
+class ScriptDetailFragment : ScriptInstallFragment() {
 
   public override fun getTitle(): CharSequence =
     store.find(scriptId)?.manifest?.name ?: getText(R.string.title_pref_scripts)
@@ -91,6 +91,12 @@ class ScriptDetailFragment : ScriptScreenFragment() {
   }
 
   private fun addManagement(category: PreferenceGroup, manifest: ScriptManifest) {
+    category.action(
+      getString(R.string.script_check_update),
+      getString(R.string.script_check_update_summary, manifest.version),
+    ) {
+      checkForUpdate(manifest)
+    }
     category.action(getString(R.string.script_move_up), getString(R.string.script_order_summary)) {
       store.move(scriptId, -1)
     }

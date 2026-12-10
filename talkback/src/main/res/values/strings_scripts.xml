@@ -73,6 +73,16 @@
     <string name="script_installed"><xliff:g id="name">%1$s</xliff:g> installed</string>
     <!-- Shown after a script is updated. [CHAR LIMIT=NONE] -->
     <string name="script_updated"><xliff:g id="name">%1$s</xliff:g> updated to <xliff:g id="version">%2$s</xliff:g></string>
+    <!-- Button on a script's page that looks in the user's script sources for a newer version of that script. [CHAR LIMIT=40] -->
+    <string name="script_check_update">Check for update</string>
+    <!-- Summary of the check for update button on a script's page, with the version that is installed. [CHAR LIMIT=NONE] -->
+    <string name="script_check_update_summary">Version <xliff:g id="version" example="1.5.2">%1$s</xliff:g></string>
+    <!-- Toast shown while Backtalk looks for a newer version of a script. [CHAR LIMIT=NONE] -->
+    <string name="script_update_checking">Checking for an update</string>
+    <!-- Toast shown when the installed version of a script is the one its source has. [CHAR LIMIT=NONE] -->
+    <string name="script_up_to_date"><xliff:g id="name" example="YouTube video actions">%1$s</xliff:g> <xliff:g id="version" example="1.5.2">%2$s</xliff:g> is up to date</string>
+    <!-- Toast shown when none of the user's script sources has the script. Script sources is the name of a settings screen. [CHAR LIMIT=NONE] -->
+    <string name="script_update_not_found"><xliff:g id="name" example="YouTube video actions">%1$s</xliff:g> isn\'t in any of your script sources. Add its source in Script sources, or import the new file.</string>
     <!-- Shown when a script file cannot be imported. [CHAR LIMIT=NONE] -->
     <string name="script_import_failed">Import failed. <xliff:g id="reason">%1$s</xliff:g></string>
     <!-- Marks a permission that gives a script a lot of access. [CHAR LIMIT=NONE] -->
