@@ -12,7 +12,7 @@ Backtalk is meant to be TalkBack, but faster, with a few things put back that Ta
 *   Small improvements to things TalkBack already does.
 *   Translations.
 
-New features that TalkBack has never had are rarely taken, especially ones that add settings screens or gestures, or that change how touch, focus or speech work. Many of them can be written as a [script](docs/scripting.md) instead, and changes to the scripting API that make that possible are welcome. If you'd like a screen reader that takes more new features, [SandFly](https://github.com/aaron-gh/sandfly) is a fork of Backtalk that does.
+New features that TalkBack has never had are rarely taken, especially ones that add settings screens or gestures, or that change how touch, focus or speech work. Many of them can be written as a [script](docs/scripting.md) instead, and changes to the scripting API that make that possible are welcome.
 
 ## Pull requests
 
