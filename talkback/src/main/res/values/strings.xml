@@ -168,7 +168,7 @@
       Description: Explains that enabling this routes TalkBack speech through the accessibility stream,
       allowing independent volume control. [CHAR LIMIT=NONE]
     -->
-    <string name="summary_pref_use_accessibility_stream">Speech and sounds use the accessibility volume, so you can set them apart from media. When off, they use the media volume.</string>
+    <string name="summary_pref_use_accessibility_stream">Speech and sounds use the accessibility volume, so you can set them apart from media. When off, they use the media volume. Sounds from other apps, such as the beeps of voice typing, still use the accessibility volume.</string>
     <!--
       Source: Title for the "speak long text in phrases" toggle.
       Description: When on, Backtalk sends long text to the speech engine as separate phrases. [CHAR LIMIT=NONE]
@@ -327,14 +327,20 @@
     -->
     <string name="value_device_unlocked">Device unlocked.</string>
 
-    <!-- Settings for what Backtalk says when the screen turns off or on and when the phone is unlocked. [CHAR LIMIT=NONE] -->
+    <!-- Settings for what Backtalk says when the screen turns off or on, on the lock screen, and when the phone is unlocked. [CHAR LIMIT=NONE] -->
     <string name="title_pref_screen_announcements">Screen on and off</string>
     <!-- [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_screen_announcements">Choose what Backtalk says when the screen turns off or on, and when the phone is unlocked</string>
+    <string name="summary_pref_screen_announcements">Choose what Backtalk says when the screen turns off or on, on the lock screen, and when the phone is unlocked</string>
     <!-- Heading for the settings used when the screen turns off. [CHAR LIMIT=NONE] -->
     <string name="title_screen_announcements_screen_off">When the screen turns off</string>
     <!-- Heading for the settings used when the screen turns on. [CHAR LIMIT=NONE] -->
     <string name="title_screen_announcements_screen_on">When the screen turns on</string>
+    <!-- Heading for the settings used while the lock screen is showing. [CHAR LIMIT=NONE] -->
+    <string name="title_screen_announcements_lock_screen">On the lock screen</string>
+    <!-- Switch to speak the phone's repeated message saying where the fingerprint sensor is. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_lock_screen_fingerprint_location">Fingerprint sensor location</string>
+    <!-- Summary for the fingerprint sensor location switch. Some phones, such as Samsung Galaxy phones, repeat this message. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_lock_screen_fingerprint_location">Say where the fingerprint sensor is, such as \"The fingerprint sensor is centered in the lower part of the screen\", when the phone repeats it</string>
     <!-- Heading for the settings used when the phone is unlocked. [CHAR LIMIT=NONE] -->
     <string name="title_screen_announcements_unlock">When the phone is unlocked</string>
     <!-- Switch to say "Screen off" when the screen turns off. [CHAR LIMIT=NONE] -->
@@ -654,6 +660,10 @@
     <string name="title_pref_speak_volume_changes">Speak volume changes</string>
     <!-- Verbosity: summary of the switch for speaking volume changes. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_speak_volume_changes">Say the new volume after you press the volume keys</string>
+    <!-- Verbosity: switch for briefly changing the accessibility volume on Bluetooth headphones, so that a new media volume is said as loud as the speech after it. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_steady_bluetooth_volume">Match volume announcements to speech on Bluetooth (experimental)</string>
+    <!-- Verbosity: summary of the switch for steady volume announcements on Bluetooth headphones. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_steady_bluetooth_volume">On Bluetooth headphones, briefly change the accessibility volume so a new media volume is said as loud as the speech after it</string>
     <!--
       Source: Preference for speaking notifications as they arrive.
       Description: The user can turn this off to stop new notifications from being read aloud. [CHAR LIMIT=NONE]
@@ -2210,6 +2220,8 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="summary_lines">Read one line at a time</string>
     <!-- Summary for the navigation options menu or quick menu containing paragraphs. [CHAR_LIMIT=190] -->
     <string name="summary_paragraphs">Read one paragraph at a time</string>
+    <!-- Summary for the reading control that moves through text one sentence at a time. [CHAR_LIMIT=190] -->
+    <string name="summary_sentences">Read one sentence at a time</string>
     <!-- Summary for the navigation options menu containing windows. [CHAR_LIMIT=100] -->
     <string name="summary_windows">Jump to other windows, like volume controls or the navigation bar</string>
     <!-- Summary for the navigation options menu containing containers. [CHAR_LIMIT=70] -->
@@ -2621,6 +2633,10 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="title_pref_volume_keys_adjust_sliders">Volume keys adjust sliders</string>
     <!-- Summary of the switch that makes the volume keys adjust the focused slider instead of the volume. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_volume_keys_adjust_sliders">When a slider has focus, volume up and down change its value instead of the volume</string>
+    <!-- Title of the switch that makes the volume keys move the cursor of the text field being edited instead of changing the volume. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_keys_move_cursor">Volume keys move the cursor</string>
+    <!-- Summary of the switch that makes the volume keys move the cursor of the text field being edited, one character at a time, instead of changing the volume. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_volume_keys_move_cursor">While you type in a text field, volume up moves the cursor back one character and volume down moves it forward, instead of changing the volume</string>
     <!-- Summary of the wrap around setting in the reading controls list. [CHAR LIMIT=NONE]-->
     <string name="summary_support_wrap_around">Turn wrapping from the last item to the first on or off</string>
     <!-- Spoken when wrap around is turned on. [CHAR LIMIT=NONE]-->

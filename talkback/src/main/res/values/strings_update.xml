@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Title of the setting that checks GitHub for a newer development build of Backtalk. [CHAR LIMIT=40] -->
+    <!-- Title of the setting that checks GitHub for a newer build of Backtalk. [CHAR LIMIT=40] -->
     <string name="title_pref_check_for_updates">Check for updates</string>
     <!-- Summary of the check for updates setting, with the build number of the running app. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_check_for_updates">Build <xliff:g id="build" example="96">%1$d</xliff:g></string>
@@ -8,6 +8,10 @@
     <string name="title_pref_auto_update_check">Automatically check for updates</string>
     <!-- Summary of the automatic update check switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_auto_update_check">Check once a day and show a notification when a new build is available</string>
+    <!-- Title of the switch in Backtalk settings that chooses which builds updates come from. When it is off, Backtalk updates only to stable releases. When it is on, it updates to development builds, which are made from each change and are less tested. [CHAR LIMIT=40] -->
+    <string name="title_pref_development_builds">Development builds</string>
+    <!-- Summary of the development builds switch. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_development_builds">Update to each change as soon as it\'s made, before it\'s in a stable release</string>
 
     <!-- Title of the notification that says a new build is available. [CHAR LIMIT=NONE] -->
     <string name="update_notification_title">Backtalk update available</string>
@@ -26,8 +30,18 @@
     <string name="update_check_failed">Could not check for updates</string>
     <!-- Toast shown when the update download starts. [CHAR LIMIT=NONE] -->
     <string name="update_downloading">Downloading update</string>
-    <!-- Toast shown when the update cannot be downloaded or installed. [CHAR LIMIT=NONE] -->
+    <!-- Toast shown when the update was downloaded but cannot be installed, and Android gives no reason that Backtalk can explain. [CHAR LIMIT=NONE] -->
     <string name="update_install_failed">Could not install the update</string>
+    <!-- Toast shown when the update cannot be downloaded, for example because the connection dropped. [CHAR LIMIT=NONE] -->
+    <string name="update_download_failed">Could not download the update. Check your connection and try again.</string>
+    <!-- Toast shown when the device refuses to install the update, for example because of Google Play Protect, a protection feature of the device maker such as Samsung Auto Blocker, or a work policy. [CHAR LIMIT=NONE] -->
+    <string name="update_install_blocked">Your device blocked the update. Check Play Protect and your device\'s security settings.</string>
+    <!-- Toast shown when the update cannot replace the installed Backtalk because the two were signed by different people, for example when the user built Backtalk themselves or got it from somewhere other than GitHub. [CHAR LIMIT=NONE] -->
+    <string name="update_install_conflict">The update can\'t replace this copy of Backtalk. If you built it yourself or got it somewhere other than GitHub, uninstall it, then install Backtalk from GitHub.</string>
+    <!-- Toast shown when the device doesn't have enough free storage to install the update. [CHAR LIMIT=NONE] -->
+    <string name="update_install_no_storage">Not enough free storage to install the update</string>
+    <!-- Toast shown when the update doesn't work on this device, for example because its Android version is too old. [CHAR LIMIT=NONE] -->
+    <string name="update_install_incompatible">This update doesn\'t work on this device</string>
     <!-- Toast shown on a watch when the update cannot be downloaded over Wi-Fi, for example because the Wi-Fi connection dropped. [CHAR LIMIT=NONE] -->
     <string name="update_wifi_download_failed">Could not download the update over Wi-Fi</string>
     <!-- Toast shown when the user cancels the install. [CHAR LIMIT=NONE] -->

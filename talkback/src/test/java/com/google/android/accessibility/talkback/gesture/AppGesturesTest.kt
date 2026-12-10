@@ -52,6 +52,7 @@ class AppGesturesTest {
   fun tearDown() {
     mapping.onUnbind()
     AppGestures.setFocusedPackageForTesting(null)
+    AppGestures.setAppInFrontForTesting(null)
   }
 
   private fun setForApp(packageName: String, action: Int) {
@@ -78,6 +79,21 @@ class AppGesturesTest {
 
     focusIn("com.example.other")
     assertEquals(usual, swipeRight())
+  }
+
+  @Test
+  fun anAppsGestureDoesNotFollowTheUserIntoAnotherApp() {
+    setForApp("com.example.reader", R.string.shortcut_value_unassigned)
+    setForApp("com.example.player", R.string.shortcut_value_scroll_forward)
+    focusIn("com.example.reader")
+
+    // Left the reader, and nothing in the new app has focus yet.
+    AppGestures.setAppInFrontForTesting { "com.example.mail" }
+    assertEquals(context.getString(R.string.shortcut_value_next), swipeRight())
+
+    focusIn("com.example.reader")
+    AppGestures.setAppInFrontForTesting { "com.example.player" }
+    assertEquals(context.getString(R.string.shortcut_value_scroll_forward), swipeRight())
   }
 
   @Test

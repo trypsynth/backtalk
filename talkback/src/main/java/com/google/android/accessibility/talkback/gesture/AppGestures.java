@@ -27,8 +27,11 @@ import android.os.Bundle;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity.TalkBackSubSettings;
 import com.google.android.accessibility.talkback.preference.base.AppGestureSettingsFragment;
+import com.google.android.accessibility.utils.FocusFinder;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.SettingsUtils;
 import com.google.android.accessibility.utils.monitor.ScreenMonitor;
@@ -37,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Supplier;
 
 public final class AppGestures {
   public static final String SAME_AS_OTHER_APPS = "SAME_AS_OTHER_APPS";
@@ -45,6 +49,7 @@ public final class AppGestures {
   private static final String SEPARATOR = "@app:";
 
   private static volatile @Nullable String focusedPackage;
+  private static volatile Supplier<String> appInFront = AppGestures::appInFrontNow;
 
   private AppGestures() {}
 
@@ -67,6 +72,12 @@ public final class AppGestures {
     focusedPackage = packageName;
   }
 
+  /** Null puts back the real check. */
+  @VisibleForTesting
+  public static void setAppInFrontForTesting(@Nullable Supplier<String> app) {
+    appInFront = app == null ? AppGestures::appInFrontNow : app;
+  }
+
   public static String prefKey(String gestureKey, String packageName) {
     return gestureKey + SEPARATOR + packageName;
   }
@@ -76,7 +87,32 @@ public final class AppGestures {
     if (packageName == null || gestureKey == null) {
       return null;
     }
-    return prefs.getString(prefKey(gestureKey, packageName), null);
+    @Nullable String appAction = prefs.getString(prefKey(gestureKey, packageName), null);
+    if (appAction == null) {
+      return null;
+    }
+    // The app is known from where focus last was, which is out of date after leaving that app
+    // until something else gets focus. An app's own action for a gesture must not follow the user
+    // into another app, where it could be the gesture they need to get focus at all, so ask where
+    // focus is now. That is a call to the system, so it's made only when there is such an action.
+    @Nullable String now = appInFront.get();
+    if (now == null || now.equals(packageName)) {
+      return appAction;
+    }
+    focusedPackage = now;
+    return prefs.getString(prefKey(gestureKey, now), null);
+  }
+
+  /** The app that holds accessibility focus, or the app of the active window if nothing has it. */
+  private static @Nullable String appInFrontNow() {
+    @Nullable TalkBackService service = TalkBackService.getInstance();
+    if (service == null) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat node =
+        FocusFinder.getAccessibilityFocusNode(service, /* fallbackOnRoot= */ true);
+    @Nullable CharSequence packageName = node == null ? null : node.getPackageName();
+    return packageName == null ? null : packageName.toString();
   }
 
   public static Set<String> packagesWithGestures(SharedPreferences prefs) {

@@ -20,6 +20,12 @@ When you double-tap, the app reports the click, and TalkBack then waited 150 ms 
 
 When you double-tap a switch, most apps change it before they finish the click. Backtalk reads the switch again right then and says its new state, such as "on", instead of waiting for the app's later report of the change. The later report then isn't said again. On an emulator, with the switches in Android's **Date & time** settings, the median time from lifting your finger to the start of speech went from about 152 ms to about 82 ms. The switches in Android's **Wi-Fi** settings and in the Clock app's alarms are said early in the same way. Apps that change the state later still have it said when they report it, as before.
 
+### Typed letters said sooner
+
+When you lift your finger to type a key, TalkBack checked whether the reading controls should switch for the key before it handled the typed letter. That check asks the keyboard and the app, which are busy right after a key is typed. Backtalk makes the check a moment later, or straight away if you use the reading controls first.
+
+As a key is typed, the keyboard also reports that your finger left the key. TalkBack asked the keyboard about each of these reports and then ignored the answer. Backtalk doesn't ask. On an emulator, typing in Android's Settings search with Gboard, these two changes together took the median time from lifting your finger to the start of speech from about 109 ms to about 89 ms, and the median time to the key's vibration from about 46 ms to about 13 ms.
+
 ### Next swipe prepared in advance
 
 While you listen to an item, Backtalk works out what a swipe forward or back would say. When your swipe lands on the item that Backtalk prepared, speech starts immediately: on average 33 ms after the swipe, compared with 60 ms without preparation. In testing, about four in five swipes used prepared speech.
@@ -102,7 +108,7 @@ TalkBack speaks the window name only after the speech before it, and the first i
 
 When the next item was only partly on screen, TalkBack scrolled it into view, waited for the scroll before it spoke, and then waited another 110 ms in case more scroll events arrived. Backtalk speaks the item immediately and lets the scroll finish while it speaks.
 
-When the next item is off screen, Backtalk checks once per frame whether the list has moved, rather than wait for the scroll event, which Android sends at most every 100 ms. On a Samsung phone, swipes that scroll went from about 310 ms to about 60 ms when the item was partly on screen, and from about 320 ms to about 140 ms when the list had to scroll a page.
+When the next item is off screen, the list scrolls a page. TalkBack waited for the last scroll event, which Android sends at most every 100 ms, and then another 110 ms in case more came. Backtalk instead checks once per frame where the item it left is, and searches as soon as that item has stopped moving for about 50 ms. It doesn't search while the list is still moving, because a list reuses the rows that leave the screen for the rows that come in, so a search partway through the scroll can miss an item. If the item it left goes off screen, Backtalk waits until the scroll events stop. TalkBack instead searched as soon as the list had scrolled far enough, while it was still moving, which could skip an item too. On a Samsung phone, swipes that scroll went from about 310 ms to about 60 ms when the item was partly on screen. Checking each frame needs Android 14 or later, so on earlier versions, Backtalk always waits for the scroll event.
 
 Backtalk also finds the end of a list that's laid out in reverse, such as a chat, correctly.
 
@@ -146,7 +152,7 @@ The reading control goes through the profiles in the order of the **Voice profil
 
 ### Accessibility volume or media volume
 
-TalkBack always plays speech at the accessibility volume. In Backtalk, you can turn off **Text-to-speech** > **Use accessibility volume**, so that speech and Backtalk's sounds use the media volume instead. The setting is on by default.
+TalkBack always plays speech at the accessibility volume. In Backtalk, you can turn off **Text-to-speech** > **Use accessibility volume**, so that speech and Backtalk's sounds use the media volume instead. The setting is on by default. It only moves Backtalk's own speech and sounds. Sounds that other apps play while a screen reader is on, such as the beeps when Gboard's voice typing or Google's speech recognition starts and stops listening, still use the accessibility volume.
 
 ### Automatic language and dialect changes
 
@@ -190,7 +196,17 @@ TalkBack ignored the order for a row whose checkbox or switch has no text of its
 
 ### "Backtalk off" at the right volume
 
-When you turn Backtalk off, it says "Backtalk off" at the accessibility volume, using your device's real volume levels. TalkBack only approximated that volume.
+When you turn Backtalk off, it says "Backtalk off" at the accessibility volume, using your device's real volume levels. This includes Samsung phones, and stays right when you connect or disconnect headphones while Backtalk is on. On Bluetooth headphones that control their own volume, it can be one volume step louder or quieter, about 3 dB, because those headphones can set the media volume between steps and Android doesn't tell apps where. TalkBack only approximated that volume.
+
+### Volume said as it changes
+
+When you press a volume key, Backtalk says the new volume right away and stops what it was saying. During continuous reading it waits for the current item to finish instead, so reading goes on. A newer level replaces one that hasn't finished. The first change names the volume, such as "Music volume set to 50 percent", and changes to the same volume less than 2 seconds apart say only the percentage. If you hold the key down, Backtalk says the first level, stays quiet while the volume keeps changing, and says the level you end at when you let go. When media is muted or unmuted, Backtalk says so the same way. TalkBack waited until the keys had been still for 2 seconds, and after the first press it waited 4 seconds. Backtalk also says the media volume while media plays, where TalkBack said it only when nothing was playing.
+
+Each output, such as the phone speaker or a pair of headphones, keeps its own media, call, notification and accessibility volumes, and Android switches to them when audio moves there. Backtalk doesn't say a change of one of these volumes that comes with a new output unless a volume key made it, so connecting or disconnecting headphones stays quiet. Headphones can report the same level again a moment later, and Backtalk doesn't say one of these levels that hasn't changed unless a volume key reported it. TalkBack said the level headphones set. If the new output's level is the one you already had, nothing changes, so the first press on the headphones' own controls after that isn't said.
+
+On Bluetooth headphones that control their own volume, Android raises speech to make up for the media volume, but it works out how much only when speech starts or when the accessibility volume changes. An announcement that cuts into speech still playing keeps the level for the old media volume, so it can sound louder or quieter than speech after it. If you turn on **Verbosity** > **Match volume announcements to speech on Bluetooth (experimental)**, which is off by default, then when the media volume changes, Backtalk sets the accessibility volume one step down and back, which makes Android work out the level at once, and says the new level right away. When none of Backtalk's audio has played for 2 seconds, it first plays 0.15 seconds of silence, because Android applies the level up to 0.09 seconds after audio starts. With the screen off, Android 16 doesn't let Backtalk change the accessibility volume, so Backtalk instead stops speech, waits until none of its audio has played for 0.35 seconds, up to 0.6 seconds, and plays the silence first. During continuous reading it doesn't stop, so the level can be off then. Speech already on its way to the headphones when you turn the volume up, about 0.2 seconds of it, still plays at the old level, so it can sound loud for a moment.
+
+When you change the volume with a slider, Backtalk says only the slider's value. To stop hearing the volume, including mute, turn off **Verbosity** > **Speak volume changes**.
 
 ### Table column headers
 
@@ -234,6 +250,10 @@ On Samsung watches, Backtalk reads the app and title, then the message content, 
 ### Speak notifications setting
 
 To stop Backtalk from reading new notifications when they arrive, turn off **Verbosity** > **Speak notifications**. Backtalk still reads incoming calls, and you can still read notifications in the notification shade. The setting is on by default.
+
+### No "Notification shade" when a notification pops up
+
+When a notification pops up at the top of the screen, TalkBack said "Notification shade", even when it didn't read the notification because **Speak notifications** was off or Do Not Disturb was on. Backtalk doesn't say "Notification shade" for a notification that pops up. It still says "Notification shade" when you open the shade yourself.
 
 ### Toasts in Do Not Disturb
 
@@ -398,7 +418,7 @@ By default, Backtalk recognizes gestures itself instead of leaving this to Andro
 
 To let Android recognize gestures again, turn off **Advanced settings** > **Developer settings** > **Handle gestures in Backtalk**, and then turn Backtalk off and on again. When this setting is off, the rotor, swipe and hold gestures, and the quadruple-tap with three fingers don't work, and **Time between one-finger taps** and **Hold time after a swipe** are hidden.
 
-While another accessibility service that explores by touch is on, such as another screen reader or a screen reader's helper service, Backtalk leaves gestures to Android, as if this setting were off. Android has one gesture mode that all services share, so when both services handle touches, double tap and double-tap and hold can stop working. When the other service turns off, Backtalk recognizes gestures itself again.
+While another accessibility service that explores by touch is on, such as another screen reader or a screen reader's helper service, Backtalk leaves gestures to Android, as if this setting were off. Android has one gesture mode that all services share, so when both services handle touches, double tap and double-tap and hold can stop working. When the other service turns off, Backtalk recognizes gestures itself again. If the other service takes the shared gesture mode back to Android as it turns off, Backtalk notices on your next swipe or double tap and recognizes gestures itself again, so the rotor works again without restarting Backtalk.
 
 ## Navigation
 
@@ -430,9 +450,17 @@ realme UI reports some volume sliders as not focusable and unlabeled, so TalkBac
 
 The **Vertical navigation** reading control, which you can turn on in **Reading controls**, moves to the item below when you swipe down and to the item above when you swipe up. It skips the other items of the same row, such as the call and contact buttons beside each call in the call log, or the buttons beside a video in YouTube. Going up lands on the first item of the row above. In a list, it stays in the list: when there is no row below or above on screen, it scrolls the list a page and moves to the next row. At the end of the list, or outside one, it moves to the item below or above on screen, and plays the end sound when there is none.
 
+### Sentences
+
+The **Sentences** reading control moves through text one sentence at a time when you swipe up or down. It works in any text Backtalk reads, including text that apps can only move through by word or paragraph, and in a text field you're typing in, where it moves the cursor. Sentences end where the text's language ends them, so Chinese and Japanese full stops count, and in languages that Android has a list for, abbreviations such as "Mr." don't end a sentence. It doesn't work in web pages. It isn't in the reading controls by default. To add it, go to **Reading controls**.
+
 ### Volume keys that adjust sliders
 
 When you turn on **Controls** > **Touch and activation** > **Volume keys adjust sliders**, the volume keys change the value of the slider that has focus, and Backtalk speaks the new value, as it does when you adjust the slider with the **Adjustable** reading control. Hold a key to keep changing the value. When focus is on anything else, or the screen is off, the volume keys change the volume as usual. They also still change speech volume while a finger is on the screen, during continuous reading, and with the keyboard shortcut modifier. The setting is off by default.
+
+### Volume keys that move the cursor
+
+When you turn on **Controls** > **Touch and activation** > **Volume keys move the cursor**, the volume keys move the cursor of the text field you're typing in: volume up moves it back one character, and volume down moves it forward, and Backtalk says the character, as it does when you move by character with the **Characters** reading control. Hold a key to keep moving. This works while focus is on the text field or on the keyboard. Anywhere else, the volume keys change the volume as usual, and they still change speech volume while a finger is on the screen, during continuous reading, and with the keyboard shortcut modifier. A slider with focus takes the keys first when **Volume keys adjust sliders** is on too. The setting is off by default.
 
 ## Backtalk menu
 
@@ -464,6 +492,31 @@ To turn the circle menu on, go to **Backtalk menu** and turn on **Circle menu**.
 
 Say "call Mom", or "call" followed by a phone number, to place a call. Backtalk reads back who it will call and asks you to say yes, then calls at once. Add "on speaker" to start the call on the speaker. If two contacts match, Backtalk reads their names and you say a number. Say "answer the call" or "pick up the call" to answer, "decline" to turn a call away, and "hang up" to end one. The first time, Backtalk asks for the phone, contacts and answer-calls permissions. Ending a call needs Android 9 or later. Turning the speaker on or off during a call isn't included, because Android doesn't let apps like Backtalk do it.
 
+### System controls
+
+Backtalk adds voice commands for settings that Android lets apps change:
+*   **Do Not Disturb**: Say "turn on Do Not Disturb" or "turn on DND" to silence notifications, and "turn off DND" to restore them. If notification policy access has not been granted yet, Backtalk asks for permission and opens the setting.
+*   **System settings**: Say "open settings" or "settings" to open the Android system Settings app.
+*   **Backtalk settings**: Say "open Backtalk settings" or "Backtalk settings" to open screen reader preferences directly.
+*   **Device status and battery**: Say "battery" to hear the battery level and charging state, or "status" to hear the time, network, and device status.
+*   **Volume**: Say "volume up", "volume down", "mute", or "unmute".
+
+### Finding controls on screen
+
+Say "find [name]", "focus [name]", "search for [name]", or "locate [name]" (for example, "find play button", "focus search", "locate cancel") to search the screen and move accessibility focus directly to the matching control.
+
+### Open an app by name
+
+In **Voice commands**, say **Open** followed by an installed app's name to launch it. This works on phones, and has no setting. The **Open** prefix is currently English; app names use their displayed labels. Backtalk chooses the closest full app name with at least 85% similarity. If no app qualifies, or different apps tie for the closest match, it speaks the existing message for unrecognized commands. Multiple launcher entries belonging to the same app do not count as different apps.
+
+Phrases starting with **Open** wait for the final speech result. Backtalk checks built-in commands such as **Open Backtalk settings** first. If none matches, it looks for an app by name. App names are looked up for each request, so newly installed or removed apps are reflected without restarting Backtalk.
+
+### Voice command scripts API
+
+Backtalk scripts can create custom voice commands:
+*   **Manifest commands**: Add `voice: 'phrase'` or `voice: ['phrase 1', 'phrase 2']` to any entry in `manifest.commands`. When spoken, Backtalk runs the command with `via: 'voice'`, `event.command`, and `event.remainder`.
+*   **Dynamic voice API**: Use `backtalk.onVoiceCommand(pattern, callback)` to register exact phrases, fuzzy phrases, or wildcard capture patterns (such as `'search for *'`).
+
 ## Screen and brightness
 
 ### Brightness reading control
@@ -482,11 +535,13 @@ Backtalk doesn't stop speech when something covers the proximity sensor. To turn
 
 ### Screen on and off announcements
 
-In **Verbosity** > **Screen on and off**, you can choose what Backtalk says when the screen turns off, when it turns on, and when you unlock the phone. When the screen turns off, Backtalk says "Screen off" and the ringer mode. When the screen turns on, it says the time, and it can also say the battery, the Wi-Fi network, the mobile network, the ringer and Do Not Disturb, and airplane mode, after the time in the same announcement. When you unlock the phone, it says "Device unlocked". Each of these has its own switch. By default, everything except the extra screen-on items is on.
+In **Verbosity** > **Screen on and off**, you can choose what Backtalk says when the screen turns off, when it turns on, on the lock screen, and when you unlock the phone. When the screen turns off, Backtalk says "Screen off" and the ringer mode. When the screen turns on, it says the time, and it can also say the battery, the Wi-Fi network, the mobile network, the ringer and Do Not Disturb, and airplane mode, after the time in the same announcement. When you unlock the phone, it says "Device unlocked". Each of these has its own switch. By default, everything except the extra screen-on items is on.
 
 On phones, at the end of **When the screen turns on**, **Say only the items above** limits automatic System UI lock-screen wake speech to the time and status items you selected. It skips extra lock-screen information, such as the carrier and Extend Unlock, and the automatically restored lock-screen focused item. Focus still returns, and swiping or touching items speaks normally. With no screen-on items selected, the initial lock-screen wake announcement is silent. This option is off by default and is hidden and inactive on Wear OS. The separate **Say "Device unlocked"** switch still controls the unlock announcement.
 
 Some phones send several lock-screen announcements and focus events as they wake. Suppression ends when the device unlocks, you start interacting, the screen turns off, or three seconds pass. System UI and keyguard are identified using Android's configuration, rather than device-specific package names. Unlocked wakes, other apps, incoming calls, alarms, timers, emergency alerts, notifications, and unknown window owners keep their normal speech. The selected time and status announcements still speak normally. Device testing has covered a Samsung Galaxy S23 Plus and a Galaxy S5 running Lineage OS 20; behavior on non-Samsung phones, including Pixels, has not been verified.
+
+Some phones, such as Samsung Galaxy phones with a fingerprint sensor under the screen, keep repeating where the sensor is, for example "The fingerprint sensor is centered in the lower part of the screen. You'll hear feedback when you touch and hold it." To stop Backtalk from saying it, turn off **On the lock screen** > **Fingerprint sensor location**. It's on by default. The phone sometimes sends the message again just after you unlock it, and Backtalk skips that one too. Only this message is skipped: other fingerprint messages, such as "Fingerprint not recognized", and the sensor's label when you touch it are still spoken. Backtalk reads the message from System UI in the phone's language, so it works in any language the phone uses. This option is hidden and inactive on Wear OS and TVs.
 
 These switches are separate from **Status readout**, so the status gesture can say different things. Backtalk doesn't make the screen-on announcement during calls, and the lock screen no longer cuts off "Screen off".
 
@@ -644,6 +699,8 @@ A phone that's opened flat, and that hasn't been held up since the screen came o
 
 ## Braille displays
 
+For Focus displays connected over classic Bluetooth, Backtalk refreshes the current braille after three seconds without a display update during reading, stopping after one minute without a display command.
+
 ### Any braille display that uses HID
 
 On Android 15 and later, TalkBack connects to braille displays that use the HID braille standard over Bluetooth, but only lists displays whose names it knows, so newer displays and braille terminals were left out. Backtalk lists any Bluetooth device that offers HID, whatever its name, and connecting checks that it's a braille display, so other HID devices, such as keyboards, can appear in the list too. TalkBack also refused displays that send their keys and receive their cells in separate HID reports, as the standard allows; Backtalk connects to those.
@@ -722,6 +779,14 @@ On Android 12 and later, Backtalk's settings follow the system dark mode.
 
 Backtalk doesn't stop on a slider's title as a separate item when you swipe through settings.
 
+### Collapsed groups of actions
+
+When you choose the action for a gesture, the actions are in collapsed groups, such as **Basic navigation** and **System actions**, as the gestures themselves are. Double-tap a group to expand or collapse it. The group with the gesture's current action starts expanded, and focus starts on that action.
+
+### Nothing hidden under the title bar
+
+On Android 15 and later, the first item on a settings screen could sit under the title bar, so swiping skipped it and it couldn't be scrolled into view. On the **Braille display** screen, that item is the **Use braille display** switch. Backtalk's settings screens and help pages now start below the title bar and stop above the navigation bar and the keyboard.
+
 ## Updates and installing
 
 ### Separate app
@@ -730,7 +795,7 @@ Backtalk installs as `fyi.quin.backtalk`, so it installs next to Google's TalkBa
 
 ### Built-in updates
 
-Backtalk checks GitHub for new development builds and installs them when you tap its notification. For more information, see [Updates](README.md#updates).
+Backtalk checks GitHub for new stable releases and installs them when you tap its notification. If an update can't be downloaded or installed, Backtalk says why: the download failed, the device blocked the install, there isn't enough storage, or the installed copy wasn't built by GitHub. To get each change as soon as it's made instead, turn on **Development builds** in Backtalk settings. For more information, see [Updates](README.md#updates).
 
 ## Android TV
 

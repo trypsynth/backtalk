@@ -1,9 +1,9 @@
 [versions]
-agp = "9.5.0"
-kotlin = "2.4.21"
+agp = "9.5.3"
+kotlin = "2.5.0"
 autoValue = "1.11.1"
-compose = "1.12.1"
-wearCompose = "1.7.1"
+compose = "1.13.1"
+wearCompose = "1.7.2"
 activity = "1.13.0"
 
 [libraries]
@@ -15,7 +15,7 @@ material = "com.google.android.material:material:1.14.0"
 
 # Testing
 junit = "junit:junit:4.13.2"
-robolectric = "org.robolectric:robolectric:4.17"
+robolectric = "org.robolectric:robolectric:4.18.1"
 json = "org.json:json:20250517"
 
 # AndroidX
@@ -25,7 +25,7 @@ androidx-collection = "androidx.collection:collection:1.7.0"
 androidx-core = "androidx.core:core:1.19.1"
 androidx-core-i18n = "androidx.core:core-i18n:1.0.0"
 androidx-fragment = "androidx.fragment:fragment:1.9.1"
-androidx-lifecycle-service = "androidx.lifecycle:lifecycle-service:2.11.0"
+androidx-lifecycle-service = "androidx.lifecycle:lifecycle-service:2.11.1"
 androidx-savedstate = "androidx.savedstate:savedstate:1.5.0"
 androidx-localbroadcastmanager = "androidx.localbroadcastmanager:localbroadcastmanager:1.1.0"
 androidx-preference = "androidx.preference:preference:1.2.1"
@@ -34,8 +34,8 @@ androidx-viewpager2 = "androidx.viewpager2:viewpager2:1.1.0"
 
 # Used directly by the TalkBack sources
 guava = "com.google.guava:guava:33.7.2-android"
-checker-qual = "org.checkerframework:checker-qual:4.3.1"
-errorprone-annotations = "com.google.errorprone:error_prone_annotations:2.51.0"
+checker-qual = "org.checkerframework:checker-qual:4.5.0"
+errorprone-annotations = "com.google.errorprone:error_prone_annotations:2.53.0"
 
 # Auto-value
 auto-value-annotations = { module = "com.google.auto.value:auto-value-annotations", version.ref = "autoValue" }
@@ -49,7 +49,7 @@ wearable-support = "com.google.android.support:wearable:2.9.0"
 zxing-core = "com.google.zxing:core:3.5.4"
 
 # On-device AI
-litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.19.0"
+litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.20.1"
 
 # Cloud services
 volley = "com.android.volley:volley:1.2.1"

@@ -92,6 +92,8 @@ import android.content.Intent;
 import android.text.TextUtils;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity;
+import com.google.android.accessibility.talkback.monitor.BatteryMonitor;
+import com.google.android.accessibility.talkback.status.StatusReader;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Feedback;
 import com.google.android.accessibility.talkback.Interpretation;
@@ -100,6 +102,7 @@ import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.actor.DimScreenActor;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
+import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.VoiceCommandTypeId;
 import com.google.android.accessibility.talkback.contextmenu.ContextMenuItem;
@@ -124,6 +127,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 // TODO: Refactoring this class as a feedback-mapper class
@@ -141,6 +145,9 @@ public class VoiceCommandProcessor {
   private ActorState actorState;
   private final TalkBackAnalytics analytics;
   private final CallVoiceCommands callVoiceCommands;
+  private final SystemVoiceCommands systemVoiceCommands;
+  private VoiceAppLauncher appLauncher;
+  private boolean openAppsEnabled;
 
   private boolean echoNotRecognizedTextEnabled;
 
@@ -157,7 +164,11 @@ public class VoiceCommandProcessor {
   };
 
   private static final int[] talkbackSettingCommandResArray = {
-    R.string.voice_commands_talkback_settings, R.string.voice_commands_talkback_setting
+    R.string.voice_commands_backtalk_settings,
+    R.string.voice_commands_backtalk_setting,
+    R.string.voice_commands_open_backtalk_settings,
+    R.string.voice_commands_talkback_settings,
+    R.string.voice_commands_talkback_setting
   };
 
   private static final int[] finishSelectCommandResArray = {
@@ -260,11 +271,41 @@ public class VoiceCommandProcessor {
     this.selectorController = selectorController;
     this.analytics = analytics;
     this.callVoiceCommands = new CallVoiceCommands(service);
+    this.systemVoiceCommands = new SystemVoiceCommands(service, null, null, null);
   }
 
   public void setPipeline(Pipeline.FeedbackReturner pipeline) {
     this.pipeline = pipeline;
     this.callVoiceCommands.setPipeline(pipeline);
+    this.systemVoiceCommands.setPipeline(pipeline);
+    if (appLauncher != null) {
+      appLauncher.shutdown();
+    }
+    appLauncher = new VoiceAppLauncher(service);
+  }
+
+  public void shutdown() {
+    if (appLauncher != null) {
+      appLauncher.shutdown();
+    }
+  }
+
+  public void setOpenAppsEnabled(boolean enabled) {
+    if (openAppsEnabled == enabled) {
+      return;
+    }
+    openAppsEnabled = enabled;
+    if (appLauncher != null) {
+      appLauncher.cancel();
+    }
+  }
+
+  public void setBatteryMonitor(BatteryMonitor batteryMonitor) {
+    this.systemVoiceCommands.setBatteryMonitor(batteryMonitor);
+  }
+
+  public void setStatusReader(StatusReader statusReader) {
+    this.systemVoiceCommands.setStatusReader(statusReader);
   }
 
   public void setActorState(ActorState actorState) {
@@ -304,16 +345,19 @@ public class VoiceCommandProcessor {
         });
   }
 
-  /* Returns true if the recognized string is one of the voice commands. */
+  /** Tries built-in commands before falling back to app names. */
   @CanIgnoreReturnValue
   public boolean handleSpeechCommand(String command, boolean isPartialResult) {
-    if (TextUtils.isEmpty(command)) {
+    if (TextUtils.isEmpty(command)
+        || (openAppsEnabled && isPartialResult && VoiceAppMatching.hasOpenPrefix(command))) {
       return false;
     }
-    LogUtils.i(LOG_TAG, "handleSpeechCommand() command=\"%s\"", command);
-    EventId eventId = EVENT_ID_UNTRACKED;
+    if (openAppsEnabled) {
+      appLauncher.cancel();
+    }
 
-    // Calls, and the answers to their questions ("say yes to confirm")
+    // Calls, and the answers to their questions ("say yes to confirm"). Let an app command
+    // clear a pending call question before it is handled by the app launcher.
     if (callVoiceCommands.handleCommand(
         VoiceCommandFuzzyMatcher.normalize(command), isPartialResult)) {
       if (!isPartialResult) {
@@ -321,6 +365,67 @@ public class VoiceCommandProcessor {
       }
       return true;
     }
+
+    // Exact or wildcard script voice commands come before Backtalk's built-in commands.
+    if (!isPartialResult
+        && Scripts.onVoiceCommand(
+            command,
+            /* fuzzyOnly= */ false,
+            () -> handleAfterExactScriptCommand(command, isPartialResult))) {
+      analytics.onVoiceCommandEvent(VOICE_COMMAND_RECOGNIZED);
+      return true;
+    }
+
+    return handleAfterExactScriptCommand(command, isPartialResult);
+  }
+
+  @CanIgnoreReturnValue
+  private boolean handleAfterExactScriptCommand(String command, boolean isPartialResult) {
+    if (systemVoiceCommands.handleCommand(command, isPartialResult)) {
+      analytics.onVoiceCommandEvent(VOICE_COMMAND_RECOGNIZED);
+      return true;
+    }
+
+    String lowerCaseCommand = command.toLowerCase(Locale.getDefault());
+    if (handleBuiltInCommand(lowerCaseCommand)) {
+      return true;
+    }
+
+    // Fuzzy script voice commands run only after Backtalk's built-in commands find nothing.
+    if (!isPartialResult
+        && Scripts.onVoiceCommand(
+            command,
+            /* fuzzyOnly= */ true,
+            () -> handleAppOrUnrecognizedCommand(command, lowerCaseCommand, isPartialResult))) {
+      analytics.onVoiceCommandEvent(VOICE_COMMAND_RECOGNIZED);
+      return true;
+    }
+
+    return handleAppOrUnrecognizedCommand(command, lowerCaseCommand, isPartialResult);
+  }
+
+  @CanIgnoreReturnValue
+  private boolean handleAppOrUnrecognizedCommand(
+      String command, String lowerCaseCommand, boolean isPartialResult) {
+    if (openAppsEnabled
+        && !isPartialResult
+        && appLauncher.handle(
+            command,
+            launched -> {
+              if (launched) {
+                analytics.onVoiceCommandEvent(VOICE_COMMAND_RECOGNIZED);
+              } else {
+                speakUnrecognizedCommand(command, false);
+              }
+            })) {
+      return true;
+    }
+    return speakUnrecognizedCommand(lowerCaseCommand, isPartialResult);
+  }
+
+  private boolean handleBuiltInCommand(String command) {
+    LogUtils.i(LOG_TAG, "handleSpeechCommand() command=\"%s\"", command);
+    EventId eventId = EVENT_ID_UNTRACKED;
 
     // Gemini voice command
     // command format: Gemini
@@ -827,6 +932,10 @@ public class VoiceCommandProcessor {
       return true;
     }
 
+    return false;
+  }
+
+  private boolean speakUnrecognizedCommand(String command, boolean isPartialResult) {
     if (echoNotRecognizedTextEnabled) {
       speakDelayed(
           service.getString(R.string.voice_commands_echo_feedback_not_recognized, command));

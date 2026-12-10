@@ -343,10 +343,10 @@ object Updater {
       } catch (e: Exception) {
         LogUtils.e(TAG, "Cannot install the update: %s", e)
         val message =
-          if (network != null && !downloaded) {
-            R.string.update_wifi_download_failed
-          } else {
-            R.string.update_install_failed
+          when {
+            downloaded -> R.string.update_install_failed
+            network != null -> R.string.update_wifi_download_failed
+            else -> R.string.update_download_failed
           }
         mainHandler.post { toast(context, message) }
       } finally {
@@ -486,7 +486,7 @@ object Updater {
           status,
           intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE),
         )
-        toast(appContext, R.string.update_install_failed)
+        toast(appContext, InstallFailure.message(status), Toast.LENGTH_LONG)
       }
     }
   }
