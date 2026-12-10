@@ -326,6 +326,9 @@ Each entry becomes a reading control that moves to the next or previous item mat
 ### Speech, sound and vibration
 
 *   `backtalk.speak(text, { interrupt, rate, pitch, language })`. `rate` and `pitch` are from 0.25 to 4, where 1 is the user's own setting. `language` is a tag such as `'de'`.
+*   `backtalk.stopSpeech()` stops what Backtalk is saying and what it has waiting. Needs the `speech` permission and build 574.
+*   `backtalk.isSpeaking()` is whether Backtalk is speaking or has speech waiting. Needs build 574.
+*   `backtalk.lastSpoken()` is the last text Backtalk said, or `null`. It leaves out what scripts said with `speak` and anything on Backtalk's own screens. Needs the `screen` permission, since what Backtalk says is what's on the screen, and build 574.
 *   `backtalk.playSound(name)` plays one of Backtalk's sounds (`focus`, `actionable`, `click`, `longClick`, `scroll`, `listEnter`, `listExit`, `end`, `enter`, `typo`, `beep`) or a sound file in the script's zip, such as `'sounds/chime.wav'`.
 *   `backtalk.playTone(frequency, ms = 100, { volume })` plays a tone.
 *   `backtalk.playAudio(samples, { sampleRate, volume })` plays samples from -1 to 1, up to 10 seconds.

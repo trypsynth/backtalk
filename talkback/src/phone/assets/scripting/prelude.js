@@ -657,6 +657,9 @@
     ngettext,
     speak: (text, { interrupt = false, rate, pitch, language } = {}) =>
       send('speak', { text: String(text), interrupt, rate, pitch, language }),
+    stopSpeech: () => send('speech.stop'),
+    isSpeaking: () => call('speech.isSpeaking') === true,
+    lastSpoken: () => call('speech.last') ?? null,
     playAudio,
     playTone: (frequency, ms = 100, { volume = 0.5 } = {}) =>
       playAudio(tone(Number(frequency), Number(ms)), { volume }),

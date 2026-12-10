@@ -16,6 +16,7 @@
 
 package com.google.android.accessibility.talkback.scripting
 
+import java.util.function.BooleanSupplier
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -42,6 +43,7 @@ class LazyScriptHost(
   private val service: AccessibilityService,
   private val feedback: Pipeline.FeedbackReturner,
   private val resume: Runnable,
+  private val speaking: BooleanSupplier,
 ) : ScriptHost, ScriptStore.Listener {
   private val store = ScriptStore.get(service)
   // Outlives the engine, so that a restart still knows which activity is in front.
@@ -143,7 +145,7 @@ class LazyScriptHost(
   private fun start() {
     try {
       System.loadLibrary("backtalkquickjs")
-      manager = ScriptManager(service, ScriptFeedback(service, feedback, resume), activation)
+      manager = ScriptManager(service, ScriptFeedback(service, feedback, resume, speaking), activation)
     } catch (e: UnsatisfiedLinkError) {
       LogUtils.e(TAG, "Scripts are unavailable: %s", e)
       unavailable = true

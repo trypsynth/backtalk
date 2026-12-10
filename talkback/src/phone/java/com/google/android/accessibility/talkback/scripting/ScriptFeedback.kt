@@ -44,12 +44,14 @@ import java.io.File
 import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.function.BooleanSupplier
 import kotlin.math.roundToInt
 
 class ScriptFeedback(
   private val service: AccessibilityService,
   private val pipeline: Pipeline.FeedbackReturner,
   private val resumeBacktalk: Runnable,
+  private val speaking: BooleanSupplier,
 ) {
   private val mainHandler = Handler(Looper.getMainLooper())
   // Sounds scripts are playing now. Android gives an app only so many audio tracks, and Backtalk's
@@ -57,6 +59,14 @@ class ScriptFeedback(
   private val playing = AtomicInteger()
 
   @Volatile var paused = false
+
+  /** The last thing Backtalk said, or was about to say, outside its own screens. */
+  @Volatile var lastSpoken: String? = null
+
+  /** Whether Backtalk is speaking or has speech waiting. */
+  fun isSpeaking(): Boolean = speaking.asBoolean
+
+  fun stopSpeech() = give(Feedback.part().setInterruptAllFeedback(true))
 
   class Voice(val rate: Float = 1f, val pitch: Float = 1f, val language: String? = null)
 

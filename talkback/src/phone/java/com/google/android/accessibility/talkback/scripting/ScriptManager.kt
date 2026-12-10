@@ -142,7 +142,12 @@ class ScriptManager(
     }
   }
 
-  override fun filterSpeech(speech: CharSequence): CharSequence? =
+  override fun filterSpeech(speech: CharSequence): CharSequence? {
+    if (!activation.inBacktalk) feedback.lastSpoken = speech.toString()
+    return rewriteSpeech(speech)
+  }
+
+  private fun rewriteSpeech(speech: CharSequence): CharSequence? =
     if (!activation.inBacktalk && speechHooks.hasListeners("speech")) {
       speechHooks.rewrite("speech", speech.toString()) { JSONObject.NULL }
     } else {

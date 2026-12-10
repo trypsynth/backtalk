@@ -4523,7 +4523,8 @@ public class TalkBackService extends AccessibilityServiceCompat
               if (pauseController != null) {
                 pauseController.resume();
               }
-            });
+            },
+            () -> speechController != null && speechController.isSpeakingOrSpeechQueued());
     Scripts.setHost(scriptHost);
     if (scriptHost != null) {
       scriptHost.onPausedChanged(PauseController.isPaused());

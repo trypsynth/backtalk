@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.scripting
 
 import android.accessibilityservice.AccessibilityService
 import com.google.android.accessibility.talkback.Pipeline
+import java.util.function.BooleanSupplier
 
 object ScriptHostFactory {
   @JvmStatic
@@ -25,5 +26,6 @@ object ScriptHostFactory {
     service: AccessibilityService,
     feedback: Pipeline.FeedbackReturner,
     resume: Runnable,
-  ): ScriptHost? = LazyScriptHost(service, feedback, resume)
+    speaking: BooleanSupplier,
+  ): ScriptHost? = LazyScriptHost(service, feedback, resume, speaking)
 }

@@ -208,6 +208,10 @@ class ScriptRuntime(
       val interrupt = it.optBoolean("interrupt") && !manager.inBacktalk
       manager.feedback.speak(it.optString("text"), interrupt, voice(it))
     }
+    on("speech.stop", SPEECH) { manager.feedback.stopSpeech() }
+    on("speech.isSpeaking") { manager.feedback.isSpeaking() }
+    // What Backtalk said is what is on the screen, so it needs the same permission.
+    on("speech.last", SCREEN) { manager.feedback.lastSpoken ?: JSONObject.NULL }
     on("audio") { playAudio(it) }
     on("sound") { args ->
       val name = args.optString("name")
