@@ -11,6 +11,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Actions that some apps offer for an item were missing from the Actions menu and the Actions reading control. They're there now.
 - Opening an app by saying its name in voice commands is always available, and its switch is gone.
 - When an update can't be downloaded or installed, Backtalk says why.
+- The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.
 - Check for update on a script's page looks in your script sources for a newer version of that script.

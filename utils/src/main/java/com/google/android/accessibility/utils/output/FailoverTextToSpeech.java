@@ -451,6 +451,15 @@ public class FailoverTextToSpeech {
   /** Wake lock for keeping the device unlocked while reading */
   private WakeLock wakeLock;
 
+  /**
+   * Keeps the screen on while anything is spoken. {@link #wakeLock} is only taken for speech that asks
+   * for it, which is the item that focus moved to, so other long speech, such as an answer that
+   * an app announces, stopped when the screen timed out. Unlike {@link #wakeLock}, releasing this one
+   * doesn't count as the user doing something, so the screen can turn off as soon as the speech
+   * ends, and speech that nobody asked for doesn't keep a phone awake for longer than it lasts.
+   */
+  private WakeLock speechWakeLock;
+
   private final AudioManager audioManager;
   private final TelephonyManager telephonyManager;
 
@@ -531,6 +540,9 @@ public class FailoverTextToSpeech {
     wakeLock =
         ((PowerManager) context.getSystemService(Context.POWER_SERVICE))
             .newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK | PowerManager.ON_AFTER_RELEASE, TAG);
+    speechWakeLock =
+        ((PowerManager) context.getSystemService(Context.POWER_SERVICE))
+            .newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, TAG + ":speech");
   }
 
   /**
@@ -717,6 +729,9 @@ public class FailoverTextToSpeech {
     if (preventDeviceSleep && wakeLock != null && !wakeLock.isHeld()) {
       wakeLock.acquire(10 * 60 * 1000L /*10 minutes*/);
     }
+    if (speechWakeLock != null && !speechWakeLock.isHeld()) {
+      speechWakeLock.acquire(10 * 60 * 1000L /*10 minutes*/);
+    }
 
     Exception failureException = null;
     try {
@@ -862,16 +877,22 @@ public class FailoverTextToSpeech {
   }
 
   private void allowDeviceSleep(@Nullable String completedUtteranceId) {
-    if (wakeLock != null && wakeLock.isHeld()) {
-      boolean isRecent = recentUtteranceIds.contains(completedUtteranceId);
-      boolean isLast = Objects.equals(recentUtteranceIds.peekLast(), completedUtteranceId);
-      if (completedUtteranceId == null || isLast || !isRecent) {
-        try {
-          wakeLock.release();
-        } catch (RuntimeException unused) {
-          // Ignore: already released by timeout.
-          // TODO: Log this exception from GoogleLogger.
-        }
+    boolean isRecent = recentUtteranceIds.contains(completedUtteranceId);
+    boolean isLast = Objects.equals(recentUtteranceIds.peekLast(), completedUtteranceId);
+    if (completedUtteranceId != null && !isLast && isRecent) {
+      // A later utterance is still to be spoken.
+      return;
+    }
+    release(wakeLock);
+    release(speechWakeLock);
+  }
+
+  private static void release(@Nullable WakeLock lock) {
+    if (lock != null && lock.isHeld()) {
+      try {
+        lock.release();
+      } catch (RuntimeException unused) {
+        // Ignore: already released by timeout.
       }
     }
   }
