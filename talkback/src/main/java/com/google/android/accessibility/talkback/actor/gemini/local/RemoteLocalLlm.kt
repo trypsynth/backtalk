@@ -118,7 +118,6 @@ class RemoteLocalLlm(
           LocalModelService.KEY_MAX_TOKENS,
           model.maxTokens ?: LocalModelService.NO_MAX_TOKENS,
         )
-        putBoolean(LocalModelService.KEY_CHECK_MEMORY, !OnDeviceAiSettings.ignoreMemoryLimits(prefs))
         putString(LocalModelService.KEY_PROMPT, prompt)
         imageFile?.let { putString(LocalModelService.KEY_IMAGE_PATH, it.path) }
       }

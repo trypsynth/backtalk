@@ -137,10 +137,6 @@
     <string name="on_device_ai_metered_download">下载</string>
     <!-- Button to cancel. [CHAR LIMIT=20] -->
     <string name="on_device_ai_cancel">取消</string>
-    <!-- Developer setting that lifts the memory limits of on-device AI. [CHAR LIMIT=60] -->
-    <string name="title_pref_on_device_ai_ignore_memory_limits">忽略端侧 AI 内存限制</string>
-    <!-- Summary of that setting. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_on_device_ai_ignore_memory_limits">允许选择内存需求超过此手机容量的模型，并且加载时不检查可用内存，用于测试 Android 终止它时会发生什么。</string>
     <!-- Spoken when there is not enough free memory to load the model. %1$s is the model name. [CHAR LIMIT=NONE] -->
     <string name="on_device_ai_not_enough_memory">可用内存不足以运行 %1$s。请关闭一些应用，或在端侧 AI 设置中选择更小的模型。</string>
     <!-- Spoken when Android stopped the model while it was working, most likely for lack of memory. %1$s is the model name. [CHAR LIMIT=NONE] -->

@@ -302,8 +302,6 @@
   <string name="on_device_ai_metered_message">Model ma rozmiar kilku gigabajtów. Najlepiej pobrać go przez Wi-Fi.</string>
   <string name="on_device_ai_metered_download">Pobierz</string>
   <string name="on_device_ai_cancel">Anuluj</string>
-  <string name="title_pref_on_device_ai_ignore_memory_limits">Ignoruj limity pamięci RAM dla AI na urządzeniu</string>
-  <string name="summary_pref_on_device_ai_ignore_memory_limits">Pozwala wybrać model wymagający więcej pamięci RAM, niż ma telefon, i wczytać go bez sprawdzania ilości wolnej pamięci. Służy do testowania, co się stanie, gdy Android zatrzyma model.</string>
   <string name="on_device_ai_not_enough_memory">Za mało wolnej pamięci RAM dla modelu %1$s. Zamknij niektóre aplikacje lub wybierz mniejszy model w ustawieniach AI na urządzeniu.</string>
   <string name="on_device_ai_stopped">Model %1$s został zatrzymany, prawdopodobnie z powodu braku pamięci RAM. W ustawieniach AI na urządzeniu wybierz mniejszy model.</string>
   <string name="title_pause_backtalk">Wstrzymaj Backtalka</string>

@@ -86,13 +86,9 @@ class LocalModelManager private constructor(context: Context) {
   /** The model the user chose, or the best one for this phone when they have not chosen. */
   fun preferredModel(): LocalModel = OnDeviceAiSettings.preferredModel(prefs, totalRamBytes())
 
-  /** The models to offer on this phone, or all of them when memory limits are ignored. */
+  /** The models to offer on this phone. */
   fun availableModels(): List<LocalModel> =
-    if (OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
-      LocalModel.entries
-    } else {
-      OnDeviceAiSettings.modelsFor(totalRamBytes()) { store.isInstalled(it) }
-    }
+    OnDeviceAiSettings.modelsFor(totalRamBytes()) { store.isInstalled(it) }
 
   fun isReady(): Boolean = activeModel() != null
 

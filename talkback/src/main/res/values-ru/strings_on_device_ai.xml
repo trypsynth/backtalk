@@ -73,8 +73,6 @@
   <string name="on_device_ai_metered_message">Размер модели составляет несколько гигабайт. Лучше использовать Wi-Fi.</string>
   <string name="on_device_ai_metered_download">Скачать</string>
   <string name="on_device_ai_cancel">Отмена</string>
-  <string name="title_pref_on_device_ai_ignore_memory_limits">Игнорировать ограничения памяти для ИИ на устройстве</string>
-  <string name="summary_pref_on_device_ai_ignore_memory_limits">Разрешает выбирать модель, которой требуется больше оперативной памяти, чем есть на телефоне, и загружать её без проверки свободной памяти, чтобы проверить поведение при её остановке системой Android.</string>
   <string name="on_device_ai_not_enough_memory">Недостаточно свободной оперативной памяти для %1$s. Закройте некоторые приложения или выберите модель меньшего размера в настройках ИИ на устройстве.</string>
   <string name="on_device_ai_stopped">Модель %1$s остановлена, вероятно, из-за нехватки оперативной памяти. Выберите модель меньшего размера в настройках ИИ на устройстве.</string>
 </resources>

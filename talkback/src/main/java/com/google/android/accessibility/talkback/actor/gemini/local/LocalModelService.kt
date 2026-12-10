@@ -102,7 +102,6 @@ class LocalModelService : Service() {
     val reply =
       try {
         if (!requests.start(id)) throw LocalLlmCancelledException()
-        checkMemory = data.getBoolean(KEY_CHECK_MEMORY, true)
         val jpeg = data.getString(KEY_IMAGE_PATH)?.let { File(it).readBytes() }
         if (requests.isCancelled(id)) throw LocalLlmCancelledException()
         // Replacing the model can take a while, and a cancel meanwhile reaches no model.
@@ -149,7 +148,7 @@ class LocalModelService : Service() {
         file,
         config.useGpu,
         maxTokens,
-        beforeLoad = { if (checkMemory) checkFreeMemory(appContext, file.length()) },
+        beforeLoad = { checkFreeMemory(appContext, file.length()) },
       )
       .also {
         llm = it
@@ -169,7 +168,6 @@ class LocalModelService : Service() {
     // Only the worker thread changes these.
     @Volatile private var llm: LiteRtLmLocalLlm? = null
     private var llmConfig: Config? = null
-    @Volatile private var checkMemory = true
     // How many instances of the service exist, so that the model closes only when none is left.
     private val instances = AtomicInteger(0)
 
@@ -204,8 +202,6 @@ class LocalModelService : Service() {
     const val KEY_MAX_TOKENS = "max_tokens"
     const val KEY_PROMPT = "prompt"
 
-    /** False to load without checking for free memory, to test running out. */
-    const val KEY_CHECK_MEMORY = "check_memory"
 
     /** A JPEG file to look at. Images go through a file because a message can only hold 1 MB. */
     const val KEY_IMAGE_PATH = "image_path"

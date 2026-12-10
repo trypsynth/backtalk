@@ -371,18 +371,7 @@ class OnDeviceAiFragment : TalkbackBaseFragment() {
       }
     }
 
-  /**
-   * Whether this phone can run [model]. The developer setting to ignore memory limits lets any
-   * model be chosen, to test what happens when Android stops it.
-   */
-  private fun support(model: LocalModel): Support =
-    manager.support(model).let {
-      if (it == Support.NOT_ENOUGH_RAM && OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
-        Support.OK
-      } else {
-        it
-      }
-    }
+  private fun support(model: LocalModel): Support = manager.support(model)
 
   private fun toast(message: Int) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
