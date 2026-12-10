@@ -286,6 +286,7 @@ class ScriptRuntime(
       store.setBinding(id, command, binding, present = false)
     }
     on("screen.focused", SCREEN) { nodes.snapshot(manager.focusedNode()) }
+    on("screen.inputFocused", SCREEN) { nodes.snapshot(manager.inputFocusedNode()) }
     on("screen.root", SCREEN) { nodes.snapshot(manager.activeRoot()) }
     on("screen.find", SCREEN) { args ->
       val root = if (args.has("root")) nodes.node(args.getInt("root")) else manager.activeRoot()
@@ -330,6 +331,14 @@ class ScriptRuntime(
         args.optString("package").ifEmpty { apiError("openApp needs a package name") }
       promise { settle -> manager.feedback.openApp(packageName) { settle(true, it) } }
     }
+    on("system.openUrl", SYSTEM) { args ->
+      val url = args.optString("url")
+      apiCheck(url.length <= MAX_URL_LENGTH && url.startsWith("https://", ignoreCase = true)) {
+        "openUrl only takes https URLs of up to $MAX_URL_LENGTH characters"
+      }
+      promise { settle -> manager.feedback.openUrl(url) { settle(true, it) } }
+    }
+    on("device.battery") { manager.feedback.battery() }
     on("ui.choose", DIALOGS) { args ->
       val options = args.optJSONArray("options").options()
       apiCheck(options.size in 1..MAX_OPTIONS) { "choose takes 1 to $MAX_OPTIONS options" }
@@ -534,6 +543,7 @@ class ScriptRuntime(
     private const val STACK_LIMIT = 512L * 1024
     private const val MAX_FIND = 200
     private const val MAX_KEY_LENGTH = 200
+    private const val MAX_URL_LENGTH = 2000
     private const val MAX_PATTERN = 20
     private const val MAX_VIBRATION_PART_MS = 2000L
     private const val MAX_VIBRATION_MS = 5000L

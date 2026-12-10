@@ -441,6 +441,7 @@
   );
   system.openApp = (packageName) =>
     promised(call('system.openApp', { package: String(packageName) }));
+  system.openUrl = (url) => promised(call('system.openUrl', { url: String(url) }));
 
   const keyed = (key, more) => ({ key: String(key), ...more });
 
@@ -676,6 +677,7 @@
     resume: () => send('resume'),
     screen: Object.freeze({
       focused: () => node(call('screen.focused')),
+      inputFocused: () => node(call('screen.inputFocused')),
       root: () => node(call('screen.root')),
       find: (query) => node(find(query, 1)[0]),
       findAll: (query, limit = 50) => find(query, limit).map(node),
@@ -702,6 +704,9 @@
       set: (text) => send('clipboard.set', { text: String(text) }),
     }),
     system: Object.freeze(system),
+    device: Object.freeze({
+      battery: () => call('device.battery'),
+    }),
     ui,
   });
 

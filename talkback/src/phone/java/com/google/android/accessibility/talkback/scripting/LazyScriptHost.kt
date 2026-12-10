@@ -16,7 +16,6 @@
 
 package com.google.android.accessibility.talkback.scripting
 
-import java.util.function.BooleanSupplier
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -31,6 +30,7 @@ import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCa
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
+import java.util.function.BooleanSupplier
 
 /**
  * Runs the script engine only while there is something for it to do. The native library, the

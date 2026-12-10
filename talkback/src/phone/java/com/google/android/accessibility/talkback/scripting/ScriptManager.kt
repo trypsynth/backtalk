@@ -360,6 +360,10 @@ class ScriptManager(
       .findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
       ?.let(AccessibilityNodeInfoCompat::wrap)
 
+  /** The item with input focus, such as the text field with the cursor. */
+  fun inputFocusedNode(): AccessibilityNodeInfoCompat? =
+    service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.let(AccessibilityNodeInfoCompat::wrap)
+
   fun activeRoot(): AccessibilityNodeInfoCompat? =
     service.rootInActiveWindow?.let(AccessibilityNodeInfoCompat::wrap)
 

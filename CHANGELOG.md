@@ -32,6 +32,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Scripts: a script can ask to keep running while the screen is off, for example to act on a call as it starts to ring.
 - Scripts: screen.waitFor waits for an item to appear, and runCommand runs another of the script's commands.
 - Scripts: stopSpeech, isSpeaking and lastSpoken stop speech, tell whether Backtalk is speaking, and give the last text it said.
+- Scripts: screen.inputFocused gives the field with the cursor, system.openUrl opens a link, and device.battery gives the battery level.
 - Scripts: a computer can read the screen as Backtalk sees it, load a script and read its log over adb, for writing scripts. See the scripting guide.
 
 ## 0.1.0

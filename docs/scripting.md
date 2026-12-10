@@ -339,6 +339,7 @@ Sounds and vibration follow the user's **Sound feedback** and **Vibration feedba
 ### Screen
 
 *   `backtalk.screen.focused()` is the item with Backtalk's focus.
+*   `backtalk.screen.inputFocused()` is the item with input focus, such as the text field with the cursor, or `null`. It's often a different item from the one Backtalk's focus is on. Needs build 575.
 *   `backtalk.screen.root()` is the top item of the active window.
 *   `backtalk.screen.find(query)` and `backtalk.screen.findAll(query, limit = 50)` search the active window. A search looks at up to 3,000 items, returns up to 200, and stops when the script runs out of [time](#limits).
 *   `backtalk.screen.waitFor(query, { timeout = 3000 })` returns a promise of the first matching item in the active window, looking again every 150 milliseconds until it appears. It gives `null` when the time is up, which is at most 10 seconds. Use it after a press that opens something: `await button.click(); const field = await backtalk.screen.waitFor({ editable: true });`. Needs build 573.
@@ -393,6 +394,8 @@ Each form item has a `type`, an `id`, and usually a `label`:
 *   `backtalk.clipboard.get()` and `backtalk.clipboard.set(text)`.
 *   `backtalk.system.back()`, `home()`, `recents()`, `notifications()`, `quickSettings()`, `powerDialog()`, `lockScreen()`, `takeScreenshot()` and `allApps()`.
 *   `backtalk.system.openApp(packageName)`.
+*   `backtalk.system.openUrl(url)` opens an `https` address in the app set for it, usually the browser, and returns a promise of whether it opened. Needs build 575.
+*   `backtalk.device.battery()` is `{ level, charging }`: the charge from 0 to 100, or `null` when Android doesn't say, and whether the battery is charging. It needs no permission. Needs build 575.
 *   `backtalk.resume()` resumes a paused Backtalk. It needs the `system` permission.
 *   `fetch(url, { method, headers, body, timeout })` works like the web's, for `https` addresses only. `method` is `GET`, `POST`, `PUT`, `DELETE`, `HEAD` or `OPTIONS`. A `body` that isn't text is sent as JSON. The response has `status`, `statusText`, `ok`, `url`, `headers`, `text()` and `json()`. A request body can be 1 MB and a response 5 MB, the timeout is at most 60 seconds, and a script can have 8 requests going at once.
 

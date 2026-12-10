@@ -22,6 +22,8 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import android.net.Uri
+import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
 import android.os.VibrationEffect
@@ -46,6 +48,7 @@ import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.function.BooleanSupplier
 import kotlin.math.roundToInt
+import org.json.JSONObject
 
 class ScriptFeedback(
   private val service: AccessibilityService,
@@ -175,6 +178,33 @@ class ScriptFeedback(
   }
 
   fun openApp(packageName: String, done: (Boolean) -> Unit) = onMain { done(launch(packageName)) }
+
+  /** Opens a web address in the app the user has set for it, usually the browser. */
+  fun openUrl(url: String, done: (Boolean) -> Unit) = onMain {
+    val intent =
+      Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        .addCategory(Intent.CATEGORY_BROWSABLE)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    done(
+      try {
+        service.startActivity(intent)
+        true
+      } catch (e: RuntimeException) {
+        LogUtils.e(TAG, "Could not open a script's link: %s", e)
+        false
+      }
+    )
+  }
+
+  /** The battery's charge from 0 to 100, or null when Android doesn't say, and whether it charges. */
+  fun battery(): JSONObject {
+    val manager = service.getSystemService(BatteryManager::class.java)
+    val level = manager?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+    return jsonObject(
+      "level" to level.takeIf { it in 0..100 },
+      "charging" to (manager?.isCharging == true),
+    )
+  }
 
   fun vibrate(pattern: LongArray) {
     if (paused || !preference(R.string.pref_vibration_key, R.bool.pref_vibration_default)) return
