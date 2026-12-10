@@ -30,6 +30,11 @@ class ScriptLogFragment : ScriptScreenFragment() {
 
   override fun build(screen: PreferenceScreen) {
     val entries = ScriptLog.entries(scriptId)
+    // With nothing to copy or clear, the screen only says so.
+    if (entries.isEmpty()) {
+      screen.info(getString(R.string.script_log_empty))
+      return
+    }
     screen.action(getString(R.string.script_log_copy)) {
       val text = entries.asReversed().joinToString("\n") { "${describe(it)}: ${it.message}" }
       if (requireContext().copyToClipboard(getString(R.string.script_log), text)) {
@@ -39,9 +44,6 @@ class ScriptLogFragment : ScriptScreenFragment() {
     screen.action(getString(R.string.script_log_clear)) {
       ScriptLog.clear(scriptId)
       rebuild()
-    }
-    if (entries.isEmpty()) {
-      screen.info(getString(R.string.script_log_empty))
     }
     entries.forEach { screen.item(Preference(screen.context), it.message, describe(it)) }
   }
