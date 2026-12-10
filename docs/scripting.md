@@ -158,7 +158,13 @@ A rule can set any of these:
 
 When several rules match an item, the first one that sets a field wins for that field. Rules from scripts for the app come before rules from scripts for all apps, and `backtalk.rules.add` comes before the manifest.
 
-To find an item's id, class and role, assign **Inspect focused item** to a gesture, or add it to the Backtalk menu in **Customize menus**. **Copy screen tree** copies every item on screen as JSON.
+To find an item's id, class and role, assign **Inspect focused item** to a gesture, or add it to the Backtalk menu in **Customize menus**. **Copy screen tree** copies every item on screen as JSON. To get the same JSON on a computer, with the phone connected over adb, run:
+
+```
+adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService screen-tree > tree.json
+```
+
+Unlike `uiautomator dump`, this doesn't turn Backtalk off while it runs, and it shows the items as Backtalk sees them.
 
 ### Actions in rules
 

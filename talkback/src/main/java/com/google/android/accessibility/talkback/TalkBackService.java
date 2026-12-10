@@ -233,6 +233,7 @@ import com.google.android.accessibility.talkback.monitor.VolumeMonitor;
 import com.google.android.accessibility.talkback.notificationlist.NotificationListService;
 import com.google.android.accessibility.talkback.pause.PauseController;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.scripting.ItemInspector;
 import com.google.android.accessibility.talkback.scripting.ScriptHost;
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory;
 import com.google.android.accessibility.talkback.scripting.Scripts;
@@ -4935,8 +4936,18 @@ public class TalkBackService extends AccessibilityServiceCompat
                 .collect(toCollection(() -> outDumpComponentList)));
   }
 
+  private static final String DUMP_ARG_SCREEN_TREE = "screen-tree";
+
   @Override
   protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
+    // "adb shell dumpsys activity service <this service> screen-tree" prints the screen as Copy
+    // screen tree copies it, and nothing else, so that it can be saved to a file. Only adb and
+    // the system can ask for a dump.
+    if (args != null && Arrays.asList(args).contains(DUMP_ARG_SCREEN_TREE)) {
+      String tree = ItemInspector.screenTreeJson(this);
+      writer.println(tree != null ? tree : "{}");
+      return;
+    }
     super.dump(fd, writer, args);
     if (dumpComponents == null) {
       writer.println("TalkBackService hasn't been initialized due to null dumpComponents.");
