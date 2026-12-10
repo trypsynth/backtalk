@@ -62,6 +62,7 @@ import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 // TODO: Replace versionCode with versionName in TalkBackUpdateHelper.
 /** Class provides Talkback update information */
@@ -106,6 +107,7 @@ public class TalkBackUpdateHelper {
     showPendingNotifications();
     moveToFasterDefaults();
     turnOffAddedReadingControls();
+    dropNotificationListSettings();
     BatteryOptimizationCheck.check(service, sharedPreferences);
     PhoneticLetterMode.migrate(sharedPreferences, service.getResources());
 
@@ -498,6 +500,34 @@ public class TalkBackUpdateHelper {
    * first time the user changed a delay. They're off by default now, and the settings screen saved
    * the old defaults, so changing them in resources alone wouldn't reach these users.
    */
+  /**
+   * Backtalk's own notification list is gone. A gesture that opened the system's notification
+   * shade past that list now uses the plain Notifications action, which does the same.
+   */
+  private void dropNotificationListSettings() {
+    String removed = service.getString(R.string.shortcut_value_system_notifications);
+    String notifications = service.getString(R.string.shortcut_value_notifications);
+    Editor editor = null;
+    for (Map.Entry<String, ?> entry : sharedPreferences.getAll().entrySet()) {
+      if (removed.equals(entry.getValue())) {
+        editor = (editor == null) ? sharedPreferences.edit() : editor;
+        editor.putString(entry.getKey(), notifications);
+      }
+    }
+    for (String key :
+        new String[] {
+          "pref_notification_list", "pref_notification_part_order", "pref_notification_parts_disabled"
+        }) {
+      if (sharedPreferences.contains(key)) {
+        editor = (editor == null) ? sharedPreferences.edit() : editor;
+        editor.remove(key);
+      }
+    }
+    if (editor != null) {
+      editor.apply();
+    }
+  }
+
   private void turnOffAddedReadingControls() {
     if (sharedPreferences.getBoolean(PREF_READING_CONTROLS_OFF_DONE, false)) {
       return;

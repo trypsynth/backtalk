@@ -415,11 +415,6 @@ public class GestureController {
       result =
           pipeline.returnFeedback(
               eventId, Feedback.systemAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS));
-    } else if (action.equals(service.getString(R.string.shortcut_value_system_notifications))) {
-      result =
-          pipeline.returnFeedback(
-              eventId,
-              Feedback.systemAction(SystemActionPerformer.GLOBAL_ACTION_SYSTEM_NOTIFICATIONS));
     } else if (action.equals(service.getString(R.string.shortcut_value_quick_settings))) {
       result =
           pipeline.returnFeedback(
