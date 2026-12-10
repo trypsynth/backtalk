@@ -49,8 +49,8 @@ Pull requests whose authors can't explain them are closed.
 ## Strings and translations
 
 *   Each new string shown to the user gets a translator comment that says where it appears and what it means, with a `[CHAR LIMIT=…]`.
-*   Add each new string's name to the `MissingTranslation` list in [lint.xml](lint.xml), as `<ignore regexp="name" />`, so that lint doesn't fail until it's translated.
-*   Never regenerate `lint-baseline.xml`. It rewrites tens of thousands of lines, conflicts with every other pull request, and hides new lint errors along with the old ones.
+*   You don't need to translate a new string. Android uses the English text until someone does.
+*   Never regenerate `lint-baseline.xml`. It hides new lint errors along with the old ones, and conflicts with other pull requests. Fix the error that lint reports instead.
 *   In translations, the app's name is spelled Backtalk, with a lowercase t.
 
 ## Commits
