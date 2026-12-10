@@ -17,7 +17,6 @@
 package com.google.android.accessibility.talkback.pause
 
 import android.accessibilityservice.AccessibilityService
-import android.app.KeyguardManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -40,7 +39,6 @@ import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel
 import com.google.android.accessibility.utils.Performance
-import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE
@@ -53,8 +51,8 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * so the screen works as if no screen reader is on, and Backtalk drops accessibility events,
  * gestures and all its feedback. The service stays bound, so resuming is instant.
  *
- * Backtalk resumes from the ongoing notification, the pause keyboard shortcut, three quick presses
- * of volume down, or, depending on a setting, when the screen turns on or the lock screen shows.
+ * Backtalk resumes from the ongoing notification, the pause keyboard shortcut, or three quick
+ * presses of volume down, and from nothing else, so that it's always clear whether it is paused.
  *
  * The pause lives only in memory. If the service restarts while paused, Backtalk starts unpaused,
  * because a screen reader stuck paused after a crash would leave the user with no way back.
@@ -79,9 +77,7 @@ class PauseController(
     fun onPausedChanged(paused: Boolean)
   }
 
-  private val prefs = SharedPreferencesUtils.getSharedPreferences(service)
   private val notificationManager = service.getSystemService(NotificationManager::class.java)
-  private val keyguardManager = service.getSystemService(KeyguardManager::class.java)
   private val volumeDownPresses = TriplePressDetector()
   private var dialog: PauseDialog? = null
   private var receiverRegistered = false
@@ -97,10 +93,7 @@ class PauseController(
   private val receiver =
     object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {
-        when (intent.action) {
-          ACTION_RESUME -> resume()
-          Intent.ACTION_SCREEN_ON -> if (shouldResumeOnScreenOn()) resume()
-        }
+        if (intent.action == ACTION_RESUME) resume()
       }
     }
 
@@ -260,30 +253,8 @@ class PauseController(
     }
   }
 
-  private fun resumeMode(): String =
-    SharedPreferencesUtils.getStringPref(
-      prefs,
-      service.resources,
-      R.string.pref_resume_backtalk_key,
-      R.string.pref_resume_backtalk_default,
-    ) ?: service.getString(R.string.resume_screen_keyguard)
-
-  private fun shouldResumeOnScreenOn(): Boolean =
-    when (resumeMode()) {
-      service.getString(R.string.resume_screen_on) -> true
-      service.getString(R.string.resume_screen_manual) -> false
-      else -> keyguardManager?.isKeyguardLocked == true
-    }
-
   private fun howToResume(): String {
-    val message =
-      service.getString(
-        when (resumeMode()) {
-          service.getString(R.string.resume_screen_on) -> R.string.message_resume_screen_on
-          service.getString(R.string.resume_screen_manual) -> R.string.message_resume_manual
-          else -> R.string.message_resume_keyguard
-        }
-      )
+    val message = service.getString(R.string.message_resume_manual)
     val keyCombo = pauseKeyCombo() ?: return message
     return message +
       " " +
@@ -312,12 +283,7 @@ class PauseController(
     if (receiverRegistered) {
       return
     }
-    val filter =
-      IntentFilter().apply {
-        addAction(ACTION_RESUME)
-        addAction(Intent.ACTION_SCREEN_ON)
-      }
-    // System broadcasts still arrive at a receiver that is not exported.
+    val filter = IntentFilter(ACTION_RESUME)
     ContextCompat.registerReceiver(service, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     receiverRegistered = true
   }

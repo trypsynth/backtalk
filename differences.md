@@ -598,7 +598,7 @@ Pausing turns off Backtalk's speech, sounds, vibration, gestures, and explore by
 
 To pause, choose **Pause Backtalk** in the Backtalk menu, assign the **Pause Backtalk** action to a gesture, or assign a key to the **Pause or resume Backtalk** keyboard shortcut. The first time, Backtalk asks you to confirm and says how to resume.
 
-To resume, tap the **Backtalk is paused** notification, press volume down three times quickly, or press the keyboard shortcut again. By default, Backtalk also resumes when the lock screen shows. To change this, go to **Advanced settings** > **Resume Backtalk** and choose **When the screen turns on** or **Only from the notification or a shortcut**.
+To resume, tap the **Backtalk is paused** notification, press volume down three times quickly, or press the keyboard shortcut again. Backtalk stays paused until you do one of these, including when the screen turns off and on or the phone is locked.
 
 The volume keys still change the volume while Backtalk is paused. If Backtalk restarts while it's paused, it starts unpaused.
 
@@ -858,7 +858,7 @@ Settings for features that need a touchscreen or a phone are hidden on TVs, such
 
 ### Same settings as phones
 
-Watches show the same Backtalk settings as phones, including **Text-to-speech**, all of **Verbosity**, **Individual sounds and vibrations**, **Lift to activate**, **Turn off animations**, **Status readout**, the rotor, the reading controls, the delay settings, update checks, and the circle menu, which is scaled to fit the screen. Settings for features that watches don't support are hidden, such as the braille keyboard, keyboard shortcuts, voice commands, direct touch, on-device AI, **Speaker when away from your ear**, and **Resume Backtalk**.
+Watches show the same Backtalk settings as phones, including **Text-to-speech**, all of **Verbosity**, **Individual sounds and vibrations**, **Lift to activate**, **Turn off animations**, **Status readout**, the rotor, the reading controls, the delay settings, update checks, and the circle menu, which is scaled to fit the screen. Settings for features that watches don't support are hidden, such as the braille keyboard, keyboard shortcuts, voice commands, direct touch, on-device AI, and **Speaker when away from your ear**.
 
 In **Advanced > Developer settings**, **App info** opens Android’s app-management screen for this Backtalk installation. This provides access when a watch manufacturer leaves Backtalk out of its app lists. The available controls depend on the device. It adds no app-drawer entry.
 
