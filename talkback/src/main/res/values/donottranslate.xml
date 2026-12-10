@@ -13,6 +13,8 @@
     <string name="pref_proximity_key">pref_proximity</string>
     <!-- Must match ScreenAnnouncementSettings.SUPPRESS_EXTRA_SCREEN_ON_SPEECH. -->
     <string name="pref_screen_on_suppress_extra_speech_key" translatable="false">pref_screen_on_suppress_extra_speech</string>
+    <!-- Must match ScreenAnnouncementSettings.LOCK_SCREEN_FINGERPRINT_LOCATION. -->
+    <string name="pref_lock_screen_fingerprint_location_key" translatable="false">pref_lock_screen_fingerprint_location</string>
     <!-- Must match SpeakerphoneSettings.PREF_ENABLED. -->
     <string name="pref_speakerphone_away_from_ear_key">pref_speakerphone_away_from_ear</string>
     <!-- Must match VibrationWatchGestureSettings.PREF_RESERVED. -->
@@ -24,6 +26,7 @@
     <string name="pref_check_for_updates_key" translatable="false">pref_check_for_updates</string>
     <string name="pref_app_info_key" translatable="false">pref_app_info</string>
     <string name="pref_auto_update_check_key" translatable="false">pref_auto_update_check</string>
+    <string name="pref_development_builds_key" translatable="false">pref_development_builds</string>
     <string name="pref_show_exit_watermark_key">pref_show_exit_watermark</string>
     <string name="pref_notification_list_key">pref_notification_list</string>
     <string name="pref_notification_parts_key">pref_notification_parts</string>
@@ -67,6 +70,7 @@
     <string name="pref_speak_element_ids_key">pref_element_ids_key</string>
     <string name="pref_speak_notifications_key">pref_speak_notifications</string>
     <string name="pref_speak_volume_changes_key">pref_speak_volume_changes</string>
+    <string name="pref_steady_bluetooth_volume_key">pref_steady_bluetooth_volume</string>
     <string name="pref_diagnosis_mode_key">pref_diagnosis_mode</string>
     <string name="pref_tts_overlay_key">pref_tts_overlay</string>
     <string name="pref_multiple_gesture_set_key">pref_multiple_gesture_set_key</string>
@@ -1571,6 +1575,7 @@
     <bool name="pref_verbose_scroll_announcement_default">false</bool>
     <bool name="pref_proximity_default">false</bool>
     <bool name="pref_auto_update_check_default">true</bool>
+    <bool name="pref_development_builds_default">false</bool>
     <bool name="pref_show_exit_watermark_default">true</bool>
     <bool name="pref_notification_list_default">false</bool>
     <bool name="pref_cache_keyboard_keys_default">false</bool>
@@ -1591,6 +1596,7 @@
     <bool name="pref_speak_element_ids_default">false</bool>
     <bool name="pref_speak_notifications_default">true</bool>
     <bool name="pref_speak_volume_changes_default">true</bool>
+    <bool name="pref_steady_bluetooth_volume_default">false</bool>
     <bool name="pref_diagnosis_mode_default">false</bool>
     <bool name="pref_tts_overlay_default">false</bool>
     <bool name="pref_multiple_gesture_set_default">false</bool>

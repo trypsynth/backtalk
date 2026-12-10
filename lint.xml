@@ -24,6 +24,7 @@
         <ignore regexp="voice_commands_unmuted" />
         <ignore regexp="voice_commands_found" />
         <ignore regexp="voice_commands_element_not_found" />
+        <ignore regexp="script_binding_voice" />
         <ignore regexp="voice_commands_help_call" />
         <ignore regexp="voice_commands_help_call_description" />
         <ignore regexp="voice_commands_help_call_control" />
@@ -109,6 +110,8 @@
         <ignore regexp="template_item_details_order_dropped" />
         <ignore regexp="item_details_order_footer" />
         <ignore regexp="title_pref_speak_items_before_scroll" />
+        <ignore regexp="title_pref_steady_bluetooth_volume" />
+        <ignore regexp="summary_pref_steady_bluetooth_volume" />
         <ignore regexp="title_pref_phonetic_letters_mode" />
         <ignore regexp="phonetic_letters_mode_off" />
         <ignore regexp="phonetic_letters_mode_after_letter_delay" />
@@ -215,6 +218,9 @@
         <ignore regexp="image_qna_typing_button_text_ai" />
         <ignore regexp="title_pref_suppress_extra_screen_on_speech" />
         <ignore regexp="summary_pref_suppress_extra_screen_on_speech" />
+        <ignore regexp="title_screen_announcements_lock_screen" />
+        <ignore regexp="title_pref_lock_screen_fingerprint_location" />
+        <ignore regexp="summary_pref_lock_screen_fingerprint_location" />
         <ignore regexp="title_pref_direct_click" />
         <ignore regexp="summary_pref_direct_click" />
         <ignore regexp="template_text_appended" />
@@ -241,8 +247,10 @@
         <ignore regexp="summary_pause_backtalk" />
         <ignore regexp="summary_pref_auto_update_check" />
         <ignore regexp="summary_pref_check_for_updates" />
+        <ignore regexp="summary_pref_development_builds" />
         <ignore regexp="title_pref_auto_update_check" />
         <ignore regexp="title_pref_check_for_updates" />
+        <ignore regexp="title_pref_development_builds" />
         <ignore regexp="title_pref_resume_backtalk" />
         <ignore regexp="update_allow_install" />
         <ignore regexp="update_check_failed" />

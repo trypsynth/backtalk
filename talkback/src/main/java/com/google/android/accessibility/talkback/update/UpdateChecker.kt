@@ -21,8 +21,10 @@ import android.net.Network
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import com.google.android.accessibility.talkback.BuildConfig
+import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.migration.AppIdMove
 import com.google.android.accessibility.utils.FormFactorUtils
+import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.libraries.accessibility.utils.log.LogUtils
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -30,7 +32,7 @@ import java.net.URL
 import org.json.JSONException
 import org.json.JSONObject
 
-/** A development build that is newer than the running one. */
+/** A build that is newer than the running one. */
 data class UpdateInfo(
   /** The build number, which is the number of commits in the build. */
   val build: Int,
@@ -43,12 +45,15 @@ data class UpdateInfo(
 )
 
 /**
- * Checks a rolling pre-release on GitHub for a newer development build.
+ * Checks a rolling release on GitHub for a newer build.
  *
- * Builds with the app ID fyi.quin.backtalk are on the "dev" pre-release. The "latest" pre-release
- * holds builds with the old app ID com.android.talkback, and stays on the build that moves to the
- * new app ID, so old builds always pass through it. That build offers the move whenever "dev"
- * exists.
+ * Builds with the app ID fyi.quin.backtalk are on two releases. "dev" is a pre-release that holds
+ * the build of the newest commit. "stable" holds a development build that the maintainer promoted,
+ * and is what Backtalk checks unless the user turned on development builds. The two hold the same
+ * kind of APK with the same build numbers, so a build from one updates to a newer build from the
+ * other. The "latest" pre-release holds builds with the old app ID com.android.talkback, and stays
+ * on the build that moves to the new app ID, so old builds always pass through it. That build
+ * offers the move whenever "dev" exists.
  *
  * CI writes the release notes as a line "build: <commit count>", then one line per commit as "-
  * <7-character hash> <subject>", newest first. A release is newer only when its commit count is
@@ -61,8 +66,11 @@ object UpdateChecker {
   /** The pre-release for the old app ID com.android.talkback. */
   const val OLD_CHANNEL = "latest"
 
-  /** The pre-release for the app ID fyi.quin.backtalk. */
+  /** The pre-release with the newest build for the app ID fyi.quin.backtalk. */
   const val NEW_CHANNEL = "dev"
+
+  /** The release with the last build that was promoted to stable. */
+  const val STABLE_CHANNEL = "stable"
 
   /** The phone build, which is also what builds before the watch build was published look for. */
   @VisibleForTesting const val PHONE_APK_NAME = "backtalk.apk"
@@ -94,11 +102,31 @@ object UpdateChecker {
         }
         OLD_CHANNEL
       } else {
-        NEW_CHANNEL
+        newAppChannel(developmentBuilds(context))
       }
-    val json = fetchRelease(context, channel) ?: throw IOException("GitHub has no $channel release")
+    val json = fetchRelease(context, channel)
+    if (json == null) {
+      // Until the first stable release is made, there is nothing newer to offer.
+      if (channel == STABLE_CHANNEL) {
+        return null
+      }
+      throw IOException("GitHub has no $channel release")
+    }
     return parseRelease(json, BuildConfig.COMMIT_COUNT, BuildConfig.COMMIT_HASH, apkName())
   }
+
+  /** Returns the release that the new app checks. */
+  @VisibleForTesting
+  fun newAppChannel(developmentBuilds: Boolean): String =
+    if (developmentBuilds) NEW_CHANNEL else STABLE_CHANNEL
+
+  private fun developmentBuilds(context: Context): Boolean =
+    SharedPreferencesUtils.getBooleanPref(
+      SharedPreferencesUtils.getSharedPreferences(context),
+      context.resources,
+      R.string.pref_development_builds_key,
+      R.bool.pref_development_builds_default,
+    )
 
   /**
    * Returns the newest build under the new app ID, whatever its build number, since the new app

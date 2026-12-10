@@ -94,6 +94,7 @@ import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.UserManagerCompat;
@@ -1645,8 +1646,25 @@ public class TalkBackService extends AccessibilityServiceCompat
     return handleOnGestureById(Display.DEFAULT_DISPLAY, gestureId);
   }
 
+  /**
+   * Called with a gesture that Android's own gesture detection found. While Backtalk's gesture
+   * detection is set up, Android sends none, so one arriving means Android dropped Backtalk's
+   * detection. Gestures only Backtalk detects, such as the two-finger rotation, would stop working
+   * until Backtalk restarts, so detection is set up again.
+   */
   @Override
+  @RequiresApi(Build.VERSION_CODES.R)
   public boolean onGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
+    if (displayIdToTouchInteractionMonitors.get(accessibilityGestureEvent.getDisplayId()) != null) {
+      LogUtils.w(TAG, "Android detected a gesture, setting up gesture detection again");
+      refreshGestureDetection();
+    }
+    return onDetectedGesture(accessibilityGestureEvent);
+  }
+
+  /** Performs a gesture that Android or {@link TouchInteractionMonitor} detected. */
+  @RequiresApi(Build.VERSION_CODES.R)
+  boolean onDetectedGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
     if (handleOnGestureById(
         accessibilityGestureEvent.getDisplayId(), accessibilityGestureEvent.getGestureId())) {
       pipeline
@@ -4749,7 +4767,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * Sets up gesture detection again, after Android set up touch handling again and dropped it, as
    * when another accessibility service is turned off.
    */
-  private void refreshGestureDetection() {
+  void refreshGestureDetection() {
     if (isServiceActive() && shouldUseTalkbackGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
