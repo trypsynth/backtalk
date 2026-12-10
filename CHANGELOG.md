@@ -30,6 +30,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Check for update on a script's page looks in your script sources for a newer version of that script.
 - Scripts: a rule can put an item's buttons in its Actions menu with buttonActions, without code.
 - Scripts: a script can ask to keep running while the screen is off, for example to act on a call as it starts to ring.
+- Scripts: screen.waitFor waits for an item to appear, and runCommand runs another of the script's commands.
 - Scripts: a computer can read the screen as Backtalk sees it, load a script and read its log over adb, for writing scripts. See the scripting guide.
 
 ## 0.1.0

@@ -225,6 +225,7 @@ Fields: `text`, `contentDescription`, `hint`, `stateDescription`, `id`, `classNa
 |---|---|
 | `parent`, `children`, `child(index)` | The items around it. |
 | `find(query)`, `findAll(query, limit = 50)` | Items inside it. `find` gives the first, or `null`. |
+| `waitFor(query, { timeout = 3000 })` | A promise of the first matching item inside it, as `backtalk.screen.waitFor`. Needs build 573. |
 | `refresh()` | A new snapshot, or `null` if the item is gone. |
 | `equals(other)` | Whether two snapshots are the same item. |
 | `click()`, `longClick()`, `scrollForward()`, `scrollBackward()` | Performs the action. Returns a promise of whether it worked. |
@@ -294,6 +295,8 @@ backtalk.onCommand('unread', (event) => {
 
 `backtalk.bind(command, { gesture })`, `backtalk.bind(command, { keys })` or `backtalk.bind(command, { voice: 'phrase' })` adds a trigger to a declared command, and `backtalk.unbind` removes one.
 
+`backtalk.runCommand(id, { node })` runs one of the script's own commands from code and returns what its function returns, so a command can build on another. The function gets `via: 'script'` and the item you passed as `node`, or `null`. Needs build 573.
+
 #### Custom voice commands
 
 A script can also register dynamic voice commands directly:
@@ -335,6 +338,7 @@ Sounds and vibration follow the user's **Sound feedback** and **Vibration feedba
 *   `backtalk.screen.focused()` is the item with Backtalk's focus.
 *   `backtalk.screen.root()` is the top item of the active window.
 *   `backtalk.screen.find(query)` and `backtalk.screen.findAll(query, limit = 50)` search the active window. A search looks at up to 3,000 items, returns up to 200, and stops when the script runs out of [time](#limits).
+*   `backtalk.screen.waitFor(query, { timeout = 3000 })` returns a promise of the first matching item in the active window, looking again every 150 milliseconds until it appears. It gives `null` when the time is up, which is at most 10 seconds. Use it after a press that opens something: `await button.click(); const field = await backtalk.screen.waitFor({ editable: true });`. Needs build 573.
 *   `backtalk.app` is `{ package, activity, window, meta }` for the app in front. `activity` is `null` until Backtalk has seen the app change window. `meta` holds the meta-data in the app's manifest that has a true or false, number or text value, such as `backtalk.app.meta['com.example.flag']`. Needs build 315.
 
 ### Rules from code

@@ -109,6 +109,9 @@
     findAll(query, limit = 50) {
       return find(query, limit, this.handle).map(node);
     }
+    waitFor(query, options) {
+      return waitFor(query, options, this.handle);
+    }
     setText(text) {
       return this.perform('setText', { text: String(text) });
     }
@@ -132,6 +135,30 @@
   }
   Object.freeze(Node.prototype);
   const node = (snapshot) => (snapshot ? new Node(snapshot) : null);
+
+  // Looks for an item until it is there or the time is up. Apps build a screen over several
+  // frames, so the item a press opens is often not there yet when the press returns.
+  const WAIT_STEP_MS = 150;
+  const WAIT_DEFAULT_MS = 3000;
+  const WAIT_MAX_MS = 10000;
+  const waitFor = (query, { timeout = WAIT_DEFAULT_MS } = {}, root) =>
+    new Promise((resolve, reject) => {
+      const limit = Math.min(Math.max(Number(timeout) || 0, 0), WAIT_MAX_MS);
+      const started = Date.now();
+      const look = () => {
+        try {
+          const found = node(find(query, 1, root)[0]);
+          if (found || Date.now() - started >= limit) {
+            resolve(found);
+          } else {
+            setTimeout(look, WAIT_STEP_MS);
+          }
+        } catch (error) {
+          reject(error);
+        }
+      };
+      look();
+    });
 
   const handlers = Object.fromEntries(
     [
@@ -246,6 +273,13 @@
       node: node(snapshot),
     });
     return guard(`command ${id}`, fn, event) === false ? { fallback: true } : undefined;
+  };
+
+  // Lets one command of a script run another, as if the user had.
+  const runOwnCommand = (id, { node: item } = {}) => {
+    const fn = commands.get(id);
+    if (!fn) throw new Error(`No command ${id} is registered. Register it with onCommand first.`);
+    return fn(Object.freeze({ id, via: 'script', node: item instanceof Node ? item : null }));
   };
 
   const runVoiceCommand = ({ command, pattern, remainder, node: snapshot }) => {
@@ -612,6 +646,7 @@
     ...Object.fromEntries(Object.keys(handlers).map((name) => [handlerName(name), listen(name)])),
     onCommand,
     onVoiceCommand,
+    runCommand: runOwnCommand,
     get locale() {
       return call('locale');
     },
@@ -641,6 +676,7 @@
       root: () => node(call('screen.root')),
       find: (query) => node(find(query, 1)[0]),
       findAll: (query, limit = 50) => find(query, limit).map(node),
+      waitFor: (query, options) => waitFor(query, options),
     }),
     storage: Object.freeze({
       get: (key, fallback) => {
