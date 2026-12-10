@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.scripting
 
 import android.os.SystemClock
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import java.util.regex.PatternSyntaxException
 import org.json.JSONObject
 
 typealias TextOf = (AccessibilityNodeInfoCompat) -> String?
@@ -34,12 +35,17 @@ data class NodeQuery(
   val inside: NodeQuery? = null,
   val has: NodeQuery? = null,
   val textStartsWith: String? = null,
+  /** A regular expression to find in the item's text or content description, ignoring case. */
+  val textMatches: String? = null,
   val not: NodeQuery? = null,
   /** What the item must be or not be, by the names in [FLAGS]. */
   val flags: Map<String, Boolean> = emptyMap(),
   /** The item's place among the items in its parent, from 0, or from the end when negative. */
   val index: Int? = null,
 ) {
+  // Not part of the query's identity, and null when the expression isn't valid.
+  private val pattern: Regex? by lazy { textMatches?.let(::patternOf) }
+
   fun matches(node: AccessibilityNodeInfoCompat, textOf: TextOf = PLAIN_TEXT): Boolean =
     (id == null || idMatches(id, node.viewIdResourceName)) &&
       (clickable == null || node.isClickable == clickable) &&
@@ -49,6 +55,7 @@ data class NodeQuery(
       (text == null || textOf(node) == text) &&
       (textContains == null || contains(node, textOf, textContains)) &&
       (textStartsWith == null || startsWith(node, textOf, textStartsWith)) &&
+      (textMatches == null || matchesPattern(node, textOf)) &&
       (role == null || ScriptRoles.appRole(node) == role) &&
       (parentId == null || idMatches(parentId, node.parent?.viewIdResourceName)) &&
       (not == null || !not.matches(node, textOf)) &&
@@ -116,6 +123,13 @@ data class NodeQuery(
       it?.startsWith(start, ignoreCase = true) == true
     }
 
+  private fun matchesPattern(node: AccessibilityNodeInfoCompat, textOf: TextOf): Boolean {
+    val regex = pattern ?: return false
+    return listOf(textOf(node), node.contentDescription?.toString()).any {
+      it != null && found(regex, it)
+    }
+  }
+
   private fun contains(node: AccessibilityNodeInfoCompat, textOf: TextOf, part: String): Boolean =
     listOf(textOf(node), node.contentDescription?.toString()).any {
       it?.contains(part, ignoreCase = true) == true
@@ -125,6 +139,9 @@ data class NodeQuery(
     private const val MAX_VISITED = 3000
     private const val MAX_HAS_DEPTH = 6
     private const val MAX_HAS_VISITED = 60
+    const val MAX_PATTERN_LENGTH = 200
+    private const val MAX_MATCHED_TEXT = 1000
+    private const val MAX_MATCH_STEPS = 50_000
     private val PLAIN_TEXT: TextOf = { it.text?.toString() }
 
     /** The yes-or-no facts about an item that a query can ask for, besides clickable. */
@@ -149,6 +166,7 @@ data class NodeQuery(
         "text",
         "textContains",
         "textStartsWith",
+        "textMatches",
         "contentDescription",
         "className",
         "role",
@@ -166,6 +184,7 @@ data class NodeQuery(
         text = text("text"),
         textContains = text("textContains"),
         textStartsWith = text("textStartsWith"),
+        textMatches = text("textMatches"),
         contentDescription = text("contentDescription"),
         className = text("className"),
         role = text("role"),
@@ -180,6 +199,47 @@ data class NodeQuery(
         flags = FLAGS.keys.filter { json.has(it) }.associateWith { json.getBoolean(it) },
         index = if (json.has("index")) json.getInt("index") else null,
       )
+    }
+
+    /** The expression compiled to ignore case, or null when it's too long or not valid. */
+    fun patternOf(expression: String): Regex? =
+      if (expression.length > MAX_PATTERN_LENGTH) {
+        null
+      } else {
+        try {
+          Regex(expression, RegexOption.IGNORE_CASE)
+        } catch (e: PatternSyntaxException) {
+          null
+        }
+      }
+
+    /**
+     * Whether [regex] is found in the first [MAX_MATCHED_TEXT] characters of [text]. Rules are
+     * matched on the main thread for every item, and some expressions take a very long time on
+     * some text, so the search gives up, as no match, after reading [MAX_MATCH_STEPS] characters.
+     */
+    fun found(regex: Regex, text: String): Boolean =
+      try {
+        regex.containsMatchIn(BoundedText(text.take(MAX_MATCHED_TEXT), MAX_MATCH_STEPS))
+      } catch (e: TooManySteps) {
+        false
+      }
+
+    private class TooManySteps : RuntimeException()
+
+    private class BoundedText(private val text: String, private var stepsLeft: Int) : CharSequence {
+      override val length: Int
+        get() = text.length
+
+      override fun get(index: Int): Char {
+        if (--stepsLeft < 0) throw TooManySteps()
+        return text[index]
+      }
+
+      override fun subSequence(startIndex: Int, endIndex: Int): CharSequence =
+        text.subSequence(startIndex, endIndex)
+
+      override fun toString(): String = text
     }
 
     fun idMatches(wanted: String, actual: String?): Boolean =

@@ -209,6 +209,11 @@ class ManifestParser(private val strict: Boolean) {
       manifestCheck(!it.has("inside")) { "has can't hold inside" }
       query(it, nested = true)
     }
+    json.optString("textMatches").takeIf { it.isNotEmpty() }?.let {
+      manifestCheck(NodeQuery.patternOf(it) != null) {
+        "textMatches is a regular expression of up to ${NodeQuery.MAX_PATTERN_LENGTH} characters: $it"
+      }
+    }
     NodeQuery.FLAGS.keys.forEach { flag ->
       manifestCheck(!json.has(flag) || json.opt(flag) is Boolean) { "$flag is true or false" }
     }

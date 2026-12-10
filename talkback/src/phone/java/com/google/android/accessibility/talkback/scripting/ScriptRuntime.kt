@@ -291,6 +291,13 @@ class ScriptRuntime(
     on("screen.find", SCREEN) { args ->
       val root = if (args.has("root")) nodes.node(args.getInt("root")) else manager.activeRoot()
       val query = args.optJSONObject("query") ?: JSONObject()
+      for (part in listOf(query) + listOf("inside", "has", "not").map(query::optJSONObject)) {
+        val expression = part?.optString("textMatches").orEmpty()
+        apiCheck(expression.isEmpty() || NodeQuery.patternOf(expression) != null) {
+          "textMatches is a regular expression of up to ${NodeQuery.MAX_PATTERN_LENGTH} " +
+            "characters: $expression"
+        }
+      }
       root?.let { nodes.find(it, query, args.optInt("limit", 1).coerceIn(1, MAX_FIND), deadline) }
         ?: JSONArray()
     }
