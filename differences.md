@@ -180,6 +180,10 @@ When you moved to another item while an announcement such as "Copied" was waitin
 
 Apps and web pages put characters that show nothing inside words, such as a soft hyphen where a word may be split at the end of a line. Some speech engines, such as eSpeak and RHVoice, take them for the end of a word, and read "important" as "im por tant". Backtalk removes soft hyphens, word joiners and zero-width no-break spaces before text is spoken. Moving by character still names them.
 
+### Music that stays lowered between items
+
+With **Audio ducking** on, TalkBack lets music return to full volume the moment an item has been read, and lowers it again for the next one, so the music pumps up and down as you move through a list or type. Backtalk keeps the music lowered for half a second after speech ends, and only then lets it back up.
+
 ### Resume speech where you paused it
 
 With speech engines that don't report word positions, such as RHVoice and Gryphon, TalkBack started the text over when you resumed speech. Backtalk learns how fast your engine speaks from the items that it finishes, works out how far the engine got when you paused, and resumes from the start of that sentence or phrase. It can repeat a few words, but it never skips any. Engines that report word positions still resume from the word, and with [low-latency audio](#low-latency-audio) on, speech resumes mid-word.

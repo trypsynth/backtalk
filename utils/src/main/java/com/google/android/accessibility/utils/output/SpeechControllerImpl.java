@@ -500,11 +500,26 @@ public class SpeechControllerImpl implements SpeechController {
     this.useAudioFocus = useAudioFocus;
     if (!this.useAudioFocus) {
       LogUtils.v(TAG, "Abandon Audio Focus.");
-      if (BuildVersionUtils.isAtLeastO()) {
-        audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
-      } else {
-        audioManager.abandonAudioFocus(mAudioFocusListener);
-      }
+      abandonAudioFocusNow();
+    }
+  }
+
+  /**
+   * How long audio focus is kept after speech ends. Giving it up at once made music come back to
+   * full volume after every item and drop again for the next one, which is heard as pumping while
+   * moving through a list or typing. Speech that starts within this time finds the music still
+   * lowered.
+   */
+  private static final long KEEP_AUDIO_FOCUS_MS = 500;
+
+  private final Runnable abandonAudioFocusLater = this::abandonAudioFocusNow;
+
+  private void abandonAudioFocusNow() {
+    mHandler.removeCallbacks(abandonAudioFocusLater);
+    if (BuildVersionUtils.isAtLeastO()) {
+      audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
+    } else {
+      audioManager.abandonAudioFocus(mAudioFocusListener);
     }
   }
 
@@ -1931,6 +1946,7 @@ public class SpeechControllerImpl implements SpeechController {
   @Override
   public void shutdown() {
     interrupt(false /* stopTtsSpeechCompletely */);
+    abandonAudioFocusNow();
 
     failoverTts.shutdown();
 
@@ -2362,12 +2378,18 @@ public class SpeechControllerImpl implements SpeechController {
 
     if (useAudioFocus) {
       LogUtils.v(TAG, "Request Audio Focus.");
+      // Focus kept from speech that has just ended stays.
+      mHandler.removeCallbacks(abandonAudioFocusLater);
       if (BuildVersionUtils.isAtLeastO()) {
         audioManager.requestAudioFocus(mAudioFocusRequest);
       } else {
         audioManager.requestAudioFocus(
             mAudioFocusListener, DEFAULT_STREAM, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
       }
+    } else {
+      // This speech plays alongside a recording or an assistant, so focus kept from speech that
+      // has just ended must not keep them lowered.
+      abandonAudioFocusNow();
     }
 
     if (mIsSpeaking) {
@@ -2417,10 +2439,12 @@ public class SpeechControllerImpl implements SpeechController {
     }
 
     if (useAudioFocus) {
-      if (BuildVersionUtils.isAtLeastO()) {
-        audioManager.abandonAudioFocusRequest(mAudioFocusRequest);
+      mHandler.removeCallbacks(abandonAudioFocusLater);
+      if (status == STATUS_PAUSE) {
+        // Paused speech may not come back, so what it lowered is given back at once.
+        abandonAudioFocusNow();
       } else {
-        audioManager.abandonAudioFocus(mAudioFocusListener);
+        mHandler.postDelayed(abandonAudioFocusLater, KEEP_AUDIO_FOCUS_MS);
       }
     }
 
