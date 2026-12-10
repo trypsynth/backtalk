@@ -1243,6 +1243,9 @@ public class SpeechControllerImpl implements SpeechController {
     text = replaceSpanByContentDescription(text);
     text = replaceBrailleSymbolByDescription(mContext, text);
     text = EmojiSpeech.process(mContext, text);
+    if (!TextUtils.isEmpty(text)) {
+      text = UnspokenCharacters.remove(text);
+    }
     final FeedbackItem pendingItem =
         FeedbackProcessingUtils.generateFeedbackItemFromInput(
             mContext,

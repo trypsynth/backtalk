@@ -14,6 +14,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Going back to a screen returns you to the item you were on. This was a switch that was off; it's now on, and Restore focus when going back in Navigation settings turns it off.
 - A paused Backtalk resumes only when you tell it to: from its notification, three quick presses of volume down, or the keyboard shortcut. It no longer resumes when the screen turns on or the lock screen shows, and the Resume Backtalk setting is gone.
 - Moving on while an announcement was waiting no longer lets the item you left finish reading first.
+- Words with invisible characters inside them, such as soft hyphens on web pages, are no longer read in pieces.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.

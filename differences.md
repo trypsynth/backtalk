@@ -174,7 +174,11 @@ With **None**, moving by word skips emoji, as moving by character still names th
 
 ### Speech that stops when you move on
 
-When you moved to another item while an announcement such as "Copied" was waiting to be spoken, TalkBack finished reading the item you had left, then the announcement, then the new item. The same happened when you stopped speech with a two-finger tap. Backtalk stops the old item at once and goes straight to the announcement.
+When you moved to another item while an announcement such as "Copied" was waiting to be spoken, TalkBack finished reading the item you had left, then the announcement, then the new item. Backtalk stops the old item at once and goes straight to the announcement.
+
+### Invisible characters inside words
+
+Apps and web pages put characters that show nothing inside words, such as a soft hyphen where a word may be split at the end of a line. Some speech engines, such as eSpeak and RHVoice, take them for the end of a word, and read "important" as "im por tant". Backtalk removes soft hyphens, word joiners and zero-width no-break spaces before text is spoken. Moving by character still names them.
 
 ### Resume speech where you paused it
 
