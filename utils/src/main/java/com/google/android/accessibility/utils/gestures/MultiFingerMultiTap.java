@@ -18,10 +18,12 @@ package com.google.android.accessibility.utils.gestures;
 
 import android.content.Context;
 import android.graphics.PointF;
+import android.os.Build;
 import android.os.Handler;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import com.google.android.accessibility.utils.Performance.EventId;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,6 +32,7 @@ import java.util.Arrays;
  * This class matches multi-finger multi-tap gestures. The number of fingers and the number of taps
  * for each instance is specified in the constructor.
  */
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 class MultiFingerMultiTap extends GestureMatcher {
 
   // The target number of taps.
@@ -53,6 +56,32 @@ class MultiFingerMultiTap extends GestureMatcher {
   private ArrayList<PointF> excludedPointsForDownSlopChecked;
   private long lastDownTime;
   private long lastUpTime;
+
+  private @Nullable GestureManifold.GestureConfigProvider configProvider;
+  private int[] gesturesWithMoreTaps = new int[0];
+
+  /**
+   * Tells this gesture which gestures begin with its taps and go on with another tap, such as a
+   * triple tap for a double tap. While none of them has an action, this gesture runs as the
+   * fingers lift from its last tap, without waiting to see whether another tap follows.
+   */
+  void setGesturesWithMoreTaps(
+      GestureManifold.GestureConfigProvider configProvider, int[] gestureIds) {
+    this.configProvider = configProvider;
+    gesturesWithMoreTaps = gestureIds;
+  }
+
+  private boolean isFurtherTapPointless() {
+    if (configProvider == null) {
+      return false;
+    }
+    for (int gestureId : gesturesWithMoreTaps) {
+      if (configProvider.isGestureAssigned(gestureId)) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   /**
    * @throws IllegalArgumentException if <code>fingers<code/> is less than 2
@@ -155,8 +184,13 @@ class MultiFingerMultiTap extends GestureMatcher {
         startGesture(event);
       }
       if (completedTapCount == mTargetTapCount) {
-        // Done.
-        completeAfterDoubleTapTimeout(eventId, event);
+        // Done. The wait is for a further tap, which only matters if it would make a gesture
+        // that does something.
+        if (isFurtherTapPointless()) {
+          completeGesture(eventId, event);
+        } else {
+          completeAfterDoubleTapTimeout(eventId, event);
+        }
       }
     } else {
       // Either too many taps or nonsensical event stream.

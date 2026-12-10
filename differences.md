@@ -194,6 +194,10 @@ With speech engines that don't report word positions, such as RHVoice and Grypho
 
 When speech resumes, Backtalk doesn't play the item's sound and vibration again.
 
+### Taps with several fingers that don't wait
+
+After a tap with two, three or four fingers, TalkBack waits about a third of a second to see whether another tap follows, even when no gesture with more taps does anything. Backtalk waits only while a gesture with more taps of those fingers has an action. So a two-finger triple tap always runs as your fingers lift, and if you set two-finger double tap and triple tap to **Unassigned**, a two-finger tap stops speech at once.
+
 ### Two-finger tap right after a swipe
 
 TalkBack didn't recognize a two-finger tap made right after a swipe, or it paused older speech instead of the current item. Backtalk recognizes the tap and pauses the speech for the item that you swiped to.

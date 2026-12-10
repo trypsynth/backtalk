@@ -119,6 +119,15 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
     default boolean isSwipeAndHoldAssigned(int gestureId) {
       return false;
     }
+
+    /**
+     * Returns whether a gesture has an action. A tap with several fingers waits for a further tap
+     * only while a gesture with more taps of those fingers has one. Not knowing counts as having
+     * one, which keeps the wait.
+     */
+    default boolean isGestureAssigned(int gestureId) {
+      return true;
+    }
   }
 
   public GestureManifold(
@@ -157,6 +166,12 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
         }
       }
     }
+    for (GestureMatcher matcher : multiFingerGestures) {
+      if (matcher instanceof MultiFingerMultiTap) {
+        MultiFingerMultiTap taps = (MultiFingerMultiTap) matcher;
+        taps.setGesturesWithMoreTaps(configResolver, gesturesWithMoreTaps(taps));
+      }
+    }
     if (configResolver.useMultipleGestureSet()) {
       gestures.add(
           new TwoFingerSecondFingerMultiTap(
@@ -175,6 +190,25 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
               this,
               logger));
     }
+  }
+
+  /** The gestures that begin with the taps of {@code taps} and go on with another tap. */
+  private int[] gesturesWithMoreTaps(MultiFingerMultiTap taps) {
+    List<Integer> ids = new ArrayList<>();
+    for (GestureMatcher matcher : multiFingerGestures) {
+      if (matcher instanceof MultiFingerMultiTap) {
+        MultiFingerMultiTap other = (MultiFingerMultiTap) matcher;
+        if (other.targetFingerCount == taps.targetFingerCount
+            && other.mTargetTapCount > taps.mTargetTapCount) {
+          ids.add(other.getGestureId());
+        }
+      }
+    }
+    int[] result = new int[ids.size()];
+    for (int i = 0; i < result.length; i++) {
+      result[i] = ids.get(i);
+    }
+    return result;
   }
 
   public void onConfigurationChanged(Context context) {

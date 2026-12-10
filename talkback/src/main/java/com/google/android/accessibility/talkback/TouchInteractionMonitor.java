@@ -73,6 +73,7 @@ import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping;
 import com.google.android.accessibility.talkback.gesture.TwoFingerRotationTracker;
+import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.AccessibilityServiceCompatUtils;
 import com.google.android.accessibility.utils.AccessibilityWindowInfoUtils;
@@ -406,6 +407,13 @@ public class TouchInteractionMonitor
                 // On a lift-to-type keyboard, a slide that stops on a key types it when the finger
                 // lifts, as without hold gestures, rather than holding.
                 return !isLiftToType && isGestureAssigned(gestureId);
+              }
+
+              @Override
+              public boolean isGestureAssigned(int gestureId) {
+                // A script can take a gesture that has no action in settings.
+                return TouchInteractionMonitor.this.isGestureAssigned(gestureId)
+                    || Scripts.takesGesture(gestureId);
               }
             },
             logger,
