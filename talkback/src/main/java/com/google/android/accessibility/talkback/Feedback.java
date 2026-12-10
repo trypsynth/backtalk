@@ -1777,6 +1777,8 @@ public abstract class Feedback {
       CLICK_CURRENT,
       DOUBLE_CLICK_CURRENT,
       LONG_CLICK_CURRENT,
+      /** Backtalk: clicks the focused item by touching it on the screen, if it can be. */
+      DIRECT_CLICK_CURRENT,
       CLICK_ANCESTOR,
       SEARCH_FROM_TOP, // Requires searchKeyword.
       SEARCH_AGAIN,

@@ -204,6 +204,15 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
             R.array.shortcut_value_basic_navigation);
     Resources resources = getContext().getResources();
 
+    // Only Backtalk's own gesture detection lets it touch the item.
+    if (FeatureSupport.supportGestureDetection()) {
+      builder.add(
+          new ActionItem(
+              resources.getString(R.string.title_pref_direct_click),
+              resources.getString(R.string.shortcut_value_direct_click),
+              TYPE_ACTION_ITEM));
+    }
+
     // TODO: Remove scroll left/right/up/down once 2-finger pass through is ready.
     if (FeatureSupport.isMultiFingerGestureSupported() && !FormFactorUtils.isAndroidWear()) {
       builder.add(

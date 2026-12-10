@@ -714,6 +714,8 @@
     <string name="title_pref_direct_click">Direct click</string>
     <!-- Summary sub-text for direct click. When enabled, activating the focused item touches the item on the screen, as a finger would, instead of asking the app to activate it. Text fields and sliders are still activated the usual way, because a touch would put the cursor or set the value where it lands. [CHAR LIMIT=NONE]-->
     <string name="summary_pref_direct_click">Double-tap touches the focused item on the screen, like a finger, instead of asking the app to activate it. Helps with buttons that ignore double-tap. Text fields and sliders are still activated the usual way.</string>
+    <!-- Summary of the menu item that activates the focused item once by touching it on the screen, as a finger would. [CHAR LIMIT=NONE] -->
+    <string name="summary_direct_click_once">Activate the focused item by touching it on the screen, like a finger. For buttons that don\'t respond to a double-tap.</string>
     <!-- Label for the button to launch an activity for managing TalkBack's verbosity. [CHAR LIMIT=40] -->
     <string name="pref_verbosity_title">Verbosity</string>
     <!--

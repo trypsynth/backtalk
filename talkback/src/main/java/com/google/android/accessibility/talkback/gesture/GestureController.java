@@ -37,6 +37,7 @@ import static com.google.android.accessibility.talkback.Feedback.EditText.Action
 import static com.google.android.accessibility.talkback.Feedback.EditText.Action.START_SELECT;
 import static com.google.android.accessibility.talkback.Feedback.EditText.Action.TOGGLE_VOICE_DICTATION;
 import static com.google.android.accessibility.talkback.Feedback.Focus.Action.CLICK_CURRENT;
+import static com.google.android.accessibility.talkback.Feedback.Focus.Action.DIRECT_CLICK_CURRENT;
 import static com.google.android.accessibility.talkback.Feedback.Focus.Action.DOUBLE_CLICK_CURRENT;
 import static com.google.android.accessibility.talkback.Feedback.Focus.Action.LONG_CLICK_CURRENT;
 import static com.google.android.accessibility.talkback.Feedback.FocusDirection.Action.NEXT_GRANULARITY;
@@ -510,6 +511,8 @@ public class GestureController {
       } else {
         result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_direct_click))) {
+      result = pipeline.returnFeedback(eventId, Feedback.focus(DIRECT_CLICK_CURRENT));
     } else if (FeatureFlagReader.enableDoubleClickKeyboard(service)
         && action.equals(service.getString(R.string.shortcut_value_perform_double_click_action))) {
       result = pipeline.returnFeedback(eventId, Feedback.focus(DOUBLE_CLICK_CURRENT));

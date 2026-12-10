@@ -20,6 +20,7 @@ import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.
 import static com.google.android.accessibility.talkback.Feedback.ContinuousRead.Action.START_AT_TOP;
 import static com.google.android.accessibility.talkback.Feedback.DimScreen.Action.BRIGHTEN;
 import static com.google.android.accessibility.talkback.Feedback.DimScreen.Action.DIM;
+import static com.google.android.accessibility.talkback.Feedback.Focus.Action.DIRECT_CLICK_CURRENT;
 import static com.google.android.accessibility.talkback.Feedback.Keyboard.Action.SHOW_KEYBOARD_SHORTCUTS_DIALOG;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.APPEND_SAVED;
 import static com.google.android.accessibility.talkback.Feedback.Speech.Action.COPY_SAVED;
@@ -101,6 +102,7 @@ public class ContextMenuItemClickProcessor {
         || (itemId == R.id.enable_dimming)
         || (itemId == R.id.disable_dimming)
         || (itemId == R.id.pause_backtalk)
+        || (itemId == R.id.direct_click_once)
         || (itemId == R.id.enable_telling_time)
         || (itemId == R.id.disable_telling_time)
         || (itemId == R.id.screen_search)
@@ -164,6 +166,8 @@ public class ContextMenuItemClickProcessor {
       pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
     } else if (itemId == R.id.disable_dimming) {
       pipeline.returnFeedback(eventId, Feedback.dimScreen(BRIGHTEN));
+    } else if (itemId == R.id.direct_click_once) {
+      pipeline.returnFeedback(eventId, Feedback.focus(DIRECT_CLICK_CURRENT));
     } else if (itemId == R.id.pause_backtalk) {
       if (service.getPauseController() != null) {
         service.getPauseController().requestPause();

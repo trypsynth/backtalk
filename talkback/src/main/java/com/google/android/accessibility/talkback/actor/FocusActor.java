@@ -172,6 +172,18 @@ public class FocusActor implements UserInputEventListener {
   }
 
   public boolean clickCurrentFocus(EventId eventId) {
+    return clickCurrentFocus(eventId, /* touchAlways= */ false);
+  }
+
+  /**
+   * Clicks the focused item by touching it on the screen, whether or not direct click is on. An
+   * item that can't be touched is clicked the usual way.
+   */
+  public boolean directClickCurrentFocus(EventId eventId) {
+    return clickCurrentFocus(eventId, /* touchAlways= */ true);
+  }
+
+  private boolean clickCurrentFocus(EventId eventId, boolean touchAlways) {
     AccessibilityNodeInfoCompat currentFocus =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
     // Backtalk: activating the item stops speech, as touching does, so that what the click says,
@@ -180,11 +192,11 @@ public class FocusActor implements UserInputEventListener {
     if (currentFocus != null && pipeline != null && FocusFeedbackMapper.touchStopsSpeech()) {
       pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
     }
-    return clickNode(currentFocus, eventId, /* touchIfDirect= */ true);
+    return clickNode(currentFocus, eventId, /* touchIfDirect= */ true, touchAlways);
   }
 
   public boolean clickNode(AccessibilityNodeInfoCompat node, EventId eventId) {
-    return clickNode(node, eventId, /* touchIfDirect= */ false);
+    return clickNode(node, eventId, /* touchIfDirect= */ false, /* touchAlways= */ false);
   }
 
   /**
@@ -192,7 +204,10 @@ public class FocusActor implements UserInputEventListener {
    * and direct click is on, touches it on the screen instead, for controls that ignore the click.
    */
   private boolean clickNode(
-      @Nullable AccessibilityNodeInfoCompat node, EventId eventId, boolean touchIfDirect) {
+      @Nullable AccessibilityNodeInfoCompat node,
+      EventId eventId,
+      boolean touchIfDirect,
+      boolean touchAlways) {
     if (node == null || pipeline == null) {
       return false;
     }
@@ -211,7 +226,7 @@ public class FocusActor implements UserInputEventListener {
 
     if (touchIfDirect
         && directClick != null
-        && isDirectClickOn()
+        && (touchAlways || isDirectClickOn())
         && directClick.click(node, eventId)) {
       return true;
     }

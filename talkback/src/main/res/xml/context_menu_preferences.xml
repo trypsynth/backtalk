@@ -26,6 +26,14 @@
             android:title="@string/title_custom_action"
             app:singleLineTitle="false"
             android:summary="@string/summary_custom_action"/>
+        <com.google.android.accessibility.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_show_context_menu_direct_click_default"
+            android:key="@string/pref_show_context_menu_direct_click_setting_key"
+            android:order="2"
+            android:title="@string/title_pref_direct_click"
+            app:singleLineTitle="false"
+            android:summary="@string/summary_direct_click_once"/>
         <com.google.android.accessibility.utils.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_show_context_menu_text_formatting_default"

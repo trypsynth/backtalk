@@ -168,6 +168,8 @@ public class TalkbackMenuProcessor {
     addDimOrBrightenScreen(menu);
     // Pause Backtalk
     addPauseBacktalk(menu);
+    // Direct click
+    addDirectClick(menu);
     // Tell time
     addTellingTimeActionMenu(menu, prefs);
     // Language
@@ -579,6 +581,27 @@ public class TalkbackMenuProcessor {
           ORDER_SHOW_HIDE_SCREEN,
           R.string.shortcut_enable_dimming);
     }
+  }
+
+  private void addDirectClick(ContextMenu menu) {
+    menu.removeItem(R.id.direct_click_once);
+
+    // Only Backtalk's own gesture detection lets it touch the item.
+    if (!FeatureSupport.supportGestureDetection()
+        || FormFactorUtils.isAndroidTv()
+        || FormFactorUtils.isAndroidXr()
+        || !showMenuItem(
+            R.string.pref_show_context_menu_direct_click_setting_key,
+            R.bool.pref_show_context_menu_direct_click_default)) {
+      return;
+    }
+
+    menu.add(
+        /* groupId= */ 0, R.id.direct_click_once, ORDER_ACTIONS, R.string.title_pref_direct_click);
+    // Touch the item once the menu has closed and focus is back on it.
+    setMenuItemDeferredType(
+        menu, R.id.direct_click_once, DeferredType.ACCESSIBILITY_FOCUS_RECEIVED);
+    setSkipRefocusAndWindowAnnounce(menu, R.id.direct_click_once, true);
   }
 
   private void addPauseBacktalk(ContextMenu menu) {

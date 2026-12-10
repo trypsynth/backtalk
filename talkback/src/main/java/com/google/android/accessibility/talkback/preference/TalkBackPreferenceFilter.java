@@ -159,6 +159,9 @@ public class TalkBackPreferenceFilter {
     DIRECT_CLICK(
         R.string.pref_direct_click_key,
         HIDDEN_ON_TV | HIDDEN_ON_XR | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    DIRECT_CLICK_MENU_ITEM(
+        R.string.pref_show_context_menu_direct_click_setting_key,
+        HIDDEN_ON_TV | HIDDEN_ON_XR | SHOW_IF_SERVICE_GESTURE_DETECTION),
     REDUCE_WINDOW_DELAY(
         R.string.pref_reduce_window_delay_key, HIDE_IF_NO_USER_DISABLING_OF_GLOBAL_ANIMATIONS),
     KEYBOARD_SHORTCUTS(
