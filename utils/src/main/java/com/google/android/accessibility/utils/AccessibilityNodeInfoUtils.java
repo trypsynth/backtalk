@@ -72,6 +72,8 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -163,6 +165,8 @@ public class AccessibilityNodeInfoUtils {
   }
 
   private static final int SYSTEM_ACTION_MAX = 0x01FFFFFF;
+  // Ids of resources that belong to Android itself start with package 0x01.
+  private static final int FRAMEWORK_RESOURCE_ID_MIN = 0x01000000;
 
   public static final int WINDOW_TYPE_PICTURE_IN_PICTURE = 1000;
 
@@ -685,8 +689,62 @@ public class AccessibilityNodeInfoUtils {
     return customActions;
   }
 
+  /**
+   * Whether {@code action} is one an app made up, as opposed to one of Android's own.
+   *
+   * <p>Android's newer actions have ids from {@code android.R.id}, below {@link
+   * #SYSTEM_ACTION_MAX}. Some apps give their own actions ids from there too, and those were taken
+   * for Android's and left out. An action with such an id is the app's own if it has a label and
+   * this version of Android has no action with that id.
+   */
   public static boolean isCustomAction(AccessibilityActionCompat action) {
-    return action.getId() > SYSTEM_ACTION_MAX;
+    int id = action.getId();
+    if (id > SYSTEM_ACTION_MAX) {
+      return true;
+    }
+    return id >= FRAMEWORK_RESOURCE_ID_MIN
+        && !TextUtils.isEmpty(action.getLabel())
+        && !StandardActionIds.IDS.contains(id);
+  }
+
+  /** The ids of the actions this version of Android defines, read once from its own list. */
+  private static final class StandardActionIds {
+    static final Set<Integer> IDS = read();
+
+    private static Set<Integer> read() {
+      Set<Integer> ids = new HashSet<>();
+      for (Field field : AccessibilityNodeInfo.AccessibilityAction.class.getFields()) {
+        if (!Modifier.isStatic(field.getModifiers())
+            || field.getType() != AccessibilityNodeInfo.AccessibilityAction.class) {
+          continue;
+        }
+        try {
+          Object value = field.get(null);
+          if (value != null) {
+            ids.add(((AccessibilityNodeInfo.AccessibilityAction) value).getId());
+          }
+        } catch (IllegalAccessException | RuntimeException e) {
+          // Not readable on this version: its id then counts as an app's, as an unknown id does.
+        }
+      }
+      // AndroidX knows actions from newer versions of Android than the one running, and an app
+      // can offer those on an older version.
+      for (Field field : AccessibilityActionCompat.class.getFields()) {
+        if (!Modifier.isStatic(field.getModifiers())
+            || field.getType() != AccessibilityActionCompat.class) {
+          continue;
+        }
+        try {
+          Object value = field.get(null);
+          if (value != null) {
+            ids.add(((AccessibilityActionCompat) value).getId());
+          }
+        } catch (IllegalAccessException | RuntimeException e) {
+          // As above.
+        }
+      }
+      return ids;
+    }
   }
 
   /** Returns the root node of the tree containing {@code node}. */

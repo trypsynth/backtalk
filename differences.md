@@ -491,6 +491,10 @@ When you turn on **Controls** > **Touch and activation** > **Volume keys adjust 
 
 When you turn on **Controls** > **Touch and activation** > **Volume keys move the cursor**, the volume keys move the cursor of the text field you're typing in: volume up moves it back one character, and volume down moves it forward, and Backtalk says the character, as it does when you move by character with the **Characters** reading control. Hold a key to keep moving. This works while focus is on the text field or on the keyboard. Anywhere else, the volume keys change the volume as usual, and they still change speech volume while a finger is on the screen, during continuous reading, and with the keyboard shortcut modifier. A slider with focus takes the keys first when **Volume keys adjust sliders** is on too. The setting is off by default.
 
+### App actions with ids from Android's own range
+
+An app can give an item actions of its own, such as "Archive" on an email. TalkBack tells them from Android's standard actions by their id alone, and leaves out any with an id in the range Android uses for its own. Some apps give their actions ids from that range, so those actions never appeared in the **Actions** reading control or the Actions menu. Backtalk shows such an action when it has a label and this version of Android has no standard action with that id.
+
 ## Backtalk menu
 
 ### Shorter menu by default
