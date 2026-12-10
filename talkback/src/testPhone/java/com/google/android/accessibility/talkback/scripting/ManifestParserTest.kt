@@ -150,6 +150,28 @@ class ManifestParserTest {
   }
 
   @Test
+  fun aMatchCanAskWhatTheItemIsAndWhereItIs() {
+    assertEquals(
+      NodeQuery(className = "CheckBox", flags = mapOf("checked" to false), index = -1),
+      rule("""{"match":{"className":"CheckBox","checked":false,"index":-1},"hide":true}""").match,
+    )
+    assertTrue("checked is true or false" in rejectsRule("""{"match":{"checked":"no"},"hide":true}"""))
+    assertTrue("index is a whole number" in rejectsRule("""{"match":{"index":"1"},"hide":true}"""))
+    assertTrue("index is a whole number" in rejectsRule("""{"match":{"index":1.5},"hide":true}"""))
+  }
+
+  @Test
+  fun aRuleCanAddItsItemsButtonsToTheActionsMenu() {
+    assertEquals(ButtonActions.INSIDE, rule("""{"id":"row","buttonActions":true}""").buttonActions)
+    assertEquals(
+      ButtonActions.SIBLINGS,
+      rule("""{"id":"row","buttonActions":"siblings"}""").buttonActions,
+    )
+    assertTrue("buttonActions is" in rejectsRule("""{"id":"row","buttonActions":"all"}"""))
+    assertTrue("needs label" in rejectsRule("""{"id":"row","buttonActions":false}"""))
+  }
+
+  @Test
   fun aMatchCanNameAnItemTheItemIsInside() {
     assertEquals(
       NodeQuery(className = "Button", inside = NodeQuery(textContains = "play video")),

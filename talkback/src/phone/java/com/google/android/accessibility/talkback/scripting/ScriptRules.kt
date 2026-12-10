@@ -74,7 +74,7 @@ private constructor(
   val dependsOnAncestors =
     hidesInside ||
       silencesInside ||
-      (entries + actionEntries).any { it.rule.match?.inside != null }
+      (entries + actionEntries).any { it.rule.match?.inside != null || it.rule.match?.index != null }
 
   fun resolve(node: AccessibilityNodeInfoCompat, aspect: RuleAspect = RuleAspect.ANY): NodeRule? {
     if (changes.isEmpty || aspect !in aspects) {
@@ -94,6 +94,14 @@ private constructor(
 
   fun actions(node: AccessibilityNodeInfoCompat): List<Pair<ScriptRuntime, RuleItemAction>> =
     withActions.matching(node).flatMap { entry -> entry.rule.actions.map { entry.runtime to it } }
+
+  /** How the rules for [node] add buttons to its Actions menu, one for each script that does. */
+  fun buttonActions(node: AccessibilityNodeInfoCompat): List<Pair<ScriptRuntime, ButtonActions>> =
+    withActions
+      .matching(node)
+      .filter { it.rule.buttonActions != ButtonActions.NONE }
+      .distinctBy { it.runtime }
+      .map { it.runtime to it.rule.buttonActions }
 
   fun isHidden(node: AccessibilityNodeInfoCompat): Boolean =
     hidesAny && (resolve(node)?.hide == true || hidesInside && isHiddenInside(node))
@@ -207,8 +215,7 @@ private constructor(
         all.filter { it.rule.changesItem && it.runtime.allowed(ScriptPermission.SPEECH, "Rules") }
       val actionEntries =
         all.filter {
-          it.rule.actions.isNotEmpty() &&
-            it.runtime.allowed(ScriptPermission.INPUT, "Actions in rules")
+          it.rule.addsActions && it.runtime.allowed(ScriptPermission.INPUT, "Actions in rules")
         }
       return if (all.isEmpty()) EMPTY else ScriptRules(entries, actionEntries, ownPackage, front)
     }

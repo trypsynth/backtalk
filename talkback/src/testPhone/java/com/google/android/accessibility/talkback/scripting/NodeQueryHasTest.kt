@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.scripting
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.json.JSONObject
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -90,6 +91,67 @@ class NodeQueryHasTest {
     assertNull(query.not?.not)
     assertNull(query.not?.has)
     assertNull(NodeQuery.of(JSONObject("""{"inside":{"not":{"text":"x"}}}""")).inside?.not)
+  }
+
+  @Test
+  fun flags_matchWhatTheItemIs() {
+    val checked = node("CheckBox").apply { isCheckable = true; isChecked = true }
+    val unchecked = node("CheckBox").apply { isCheckable = true }
+    val query = NodeQuery.of(JSONObject("""{"className":"CheckBox","checked":false}"""))
+    assertTrue(query.matches(AccessibilityNodeInfoCompat.wrap(unchecked)))
+    assertFalse(query.matches(AccessibilityNodeInfoCompat.wrap(checked)))
+
+    val heading = node("TextView").apply { isHeading = true }
+    val wanted = NodeQuery.of(JSONObject("""{"heading":true,"enabled":false}"""))
+    assertFalse(wanted.matches(AccessibilityNodeInfoCompat.wrap(heading.apply { isEnabled = true })))
+    assertTrue(wanted.matches(AccessibilityNodeInfoCompat.wrap(heading.apply { isEnabled = false })))
+  }
+
+  @Test
+  fun index_isThePlaceInTheParent() {
+    val row = node("ViewGroup")
+    val first = node("TextView", description = "a")
+    val second = node("TextView", description = "b")
+    val last = node("TextView", description = "c")
+    listOf(first, second, last).forEach { add(row, it) }
+    fun at(index: Int) = NodeQuery.of(JSONObject("""{"className":"TextView","index":$index}"""))
+
+    assertTrue(at(0).matches(AccessibilityNodeInfoCompat.wrap(first)))
+    assertFalse(at(0).matches(AccessibilityNodeInfoCompat.wrap(second)))
+    assertTrue(at(1).matches(AccessibilityNodeInfoCompat.wrap(second)))
+    assertTrue(at(-1).matches(AccessibilityNodeInfoCompat.wrap(last)))
+    assertFalse(at(3).matches(AccessibilityNodeInfoCompat.wrap(last)))
+    // The top item has no parent to have a place in.
+    assertFalse(NodeQuery(index = 0).matches(AccessibilityNodeInfoCompat.wrap(row)))
+  }
+
+  @Test
+  fun buttonActions_findNamedButtonsInsideTheItem() {
+    val video = node("ViewGroup").apply { isClickable = true }
+    val channel = node("Button", description = "Go to channel").apply { isClickable = true }
+    val unnamed = node("Button").apply { isClickable = true }
+    val notPressable = node("Button", description = "Decoration")
+    val menu = node("ImageButton", description = "Action menu").apply { isClickable = true }
+    listOf(channel, unnamed, notPressable, menu).forEach { add(video, it) }
+
+    val found = ScriptItemActions.buttonsOf(AccessibilityNodeInfoCompat.wrap(video), ButtonActions.INSIDE)
+    assertEquals(listOf("Go to channel", "Action menu"), found.map { it.first })
+  }
+
+  @Test
+  fun buttonActions_findButtonsNextToTheItem() {
+    val row = node("ViewGroup")
+    val video = node("Button", description = "A video").apply { isClickable = true }
+    val more = node("Button", description = "More actions").apply { isClickable = true }
+    add(row, video)
+    add(row, more)
+
+    val wrapped = AccessibilityNodeInfoCompat.wrap(video)
+    assertEquals(
+      listOf("More actions"),
+      ScriptItemActions.buttonsOf(wrapped, ButtonActions.SIBLINGS).map { it.first },
+    )
+    assertTrue(ScriptItemActions.buttonsOf(wrapped, ButtonActions.INSIDE).isEmpty())
   }
 
   @Test

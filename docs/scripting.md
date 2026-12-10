@@ -152,6 +152,7 @@ A rule can set any of these:
 | `group` | `true` reads the item and everything in it as one item. |
 | `readBefore`, `readAfter` | Moves the item in the reading order to just before or after another item, named by id or query. Use one, not both. |
 | `actions` | Items to add to the item's Actions menu. See below. |
+| `buttonActions` | `true` adds each button inside the item to its Actions menu, by the button's name. `'siblings'` adds the buttons inside the item's parent, for an app that puts a row's buttons next to it: use it only where that parent holds one item and its buttons, since every button in the parent is added. Up to 8 buttons that can be pressed and have a name; choosing one presses it. Pair it with a `hide` rule for the buttons to move them from the swipe order into the menu without code. Needs the `actions` and `input` permissions, and build 552. |
 | `activate` | A [query](#queries) for the item inside it that a double-tap presses, such as the part of a grouped post that opens it. Needs build 301. |
 | `liftToActivate` | `true` activates the item when the finger lifts from it after touching it, as **Lift to activate** does, whatever that setting is. Needs build 395. |
 | `longPressAfter` | For an item with `liftToActivate`, a number of milliseconds from 100 to 10,000. Holding the finger on the item for that time long-presses it, and lifting the finger then does nothing more. Items that can't be long-pressed are left alone. Needs build 395. |
@@ -199,6 +200,8 @@ A query finds items. It's an id as text, or an object with any of these; an item
 | `parentId` | The view id of the item's parent. |
 | `inside` | A query that one of the items around it must match: its parent, the parent's parent, and so on. `{ className: 'Button', inside: { textContains: 'play video' } }` matches every button in a video's row, and not the row itself. `inside` can't hold another `inside`. |
 | `has` | A query that one of the items inside it must match, up to 6 levels down and 60 items. `{ parentId: 'results', has: { textContains: 'Subscribe to' } }` matches a row in a list that holds a Subscribe button. `has` can't hold `has` or `inside`. Needs build 301. |
+| `longClickable`, `checkable`, `checked`, `selected`, `enabled`, `focusable`, `editable`, `scrollable`, `heading` | `true` or `false`, as `clickable`. `{ className: 'CheckBox', checked: false }` matches check boxes that aren't checked. Needs build 552. |
+| `index` | The item's place among the items in its parent, from 0. A negative number counts from the end, so `-1` is the last. For items with no id and no text of their own to match. It breaks when the app adds or moves an item, so use it only when nothing else tells the item apart, and with other fields: `{ className: 'ImageView', parentId: 'toolbar', index: 0 }`. Needs build 552. |
 | `not` | A query that the item itself must not match. `{ className: 'View', textStartsWith: '@', not: { textContains: ' - ' } }` matches a channel's handle, and not a video whose title starts with "@". `not` can't hold `not`, `inside` or `has`, and can't be in one. Needs build 547. |
 
 ## Items

@@ -35,10 +35,15 @@ data class NodeQuery(
   val has: NodeQuery? = null,
   val textStartsWith: String? = null,
   val not: NodeQuery? = null,
+  /** What the item must be or not be, by the names in [FLAGS]. */
+  val flags: Map<String, Boolean> = emptyMap(),
+  /** The item's place among the items in its parent, from 0, or from the end when negative. */
+  val index: Int? = null,
 ) {
   fun matches(node: AccessibilityNodeInfoCompat, textOf: TextOf = PLAIN_TEXT): Boolean =
     (id == null || idMatches(id, node.viewIdResourceName)) &&
       (clickable == null || node.isClickable == clickable) &&
+      flags.all { (name, wanted) -> FLAGS.getValue(name)(node) == wanted } &&
       (className == null || node.className?.toString()?.endsWith(className) == true) &&
       (contentDescription == null || node.contentDescription?.toString() == contentDescription) &&
       (text == null || textOf(node) == text) &&
@@ -47,6 +52,7 @@ data class NodeQuery(
       (role == null || ScriptRoles.appRole(node) == role) &&
       (parentId == null || idMatches(parentId, node.parent?.viewIdResourceName)) &&
       (not == null || !not.matches(node, textOf)) &&
+      (index == null || isAt(node, index)) &&
       // Last, because every ancestor is a call to the app.
       (inside == null || node.ancestors().any { inside.matches(it, textOf) }) &&
       // After that, because it can look at many more items.
@@ -98,6 +104,13 @@ data class NodeQuery(
     return false
   }
 
+  /** Asks the app for the parent and for one of its children, not for all of them. */
+  private fun isAt(node: AccessibilityNodeInfoCompat, index: Int): Boolean {
+    val parent = node.parent ?: return false
+    val place = if (index < 0) parent.childCount + index else index
+    return place in 0 until parent.childCount && parent.getChild(place) == node
+  }
+
   private fun startsWith(node: AccessibilityNodeInfoCompat, textOf: TextOf, start: String): Boolean =
     listOf(textOf(node), node.contentDescription?.toString()).any {
       it?.startsWith(start, ignoreCase = true) == true
@@ -114,8 +127,24 @@ data class NodeQuery(
     private const val MAX_HAS_VISITED = 60
     private val PLAIN_TEXT: TextOf = { it.text?.toString() }
 
+    /** The yes-or-no facts about an item that a query can ask for, besides clickable. */
+    val FLAGS: Map<String, (AccessibilityNodeInfoCompat) -> Boolean> =
+      mapOf(
+        "longClickable" to { it.isLongClickable },
+        "checkable" to { it.isCheckable },
+        "checked" to { it.isChecked },
+        "selected" to { it.isSelected },
+        "enabled" to { it.isEnabled },
+        "focusable" to { it.isFocusable },
+        "editable" to { it.isEditable },
+        "scrollable" to { it.isScrollable },
+        "heading" to { it.isHeading },
+      )
+
     val KEYS =
+      FLAGS.keys +
       setOf(
+        "index",
         "id",
         "text",
         "textContains",
@@ -148,6 +177,8 @@ data class NodeQuery(
         has = if (nested) null else json.optJSONObject("has")?.let { of(it, nested = true) },
         // One level, and about the item itself only, so it costs no more calls to the app.
         not = if (nested) null else json.optJSONObject("not")?.let { of(it, nested = true) },
+        flags = FLAGS.keys.filter { json.has(it) }.associateWith { json.getBoolean(it) },
+        index = if (json.has("index")) json.getInt("index") else null,
       )
     }
 

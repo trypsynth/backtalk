@@ -85,6 +85,15 @@ enum class Hide {
   ALL,
 }
 
+/** Which buttons a rule adds to its item's Actions menu. */
+enum class ButtonActions {
+  NONE,
+  /** The buttons inside the item. */
+  INSIDE,
+  /** The buttons inside the item's parent, for an app that puts them next to the item. */
+  SIBLINGS,
+}
+
 data class ScriptRule(
   val id: String? = null,
   val match: NodeQuery? = null,
@@ -111,7 +120,12 @@ data class ScriptRule(
    * How many milliseconds a finger held on an item that lifts to activate takes to long-press it.
    */
   val longPressAfter: Int? = null,
+  val buttonActions: ButtonActions = ButtonActions.NONE,
 ) {
+  /** Whether the rule adds to the item's Actions menu. */
+  val addsActions: Boolean
+    get() = actions.isNotEmpty() || buttonActions != ButtonActions.NONE
+
   val target: String
     get() = id ?: match.toString()
 

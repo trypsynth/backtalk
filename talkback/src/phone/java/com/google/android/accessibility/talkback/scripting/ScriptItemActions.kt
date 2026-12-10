@@ -49,8 +49,26 @@ class ScriptItemActions(private val handler: Handler, private val feedback: Scri
   fun of(node: AccessibilityNodeInfoCompat, rules: ScriptRules): List<ScriptItemAction> {
     val now = SystemClock.uptimeMillis()
     offered?.takeIf { it.node == node && now - it.time < REUSE_MS }?.let { return it.actions }
-    return (fromRules(node, rules) + fromScripts(node)).also { offered = Offered(node, now, it) }
+    return (fromRules(node, rules) + fromButtons(node, rules) + fromScripts(node)).also {
+      offered = Offered(node, now, it)
+    }
   }
+
+  private fun fromButtons(
+    node: AccessibilityNodeInfoCompat,
+    rules: ScriptRules,
+  ): List<ScriptItemAction> =
+    rules
+      .buttonActions(node)
+      .filter { (runtime, _) -> runtime.allowed(ScriptPermission.ACTIONS, "buttonActions") }
+      .flatMap { (_, where) -> buttonsOf(node, where) }
+      .distinctBy { (title, _) -> title }
+      .take(MAX_BUTTONS)
+      .map { (title, button) ->
+        ScriptItemAction(title) {
+          handler.post { button.performAction(AccessibilityNodeInfoCompat.ACTION_CLICK) }
+        }
+      }
 
   private fun fromRules(
     node: AccessibilityNodeInfoCompat,
@@ -118,11 +136,39 @@ class ScriptItemActions(private val handler: Handler, private val feedback: Scri
       ?: AccessibilityNodeInfoUtils.getRoot(node)?.let { query.firstIn(it, deadline) }
   }
 
-  private companion object {
-    const val HOOK = "actions"
-    const val WAIT_MS = 50L
-    const val LIMIT_MS = 250L
-    const val REUSE_MS = 1000L
-    const val FIND_LIMIT_MS = 1000L
+  companion object {
+    private val BUTTON = NodeQuery(className = "Button", clickable = true)
+    const val MAX_BUTTONS = 8
+    private const val BUTTON_FIND_LIMIT_MS = 100L
+
+    /**
+     * The buttons with a name inside [node], or inside its parent for [ButtonActions.SIBLINGS],
+     * each with the name to show. [node] itself is never one of them.
+     */
+    fun buttonsOf(
+      node: AccessibilityNodeInfoCompat,
+      where: ButtonActions,
+    ): List<Pair<String, AccessibilityNodeInfoCompat>> {
+      val scope =
+        when (where) {
+          ButtonActions.NONE -> null
+          ButtonActions.INSIDE -> node
+          ButtonActions.SIBLINGS -> node.parent
+        } ?: return emptyList()
+      // The menu waits for this, and a parent can be a whole list.
+      val deadline = SystemClock.uptimeMillis() + BUTTON_FIND_LIMIT_MS
+      return BUTTON.findIn(scope, limit = MAX_BUTTONS + 1, deadline = deadline)
+        .filter { it != node }
+        .mapNotNull { button ->
+          val name = (button.contentDescription ?: button.text)?.toString()?.trim()
+          name?.takeIf { it.isNotEmpty() }?.let { it to button }
+        }
+    }
+
+    private const val HOOK = "actions"
+    private const val WAIT_MS = 50L
+    private const val LIMIT_MS = 250L
+    private const val REUSE_MS = 1000L
+    private const val FIND_LIMIT_MS = 1000L
   }
 }

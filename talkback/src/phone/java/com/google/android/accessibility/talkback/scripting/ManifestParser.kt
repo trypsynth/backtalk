@@ -99,6 +99,7 @@ class ManifestParser(private val strict: Boolean) {
           activate = json.optJSONObject("activate")?.let { query(it) },
           liftToActivate = json.optBoolean("liftToActivate", false),
           longPressAfter = longPressAfterOf(json.opt("longPressAfter")),
+          buttonActions = buttonActionsOf(json.opt("buttonActions")),
         )
       } ?: return null
     with(rule) {
@@ -107,10 +108,11 @@ class ManifestParser(private val strict: Boolean) {
       manifestCheck(readBefore == null || readAfter == null) {
         "The rule for $target has both readBefore and readAfter"
       }
-      if (!changesItem && actions.isEmpty() && leftOut > leftOutBefore) return null
-      manifestCheck(changesItem || actions.isNotEmpty()) {
+      if (!changesItem && !addsActions && leftOut > leftOutBefore) return null
+      manifestCheck(changesItem || addsActions) {
         "The rule for $target needs label, speak, hide, silence, role, state, hint, heading, " +
-          "group, readBefore, readAfter, activate, liftToActivate, longPressAfter or actions"
+          "group, readBefore, readAfter, activate, liftToActivate, longPressAfter, actions or " +
+          "buttonActions"
       }
     }
     return rule
@@ -207,6 +209,12 @@ class ManifestParser(private val strict: Boolean) {
       manifestCheck(!it.has("inside")) { "has can't hold inside" }
       query(it, nested = true)
     }
+    NodeQuery.FLAGS.keys.forEach { flag ->
+      manifestCheck(!json.has(flag) || json.opt(flag) is Boolean) { "$flag is true or false" }
+    }
+    manifestCheck(!json.has("index") || json.opt("index") is Int) {
+      "index is a whole number, from 0, or negative to count from the end"
+    }
     val query = NodeQuery.of(json)
     manifestCheck(query != NodeQuery()) { "A match needs at least one field" }
     checkRole(query.role)
@@ -266,6 +274,16 @@ class ManifestParser(private val strict: Boolean) {
             "longPressAfter is a number of milliseconds from $MIN_LONG_PRESS_AFTER to " +
               "$MAX_LONG_PRESS_AFTER"
           )
+    }
+
+  private fun buttonActionsOf(value: Any?): ButtonActions =
+    when (value) {
+      null,
+      JSONObject.NULL,
+      false -> ButtonActions.NONE
+      true -> ButtonActions.INSIDE
+      "siblings" -> ButtonActions.SIBLINGS
+      else -> manifestError("buttonActions is true, false or 'siblings'")
     }
 
   private fun hideOf(value: Any?, key: String): Hide =
@@ -420,6 +438,7 @@ class ManifestParser(private val strict: Boolean) {
         "activate",
         "liftToActivate",
         "longPressAfter",
+        "buttonActions",
       )
   }
 }

@@ -12,7 +12,8 @@ When you make a change that users will notice, add a line for it to the top sect
 - Opening an app by saying its name in voice commands is always available, and its switch is gone.
 - When an update can't be downloaded or installed, Backtalk says why.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
-- Scripts: a query can match the start of an item's text with textStartsWith, and leave items out with not.
+- Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.
+- Scripts: a rule can put an item's buttons in its Actions menu with buttonActions, without code.
 - Scripts: a computer can read the screen as Backtalk sees it over adb, for writing scripts. See the scripting guide.
 
 ## 0.1.0
