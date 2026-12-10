@@ -10,6 +10,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The APKs, the unit tests and lint each run as a job of their own, at the same time, so a run takes
+# as long as the slowest of them and not all of them added together. Each job compiles the code
+# itself, with the help of Gradle's build cache.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -46,43 +49,106 @@ jobs:
       - name: Build debug APKs
         run: ./gradlew assembleDebug --console=plain
 
-      # Only the phone flavor: the watch's braille keyboard is a stub, so the braille keyboard's
-      # tests don't compile for it, and the rest of the code is shared.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apks
+          path: build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+  # The phone build with ML Kit's text recognition model, for phones without Google Play
+  # services. It is built in the same place as the usual phone APK, so it is renamed.
+  nogms:
+    runs-on: ubuntu-latest
+    steps:
+      # The full history gives the build number (the commit count) and the release notes.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      # Caches Gradle and validates the wrapper jar checksum.
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Signs builds with the same debug key as the maintainer's own builds, so that installed
+      # development builds can update in place. Pull requests from forks do not get the secret,
+      # so they are signed with a new debug key.
+      - name: Install debug keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p ~/.android
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
+            echo "Installed the debug keystore."
+          else
+            echo "No debug keystore secret, so the build uses a new debug key."
+          fi
+
+      - name: Build the APK without Play services
+        run: |
+          ./gradlew :assemblePhoneDebug -PbundledOcr --console=plain
+          mkdir -p build/outputs/apk/nogms
+          mv build/outputs/apk/phone/debug/backtalk-phone-debug.apk build/outputs/apk/nogms/backtalk-nogms-debug.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apks-nogms
+          path: build/outputs/apk/nogms/*.apk
+          if-no-files-found: error
+
+  # Only the phone flavor: the watch's braille keyboard is a stub, so the braille keyboard's
+  # tests don't compile for it, and the rest of the code is shared.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
       - name: Run unit tests
         run: ./gradlew testPhoneDebugUnitTest --console=plain
 
-      # The app's lint also checks the library modules. Issues already in lint-baseline.xml are
-      # allowed, so this fails only on new errors, such as a call that needs a newer Android than
-      # minSdk without a version check. The watch is linted too: it has code of its own and a
-      # higher minSdk, and the baseline covers both.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/"
+
+  # The app's lint also checks the library modules. Errors already in lint-baseline.xml are
+  # allowed, so this fails only on new errors, such as a call that needs a newer Android than
+  # minSdk without a version check. The watch is linted too: it has code of its own and a
+  # higher minSdk, and the baseline covers both.
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
       - name: Run lint
         run: ./gradlew :lintPhoneDebug :lintWearDebug --console=plain
 
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: test-reports
+          name: lint-reports
           path: |
-            **/build/reports/tests/
             build/reports/lint-results-phoneDebug.html
             build/reports/lint-results-wearDebug.html
-
-      # The phone build with ML Kit's text recognition model, for phones without Google Play
-      # services. It is built last, so that the tests and lint above check the usual build, and
-      # the usual phone APK is kept aside while it is built in the same place.
-      - name: Build the APK without Play services
-        run: |
-          cp build/outputs/apk/phone/debug/backtalk-phone-debug.apk "$RUNNER_TEMP/"
-          ./gradlew :assemblePhoneDebug -PbundledOcr --console=plain
-          mkdir -p build/outputs/apk/nogms
-          mv build/outputs/apk/phone/debug/backtalk-phone-debug.apk build/outputs/apk/nogms/backtalk-nogms-debug.apk
-          cp "$RUNNER_TEMP/backtalk-phone-debug.apk" build/outputs/apk/phone/debug/
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: apks
-          path: build/outputs/apk/**/*.apk
-          if-no-files-found: error
 
   # Installs the phone APK on an emulator, turns Backtalk on, and checks that it starts and stays
   # running. Nothing else in CI runs the APK, so a build that crashes on startup, as one did when
@@ -122,7 +188,7 @@ jobs:
   # first. The "latest" pre-release stays frozen on the last build with the old app ID,
   # com.android.talkback, which moves people on older builds to this one with their settings.
   publish:
-    needs: [build, smoke]
+    needs: [build, nogms, test, lint, smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -132,9 +198,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Both the usual APKs and the one without Play services.
       - uses: actions/download-artifact@v8
         with:
-          name: apks
+          pattern: apks*
           path: apks
 
       - name: Publish development build
