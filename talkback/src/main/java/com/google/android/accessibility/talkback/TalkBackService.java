@@ -3729,12 +3729,9 @@ public class TalkBackService extends AccessibilityServiceCompat
             this,
             R.string.pref_echo_recognized_text_speech_key,
             R.bool.pref_echo_recognized_text_default));
+    // "Open" followed by an app's name opens it, on phones.
     voiceCommandActor.setOpenAppsEnabled(
-        SharedPreferencesUtils.getBooleanPref(
-            prefs,
-            res,
-            R.string.pref_voice_open_apps_key,
-            R.bool.pref_voice_open_apps_default));
+        !FormFactorUtils.isAndroidWear() && !FormFactorUtils.isAndroidTv());
 
     // Reload speech preferences.
     pipeline.setOverlayEnabled(
