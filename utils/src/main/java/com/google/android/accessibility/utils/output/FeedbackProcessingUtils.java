@@ -441,6 +441,7 @@ public class FeedbackProcessingUtils {
       int len = spannable.length();
       int next;
       boolean isFirstFragment = true;
+      @Nullable BreakIterator words = null;
       for (int begin = 0; begin < len; begin = next) {
         next =
             nextSpanTransition(
@@ -449,6 +450,16 @@ public class FeedbackProcessingUtils {
                 len,
                 formattingOptions,
                 formattingClasses.toArray(new Class<?>[0]));
+        // Backtalk: a link or format that starts or ends inside a word would cut the word into two
+        // pieces of speech, said as two words with the link sound between them. The piece goes on
+        // to the end of the word.
+        if (isInsideWord(fragmentText, next)) {
+          if (words == null) {
+            words = BreakIterator.getWordInstance(getPreferredLocale(fragment));
+            words.setText(fragmentText.toString());
+          }
+          next = endOfWord(words, next, len);
+        }
         boolean isPrecedingCharSpace = Character.isWhitespace(fragmentText.charAt(next - 1));
         // TTS would not speak punctuation normally. However, when a punctuation appears alone, TTS
         // has to speak it in some form(b/233322397). To avoid this, here we append the trailing
@@ -534,6 +545,26 @@ public class FeedbackProcessingUtils {
     if (!formattingInfos.isEmpty()) {
       addTextFormattingFeedback(context, formattingFeedbackMode, formattingInfos, item);
     }
+  }
+
+  /** Whether {@code index} has a letter or digit on both sides. */
+  private static boolean isInsideWord(CharSequence text, int index) {
+    return index > 0
+        && index < text.length()
+        && Character.isLetterOrDigit(text.charAt(index - 1))
+        && Character.isLetterOrDigit(text.charAt(index));
+  }
+
+  /**
+   * Returns the end of the word that {@code index} is inside, or {@code index} where words meet
+   * there, as they do in text written without spaces.
+   */
+  private static int endOfWord(BreakIterator words, int index, int len) {
+    if (words.isBoundary(index)) {
+      return index;
+    }
+    int end = words.following(index);
+    return (end == BreakIterator.DONE || end > len) ? len : end;
   }
 
   private static CharSequence removeUnnecessarySpansForTts(CharSequence fragmentText) {
