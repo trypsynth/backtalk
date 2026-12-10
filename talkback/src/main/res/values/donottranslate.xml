@@ -1297,6 +1297,8 @@
   <string name="shortcut_value_media_fast_forward" translatable="false">MEDIA_FAST_FORWARD</string>
   <string name="shortcut_value_increase_volume">INCREASE_VOLUME</string>
   <string name="shortcut_value_decrease_volume">DECREASE_VOLUME</string>
+  <string name="shortcut_value_increase_media_volume" translatable="false">INCREASE_MEDIA_VOLUME</string>
+  <string name="shortcut_value_decrease_media_volume" translatable="false">DECREASE_MEDIA_VOLUME</string>
   <string name="shortcut_value_pass_through_next_gesture">ENABLE_PASS_THROUGH</string>
   <string name="shortcut_value_a11y_button">ACCESSIBILITY_BUTTON</string>
   <string name="shortcut_value_a11y_button_long_press">ACCESSIBILITY_BUTTON_CHOOSER</string>

@@ -373,6 +373,10 @@ public class GestureController {
       changeAccessibilityVolume(eventId, /* decrease= */ false);
     } else if (action.equals(service.getString(R.string.shortcut_value_decrease_volume))) {
       changeAccessibilityVolume(eventId, /* decrease= */ true);
+    } else if (action.equals(service.getString(R.string.shortcut_value_increase_media_volume))) {
+      selectorController.changeMediaVolume(eventId, /* decreaseVolume= */ false);
+    } else if (action.equals(service.getString(R.string.shortcut_value_decrease_media_volume))) {
+      selectorController.changeMediaVolume(eventId, /* decreaseVolume= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_media_stop))) {
       result = MediaControls.dispatch(service, MediaAction.MEDIA_STOP);
     } else if (action.equals(service.getString(R.string.shortcut_value_media_previous))) {

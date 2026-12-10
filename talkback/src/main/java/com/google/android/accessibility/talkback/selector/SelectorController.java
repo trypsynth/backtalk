@@ -2568,7 +2568,8 @@ public class SelectorController implements UserInputEventListener {
     changeVolume(eventId, decreaseVolume, STREAM_TYPE_ACCESSIBILITY);
   }
 
-  private void changeMediaVolume(EventId eventId, boolean decreaseVolume) {
+  /** Changes the media volume, as the Media volume reading control does. */
+  public void changeMediaVolume(EventId eventId, boolean decreaseVolume) {
     changeVolume(eventId, decreaseVolume, STREAM_TYPE_MEDIA);
   }
 
