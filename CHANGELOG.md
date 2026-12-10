@@ -23,6 +23,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Removed Still say the kind of control from Sound and vibration. A control sound replaces the word, and each sound has its own switch.
 - With lift to activate on the navigation bar, Backtalk always says the button a tap pressed. The switch for it is gone.
 - Removed Use Backtalk's notification list and Notification details from Advanced settings. The Notifications gesture opens Android's notification shade, as in TalkBack. A gesture set to System notification shade becomes Notifications.
+- A window name an app reports again within 3 seconds for the same window is said once, not each time.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.

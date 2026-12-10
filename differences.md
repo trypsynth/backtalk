@@ -306,6 +306,10 @@ On Samsung watches, Backtalk reads the app and title, then the message content, 
 
 To stop Backtalk from reading new notifications when they arrive, turn off **Verbosity** > **Speak notifications**. Backtalk still reads incoming calls, and you can still read notifications in the notification shade. The setting is on by default.
 
+### Repeated window names
+
+Some apps report the same window title several times in a row as you move through their screens, and TalkBack reads each one. Backtalk doesn't read a window name again when it's the same as the last one it read, for the same window, less than 3 seconds earlier. A different name in between, or another window with that name such as a dialog you open again, is still read.
+
 ### No "Notification shade" when a notification pops up
 
 When a notification pops up at the top of the screen, TalkBack said "Notification shade", even when it didn't read the notification because **Speak notifications** was off or Do Not Disturb was on. Backtalk doesn't say "Notification shade" for a notification that pops up. It still says "Notification shade" when you open the shade yourself.

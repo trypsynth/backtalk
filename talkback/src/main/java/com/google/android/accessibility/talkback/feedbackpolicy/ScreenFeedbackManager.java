@@ -25,6 +25,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.os.SystemClock;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
@@ -120,6 +121,8 @@ public class ScreenFeedbackManager
    * focused in the new window interrupts the window name. Other window speech, such as volume
    * and keyboard announcements, is not affected.
    */
+  private final RepeatedWindowName repeatedWindowName = new RepeatedWindowName();
+
   private static volatile boolean firstItemInterruptsWindowName;
 
   public static void setFirstItemInterruptsWindowName(boolean interrupts) {
@@ -267,6 +270,12 @@ public class ScreenFeedbackManager
         (announcement != null) && announcement.isFromVolumeControlPanel();
     boolean firstPart = true;
     for (FeedbackPart feedbackPart : feedback.getParts()) {
+      if (feedbackPart.isWindowName()
+          && repeatedWindowName.isRepeated(
+              windowIdOf(interpretation), feedbackPart.getSpeech(), SystemClock.uptimeMillis())) {
+        LogUtils.d(TAG, "Window name not spoken, repeated for the same window");
+        continue;
+      }
       int queueMode =
           !(firstItemInterruptsWindowName && feedbackPart.isWindowName())
               ? SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH
@@ -284,6 +293,12 @@ public class ScreenFeedbackManager
           queueMode);
       firstPart = false;
     }
+  }
+
+  /** The window that {@code interpretation} names, or WINDOW_ID_NONE. */
+  private static int windowIdOf(WindowEventInterpreter.EventInterpretation interpretation) {
+    int windowId = interpretation.getEventSourceWindow().getId();
+    return (windowId == WINDOW_ID_NONE) ? interpretation.getWindowA().getId() : windowId;
   }
 
   private boolean allowAnnounce(AccessibilityEvent event) {
