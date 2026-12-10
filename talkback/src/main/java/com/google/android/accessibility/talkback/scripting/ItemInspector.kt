@@ -72,12 +72,37 @@ object ItemInspector {
     }
   }
 
+  /**
+   * Returns every item in the window in front as JSON, or null if there is no window to read. This
+   * is what `adb shell dumpsys activity service` prints for the argument `screen-tree`, so that
+   * the tree can be read from a computer. It asks the app about each item in turn, on the calling
+   * thread.
+   */
+  @JvmStatic
+  fun screenTreeJson(context: Context): String? =
+    try {
+      screenTree(context, null)?.first?.toString(1)
+    } catch (e: RuntimeException) {
+      null
+    }
+
   private fun readScreenTree(context: Context, node: AccessibilityNodeInfoCompat?): String {
+    val (tree, count) =
+      screenTree(context, node) ?: return context.getString(R.string.script_tree_none)
+    context.copyToClipboard(context.getString(R.string.script_tree_clip_label), tree.toString(1))
+    return context.getString(R.string.script_tree_copied, count)
+  }
+
+  /** Returns the tree of the window that holds [node], or of the window in front, and its size. */
+  private fun screenTree(
+    context: Context,
+    node: AccessibilityNodeInfoCompat?,
+  ): Pair<JSONObject, Int>? {
     val activeRoot = (context as? AccessibilityService)?.rootInActiveWindow
     val root =
       node?.let(AccessibilityNodeInfoUtils::getRoot)
         ?: activeRoot?.let(AccessibilityNodeInfoCompat::wrap)
-        ?: return context.getString(R.string.script_tree_none)
+        ?: return null
     var count = 0
     fun describe(item: AccessibilityNodeInfoCompat, depth: Int): JSONObject =
       JSONObject().apply {
@@ -89,6 +114,8 @@ object ItemInspector {
         putOpt("description", item.contentDescription?.toString())
         putOpt("hint", item.hintText?.toString())
         putOpt("state", item.stateDescription?.toString())
+        putOpt("tooltip", item.tooltipText?.toString())
+        putOpt("roleDescription", item.roleDescription?.toString())
         putList("flags", FLAGS.filter { (_, test) -> test(item) }.map { it.first })
         putList("actions", item.actionList.mapNotNull { it.label?.toString() })
         putList("rules", Scripts.rule(item)?.sources.orEmpty())
@@ -103,8 +130,7 @@ object ItemInspector {
         .putOpt("activity", Scripts.currentActivity())
         .putOpt("window", Scripts.currentWindowTitle())
         .put("root", describe(root, 0))
-    context.copyToClipboard(context.getString(R.string.script_tree_clip_label), tree.toString(1))
-    return context.getString(R.string.script_tree_copied, count)
+    return tree to count
   }
 
   private fun JSONObject.putList(key: String, values: List<Any>) {

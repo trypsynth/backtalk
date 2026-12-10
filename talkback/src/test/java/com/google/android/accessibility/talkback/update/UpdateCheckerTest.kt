@@ -66,6 +66,9 @@ class UpdateCheckerTest {
   fun channels() {
     assertEquals("latest", UpdateChecker.OLD_CHANNEL)
     assertEquals("dev", UpdateChecker.NEW_CHANNEL)
+    assertEquals("stable", UpdateChecker.STABLE_CHANNEL)
+    assertEquals("stable", UpdateChecker.newAppChannel(developmentBuilds = false))
+    assertEquals("dev", UpdateChecker.newAppChannel(developmentBuilds = true))
   }
 
   private fun releaseWithBothBuilds(build: Int): String {

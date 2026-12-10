@@ -16,8 +16,6 @@ Backtalk is for people who want TalkBack, but faster. If you know TalkBack, you 
 
 When your screen reader breaks, you can't use your phone, so Backtalk changes carefully. Every pull request is read and reviewed by hand and has to be tested on a device, and new behaviour is off by default, so an update doesn't change how your phone works unless you choose it. Backtalk also stays close to Google's code, so that each new TalkBack release can be merged and Backtalk keeps up with new versions of Android.
 
-If you'd like a screen reader that adds many more features, [SandFly](https://github.com/aaron-gh/sandfly) is a fork of Backtalk that does.
-
 ## Differences from TalkBack
 
 Backtalk speaks sooner after each swipe and screen change, and can play its sounds and speech through a low-latency audio path. It adds a two-finger rotor, a circle menu, Pause Backtalk, direct touch for audio games, sound themes with control sounds in 3D, a vibration for every sound, a status gesture, and braille keyboard dots that follow how you hold the device. It also changes some defaults and fixes problems in TalkBack. For the full list, see [Differences from TalkBack](differences.md).
@@ -36,7 +34,7 @@ Before you open a pull request, please read [Contributing to Backtalk](CONTRIBUT
 
 ## Build
 
-You need JDK 17 or newer, the Android SDK with platform 37, and NDK 27.3.13750724. The Gradle wrapper downloads the correct Gradle version, so you do not need to install Gradle.
+You need JDK 17 or newer, the Android SDK with platform 37.1, and NDK 27.3.13750724. The Gradle wrapper downloads the correct Gradle version, so you do not need to install Gradle.
 
 ### Linux or macOS
 
@@ -105,7 +103,9 @@ To make the switch fully automatic, grant the new app permission to change secur
 
 ## Updates
 
-Each change to Backtalk is built on GitHub as a development build, on the [dev release](https://github.com/trypsynth/backtalk/releases/tag/dev) page. `backtalk.apk` is for phones and `backtalk-wear.apk` is for Wear OS watches. `backtalk-nogms.apk` is for phones without Google Play services, such as GrapheneOS without sandboxed Google Play: it carries its own model for reading text in images, so it is about 30 MB larger. Each checks for updates of its own kind. The [latest release](https://github.com/trypsynth/backtalk/releases/tag/latest) holds the last build with the old app ID, which moves old installs to the new one. Backtalk checks for a new build when it starts and about once a day. When there is one, it shows a notification with the list of changes. Tap the notification to download and install the new build. The first time, Android asks you to allow Backtalk to install apps. A watch downloads the update over Wi-Fi when a saved network is in range, rather than through the phone over Bluetooth.
+Backtalk has two kinds of build. Stable releases are on the [stable release](https://github.com/trypsynth/backtalk/releases/tag/stable) page, and are development builds that have been in use for a while without problems. Each change to Backtalk is also built on GitHub as a development build, on the [dev release](https://github.com/trypsynth/backtalk/releases/tag/dev) page. Both pages hold the same files. `backtalk.apk` is for phones and `backtalk-wear.apk` is for Wear OS watches. `backtalk-nogms.apk` is for phones without Google Play services, such as GrapheneOS without sandboxed Google Play: it carries its own model for reading text in images, so it is about 30 MB larger. Each checks for updates of its own kind. The [latest release](https://github.com/trypsynth/backtalk/releases/tag/latest) holds the last build with the old app ID, which moves old installs to the new one. Backtalk checks for a new build when it starts and about once a day. When there is one, it shows a notification with the list of changes. Tap the notification to download and install the new build. The first time, Android asks you to allow Backtalk to install apps. A watch downloads the update over Wi-Fi when a saved network is in range, rather than through the phone over Bluetooth.
+
+Backtalk updates to stable releases. To get each change as soon as it's made, turn on **Development builds** in Backtalk settings. Development builds are less tested, and can change from day to day. If you turn the setting off again, Backtalk stays on the build it has until a newer stable release is made.
 
 To check now, go to **Check for updates** in Backtalk settings. To stop the daily checks, turn off **Automatically check for updates**.
 

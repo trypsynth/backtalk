@@ -53,9 +53,15 @@ object NumbersAsDigits {
       // Keep a letter-suffixed quantity, including its existing signs and separators, intact.
       if (index < length && Character.isLetter(Character.codePointAt(source, index)) &&
         Character.isDigit(Character.codePointBefore(source, index))) continue
+      // Delimiters after the run's last digit stay attached to it, so a sentence that ends in a
+      // number keeps its own punctuation: "Then 3." and not "Then 3 .".
+      var spacedEnd = index
+      while (spacedEnd > start && !Character.isDigit(Character.codePointBefore(source, spacedEnd))) {
+        spacedEnd -= Character.charCount(Character.codePointBefore(source, spacedEnd))
+      }
       var previous = -1
       var boundary = start
-      while (boundary < index) {
+      while (boundary < spacedEnd) {
         val current = Character.codePointAt(source, boundary)
         if (boundary > start && (Character.isDigit(previous) || Character.isDigit(current))) {
           insertBefore[boundary] = true

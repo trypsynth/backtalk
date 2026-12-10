@@ -158,7 +158,13 @@ A rule can set any of these:
 
 When several rules match an item, the first one that sets a field wins for that field. Rules from scripts for the app come before rules from scripts for all apps, and `backtalk.rules.add` comes before the manifest.
 
-To find an item's id, class and role, assign **Inspect focused item** to a gesture, or add it to the Backtalk menu in **Customize menus**. **Copy screen tree** copies every item on screen as JSON.
+To find an item's id, class and role, assign **Inspect focused item** to a gesture, or add it to the Backtalk menu in **Customize menus**. **Copy screen tree** copies every item on screen as JSON. To get the same JSON on a computer, with the phone connected over adb, run:
+
+```
+adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService screen-tree > tree.json
+```
+
+Unlike `uiautomator dump`, this doesn't turn Backtalk off while it runs, and it shows the items as Backtalk sees them.
 
 ### Actions in rules
 
@@ -185,6 +191,7 @@ A query finds items. It's an id as text, or an object with any of these; an item
 | `id` | The view id, short or full. |
 | `text` | The item's text, exactly. |
 | `textContains` | Part of the item's text or content description, ignoring case. |
+| `textStartsWith` | The start of the item's text or content description, ignoring case. Use it when a longer label elsewhere holds the same words: `{ className: 'Button', textStartsWith: 'Go to channel' }` matches a "Go to channel Asteria" button, and not a video whose label says "Go to channel Asteria" partway through. Needs build 546. |
 | `contentDescription` | The content description, exactly. |
 | `className` | The end of the class name, so `'Button'` matches `android.widget.Button`. |
 | `role` | The role the app gave the item. |
@@ -192,6 +199,7 @@ A query finds items. It's an id as text, or an object with any of these; an item
 | `parentId` | The view id of the item's parent. |
 | `inside` | A query that one of the items around it must match: its parent, the parent's parent, and so on. `{ className: 'Button', inside: { textContains: 'play video' } }` matches every button in a video's row, and not the row itself. `inside` can't hold another `inside`. |
 | `has` | A query that one of the items inside it must match, up to 6 levels down and 60 items. `{ parentId: 'results', has: { textContains: 'Subscribe to' } }` matches a row in a list that holds a Subscribe button. `has` can't hold `has` or `inside`. Needs build 301. |
+| `not` | A query that the item itself must not match. `{ className: 'View', textStartsWith: '@', not: { textContains: ' - ' } }` matches a channel's handle, and not a video whose title starts with "@". `not` can't hold `not`, `inside` or `has`, and can't be in one. Needs build 547. |
 
 ## Items
 
@@ -248,8 +256,8 @@ A command is something the user runs. Declare it in the manifest, and give it at
 
 ```js
 commands: [
-  { id: 'unread', title: 'Next unread', gesture: 'swipeUpThenRight', keys: 'backtalk+u' },
-  { id: 'summary', title: 'Read summary', menu: true },
+  { id: 'unread', title: 'Next unread', gesture: 'swipeUpThenRight', keys: 'backtalk+u', voice: 'next unread' },
+  { id: 'summary', title: 'Read summary', menu: true, voice: ['read summary', 'summarize'] },
   { id: 'messages', title: 'Messages', control: true },
 ],
 ```
@@ -258,18 +266,37 @@ commands: [
 *   `keys` is keys or a list. Keys start with `backtalk`, Backtalk's modifier key, then any of `shift`, `ctrl`, `alt` and `meta`, then a key: `'backtalk+shift+n'`. A second key can follow a comma: `'backtalk+t, s'`.
 *   `menu: true` adds the command to the Backtalk menu.
 *   `control: true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`.
+*   `voice` is a voice phrase or a list of phrases that trigger the command when spoken.
 
-Commands need the `input` permission. The user can turn each gesture and key off on the script's page, or assign others. While a script runs, its gestures and keys come before Backtalk's own, except for the gesture assigned to **Turn all scripts on or off**.
+Commands need the `input` permission. The user can turn each gesture, key, and voice trigger off on the script's page, or assign others. While a script runs, its gestures, keys, and exact or wildcard voice commands come before Backtalk's built-in actions (except call commands and the gesture assigned to **Turn all scripts on or off**); fuzzy voice matches run if Backtalk's built-in commands find nothing.
 
 ```js
 backtalk.onCommand('unread', (event) => {
-  // event.id, event.via ('gesture', 'keys', 'menu' or 'control'), event.direction, event.node
+  // event.id, event.via ('gesture', 'keys', 'menu', 'control' or 'voice'), event.direction, event.command, event.remainder, event.node
 });
 ```
 
-`event.node` is the focused item. Return `false` to have Backtalk do what the gesture or keys normally do.
+`event.node` is the focused item. When `via === 'voice'`, `event.command` is the spoken command and `event.remainder` is the `*` capture when a wildcard pattern matched. Return `false` to have Backtalk do what the action normally does.
 
-`backtalk.bind(command, { gesture })` or `backtalk.bind(command, { keys })` adds a gesture or keys to a declared command, and `backtalk.unbind` removes one.
+`backtalk.bind(command, { gesture })`, `backtalk.bind(command, { keys })` or `backtalk.bind(command, { voice: 'phrase' })` adds a trigger to a declared command, and `backtalk.unbind` removes one.
+
+#### Custom voice commands
+
+A script can also register dynamic voice commands directly:
+
+```js
+// Exact or fuzzy phrase match:
+backtalk.onVoiceCommand('cheer', (event) => {
+  backtalk.speak('You are doing great!');
+});
+
+// Wildcard capture pattern:
+backtalk.onVoiceCommand('search for *', (event) => {
+  backtalk.speak('Searching for ' + event.remainder);
+});
+```
+
+`onVoiceCommand` returns a function that unregisters the command. Return text or `{ speak: text }` to speak feedback (requires the `speech` permission), or return `false` to fall back to Backtalk's normal handling.
 
 ### Navigation
 

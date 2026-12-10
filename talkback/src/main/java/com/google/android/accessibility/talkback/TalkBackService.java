@@ -94,6 +94,7 @@ import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.UserManagerCompat;
@@ -232,6 +233,7 @@ import com.google.android.accessibility.talkback.monitor.VolumeMonitor;
 import com.google.android.accessibility.talkback.notificationlist.NotificationListService;
 import com.google.android.accessibility.talkback.pause.PauseController;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.talkback.scripting.ItemInspector;
 import com.google.android.accessibility.talkback.scripting.ScriptHost;
 import com.google.android.accessibility.talkback.scripting.ScriptHostFactory;
 import com.google.android.accessibility.talkback.scripting.Scripts;
@@ -1646,8 +1648,25 @@ public class TalkBackService extends AccessibilityServiceCompat
     return handleOnGestureById(Display.DEFAULT_DISPLAY, gestureId);
   }
 
+  /**
+   * Called with a gesture that Android's own gesture detection found. While Backtalk's gesture
+   * detection is set up, Android sends none, so one arriving means Android dropped Backtalk's
+   * detection. Gestures only Backtalk detects, such as the two-finger rotation, would stop working
+   * until Backtalk restarts, so detection is set up again.
+   */
   @Override
+  @RequiresApi(Build.VERSION_CODES.R)
   public boolean onGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
+    if (displayIdToTouchInteractionMonitors.get(accessibilityGestureEvent.getDisplayId()) != null) {
+      LogUtils.w(TAG, "Android detected a gesture, setting up gesture detection again");
+      refreshGestureDetection();
+    }
+    return onDetectedGesture(accessibilityGestureEvent);
+  }
+
+  /** Performs a gesture that Android or {@link TouchInteractionMonitor} detected. */
+  @RequiresApi(Build.VERSION_CODES.R)
+  boolean onDetectedGesture(AccessibilityGestureEvent accessibilityGestureEvent) {
     if (handleOnGestureById(
         accessibilityGestureEvent.getDisplayId(), accessibilityGestureEvent.getGestureId())) {
       pipeline
@@ -3711,12 +3730,9 @@ public class TalkBackService extends AccessibilityServiceCompat
             this,
             R.string.pref_echo_recognized_text_speech_key,
             R.bool.pref_echo_recognized_text_default));
+    // "Open" followed by an app's name opens it, on phones.
     voiceCommandActor.setOpenAppsEnabled(
-        SharedPreferencesUtils.getBooleanPref(
-            prefs,
-            res,
-            R.string.pref_voice_open_apps_key,
-            R.bool.pref_voice_open_apps_default));
+        !FormFactorUtils.isAndroidWear() && !FormFactorUtils.isAndroidTv());
 
     // Reload speech preferences.
     pipeline.setOverlayEnabled(
@@ -4754,7 +4770,7 @@ public class TalkBackService extends AccessibilityServiceCompat
    * Sets up gesture detection again, after Android set up touch handling again and dropped it, as
    * when another accessibility service is turned off.
    */
-  private void refreshGestureDetection() {
+  void refreshGestureDetection() {
     if (isServiceActive() && shouldUseTalkbackGestureDetection()) {
       unregisterGestureDetection();
       registerGestureDetection();
@@ -4922,8 +4938,18 @@ public class TalkBackService extends AccessibilityServiceCompat
                 .collect(toCollection(() -> outDumpComponentList)));
   }
 
+  private static final String DUMP_ARG_SCREEN_TREE = "screen-tree";
+
   @Override
   protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
+    // "adb shell dumpsys activity service <this service> screen-tree" prints the screen as Copy
+    // screen tree copies it, and nothing else, so that it can be saved to a file. Only adb and
+    // the system can ask for a dump.
+    if (args != null && Arrays.asList(args).contains(DUMP_ARG_SCREEN_TREE)) {
+      String tree = ItemInspector.screenTreeJson(this);
+      writer.println(tree != null ? tree : "{}");
+      return;
+    }
     super.dump(fd, writer, args);
     if (dumpComponents == null) {
       writer.println("TalkBackService hasn't been initialized due to null dumpComponents.");

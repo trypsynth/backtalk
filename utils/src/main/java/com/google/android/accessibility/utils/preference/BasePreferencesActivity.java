@@ -56,6 +56,8 @@ public abstract class BasePreferencesActivity extends AppCompatActivity {
   protected void onPostCreate(@Nullable Bundle savedInstanceState) {
     super.onPostCreate(savedInstanceState);
     readActionBarFirst();
+    // Backtalk: keeps every settings screen clear of the title bar on Android 15 and later.
+    SystemBarsPadding.apply(this);
   }
 
   /**

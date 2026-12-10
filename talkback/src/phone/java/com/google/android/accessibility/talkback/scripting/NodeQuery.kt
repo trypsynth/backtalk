@@ -33,6 +33,8 @@ data class NodeQuery(
   val parentId: String? = null,
   val inside: NodeQuery? = null,
   val has: NodeQuery? = null,
+  val textStartsWith: String? = null,
+  val not: NodeQuery? = null,
 ) {
   fun matches(node: AccessibilityNodeInfoCompat, textOf: TextOf = PLAIN_TEXT): Boolean =
     (id == null || idMatches(id, node.viewIdResourceName)) &&
@@ -41,8 +43,10 @@ data class NodeQuery(
       (contentDescription == null || node.contentDescription?.toString() == contentDescription) &&
       (text == null || textOf(node) == text) &&
       (textContains == null || contains(node, textOf, textContains)) &&
+      (textStartsWith == null || startsWith(node, textOf, textStartsWith)) &&
       (role == null || ScriptRoles.appRole(node) == role) &&
       (parentId == null || idMatches(parentId, node.parent?.viewIdResourceName)) &&
+      (not == null || !not.matches(node, textOf)) &&
       // Last, because every ancestor is a call to the app.
       (inside == null || node.ancestors().any { inside.matches(it, textOf) }) &&
       // After that, because it can look at many more items.
@@ -94,6 +98,11 @@ data class NodeQuery(
     return false
   }
 
+  private fun startsWith(node: AccessibilityNodeInfoCompat, textOf: TextOf, start: String): Boolean =
+    listOf(textOf(node), node.contentDescription?.toString()).any {
+      it?.startsWith(start, ignoreCase = true) == true
+    }
+
   private fun contains(node: AccessibilityNodeInfoCompat, textOf: TextOf, part: String): Boolean =
     listOf(textOf(node), node.contentDescription?.toString()).any {
       it?.contains(part, ignoreCase = true) == true
@@ -110,6 +119,7 @@ data class NodeQuery(
         "id",
         "text",
         "textContains",
+        "textStartsWith",
         "contentDescription",
         "className",
         "role",
@@ -117,6 +127,7 @@ data class NodeQuery(
         "parentId",
         "inside",
         "has",
+        "not",
       )
 
     fun of(json: JSONObject, nested: Boolean = false): NodeQuery {
@@ -125,6 +136,7 @@ data class NodeQuery(
         id = text("id"),
         text = text("text"),
         textContains = text("textContains"),
+        textStartsWith = text("textStartsWith"),
         contentDescription = text("contentDescription"),
         className = text("className"),
         role = text("role"),
@@ -134,6 +146,8 @@ data class NodeQuery(
         inside = if (nested) null else json.optJSONObject("inside")?.let { of(it, nested = true) },
         // One level too: a nested one would search everything inside every item it looks at.
         has = if (nested) null else json.optJSONObject("has")?.let { of(it, nested = true) },
+        // One level, and about the item itself only, so it costs no more calls to the app.
+        not = if (nested) null else json.optJSONObject("not")?.let { of(it, nested = true) },
       )
     }
 

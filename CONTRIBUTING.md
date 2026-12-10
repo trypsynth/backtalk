@@ -12,7 +12,7 @@ Backtalk is meant to be TalkBack, but faster, with a few things put back that Ta
 *   Small improvements to things TalkBack already does.
 *   Translations.
 
-New features that TalkBack has never had are rarely taken, especially ones that add settings screens or gestures, or that change how touch, focus or speech work. Many of them can be written as a [script](docs/scripting.md) instead, and changes to the scripting API that make that possible are welcome. If you'd like a screen reader that takes more new features, [SandFly](https://github.com/aaron-gh/sandfly) is a fork of Backtalk that does.
+New features that TalkBack has never had are rarely taken, especially ones that add settings screens or gestures, or that change how touch, focus or speech work. Many of them can be written as a [script](docs/scripting.md) instead, and changes to the scripting API that make that possible are welcome.
 
 ## Pull requests
 
@@ -49,8 +49,8 @@ Pull requests whose authors can't explain them are closed.
 ## Strings and translations
 
 *   Each new string shown to the user gets a translator comment that says where it appears and what it means, with a `[CHAR LIMIT=…]`.
-*   Add each new string's name to the `MissingTranslation` list in [lint.xml](lint.xml), as `<ignore regexp="name" />`, so that lint doesn't fail until it's translated.
-*   Never regenerate `lint-baseline.xml`. It rewrites tens of thousands of lines, conflicts with every other pull request, and hides new lint errors along with the old ones.
+*   You don't need to translate a new string. Android uses the English text until someone does.
+*   Never regenerate `lint-baseline.xml`. It hides new lint errors along with the old ones, and conflicts with other pull requests. Fix the error that lint reports instead.
 *   In translations, the app's name is spelled Backtalk, with a lowercase t.
 
 ## Commits

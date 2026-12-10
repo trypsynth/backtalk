@@ -4,27 +4,21 @@ package com.google.android.accessibility.talkback.actor.voicecommands
 import android.Manifest
 import android.accessibilityservice.AccessibilityService
 import android.app.Application
-import android.app.UiModeManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.speech.SpeechRecognizer
 import android.view.accessibility.AccessibilityEvent
-import androidx.preference.Preference
-import androidx.preference.PreferenceManager
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Interpretation
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics
-import com.google.android.accessibility.talkback.preference.TalkBackPreferenceFilter
 import com.google.android.accessibility.talkback.utils.SpeechRecognizerPerformer
 import com.google.android.accessibility.utils.FormFactorUtils
 import java.time.Duration
@@ -218,7 +212,6 @@ class VoiceAppLauncherTest {
     }
     processor.setEchoRecognizedTextEnabled(true)
     app("Camera")
-    assertFalse(talkback.resources.getBoolean(R.bool.pref_voice_open_apps_default))
     processor.handleSpeechCommand("Open Camera", false)
     finish()
     assertNull(shadowOf(service).nextStartedActivity)
@@ -297,28 +290,6 @@ class VoiceAppLauncherTest {
     assertEquals(callQuestion, lastSpeech())
     processor.handleSpeechCommand("no", false)
     finish()
-  }
-
-  @Test
-  fun settingIsVisibleOnPhonesAndHiddenOnWatchesAndTelevisions() {
-    for ((watch, mode) in
-      listOf(
-        false to Configuration.UI_MODE_TYPE_NORMAL,
-        true to Configuration.UI_MODE_TYPE_NORMAL,
-        false to Configuration.UI_MODE_TYPE_TELEVISION,
-      )) {
-      shadowOf(service.packageManager).setSystemFeature(PackageManager.FEATURE_WATCH, watch)
-      shadowOf(service.getSystemService(UiModeManager::class.java)).setCurrentModeType(mode)
-      FormFactorUtils.initialize(service)
-      val screen = PreferenceManager(service).createPreferenceScreen(service)
-      val key = service.getString(R.string.pref_voice_open_apps_key)
-      screen.addPreference(Preference(service).apply { this.key = key })
-      TalkBackPreferenceFilter(service).filterPreferences(screen)
-      assertEquals(
-        !watch && mode != Configuration.UI_MODE_TYPE_TELEVISION,
-        screen.findPreference<Preference>(key) != null,
-      )
-    }
   }
 
   @Test

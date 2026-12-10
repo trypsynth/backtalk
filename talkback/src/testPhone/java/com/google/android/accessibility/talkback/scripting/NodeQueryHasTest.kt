@@ -67,6 +67,32 @@ class NodeQueryHasTest {
   }
 
   @Test
+  fun textStartsWith_matchesTheStartOnly() {
+    val channel = node("Button", description = "Go to channel Asteria")
+    val video = node("Button", description = "A video - Go to channel Asteria - play video")
+    val query = NodeQuery.of(JSONObject("""{"className":"Button","textStartsWith":"go to channel"}"""))
+    assertTrue(query.matches(AccessibilityNodeInfoCompat.wrap(channel)))
+    assertFalse(query.matches(AccessibilityNodeInfoCompat.wrap(video)))
+  }
+
+  @Test
+  fun not_leavesOutItemsThatMatchIt() {
+    val handle = node("View", description = "@asteria")
+    val video = node("View", description = "@asteria reacts - 4 minutes - play video")
+    val query = NodeQuery.of(JSONObject("""{"textStartsWith":"@","not":{"textContains":" - "}}"""))
+    assertTrue(query.matches(AccessibilityNodeInfoCompat.wrap(handle)))
+    assertFalse(query.matches(AccessibilityNodeInfoCompat.wrap(video)))
+  }
+
+  @Test
+  fun not_cannotNest() {
+    val query = NodeQuery.of(JSONObject("""{"not":{"not":{"text":"x"},"has":{"text":"y"},"text":"z"}}"""))
+    assertNull(query.not?.not)
+    assertNull(query.not?.has)
+    assertNull(NodeQuery.of(JSONObject("""{"inside":{"not":{"text":"x"}}}""")).inside?.not)
+  }
+
+  @Test
   fun has_cannotNest() {
     val query =
       NodeQuery.of(JSONObject("""{"has":{"has":{"text":"x"},"inside":{"text":"y"},"text":"z"}}"""))

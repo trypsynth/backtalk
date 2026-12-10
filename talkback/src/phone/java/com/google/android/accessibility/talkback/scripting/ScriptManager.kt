@@ -27,6 +27,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.scripting.quickjs.QuickJsException
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
+import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandFuzzyMatcher
 import java.util.concurrent.CountDownLatch
 import org.json.JSONObject
 
@@ -161,6 +162,73 @@ class ScriptManager(
 
   override fun onPausedChanged(paused: Boolean) {
     feedback.paused = paused
+  }
+
+  private sealed interface VoiceCommandTarget {
+    data class Manifest(val bound: BoundCommand) : VoiceCommandTarget
+
+    data class Dynamic(val runtime: ScriptRuntime, val pattern: String) : VoiceCommandTarget
+  }
+
+  override fun onVoiceCommand(command: String, fuzzyOnly: Boolean, fallback: Runnable): Boolean {
+    if (activation.inBacktalk) return false
+    val targets = buildList<VoiceTarget<VoiceCommandTarget>> {
+      for ((phrase, bound) in bindings.voice) {
+        add(VoiceTarget(phrase, VoiceCommandTarget.Manifest(bound)))
+      }
+      for (runtime in loaded.values) {
+        if (!runtime.isLoaded || !runtime.allowed(ScriptPermission.INPUT, "Voice")) continue
+        for (pattern in runtime.voicePatterns) {
+          add(VoiceTarget(pattern, VoiceCommandTarget.Dynamic(runtime, pattern)))
+        }
+      }
+    }
+    val match =
+      if (fuzzyOnly) {
+        ScriptVoiceMatcher.matchFuzzy(command, targets)
+      } else {
+        ScriptVoiceMatcher.matchExactOrWildcard(command, targets)
+      } ?: return false
+
+    when (val target = match.value) {
+      is VoiceCommandTarget.Manifest -> {
+        runCommand(
+          target.bound,
+          "voice",
+          command = command,
+          remainder = match.remainder,
+          fallback = fallback,
+        )
+      }
+      is VoiceCommandTarget.Dynamic -> {
+        onScriptThread {
+          val runtime = target.runtime
+          if (!runtime.isLoaded) {
+            mainHandler.post(fallback)
+            return@onScriptThread
+          }
+          val copy = focusedNode()?.let { AccessibilityNodeInfoCompat.obtain(it) }
+          val data = jsonObject(
+            "command" to command,
+            "pattern" to target.pattern,
+            "remainder" to match.remainder,
+            "node" to runtime.snapshotIfAllowed(copy),
+          )
+          val result = runtime.dispatch("voiceCommand", data)
+          if (handsBack(result)) {
+            mainHandler.post(fallback)
+            return@onScriptThread
+          }
+          val toSpeak = result?.let {
+            runCatching { JSONObject(it).optString("speak") }.getOrNull()
+          }
+          if (!toSpeak.isNullOrEmpty() && runtime.allowed(ScriptPermission.SPEECH, "Voice speech")) {
+            feedback.speak(toSpeak, interrupt = false)
+          }
+        }
+      }
+    }
+    return true
   }
 
   override fun onGesture(name: String, fallback: Runnable): Boolean =
@@ -407,6 +475,8 @@ class ScriptManager(
     via: String,
     node: AccessibilityNodeInfoCompat? = null,
     direction: String? = null,
+    command: String? = null,
+    remainder: String? = null,
     fallback: Runnable? = null,
   ) {
     @Suppress("DEPRECATION") val copy = node?.let { AccessibilityNodeInfoCompat.obtain(it) }
@@ -419,6 +489,8 @@ class ScriptManager(
               "id" to bound.command.id,
               "via" to via,
               "direction" to direction,
+              "command" to command,
+              "remainder" to remainder,
               "node" to runtime.snapshotIfAllowed(copy ?: focusedNode()),
             )
           runtime.dispatch("command", data)

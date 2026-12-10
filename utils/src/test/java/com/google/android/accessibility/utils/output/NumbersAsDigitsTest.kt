@@ -76,9 +76,11 @@ class NumbersAsDigitsTest {
 
   @Test fun onlyDirectDigitBoundariesInTheSelectedCharacterSetAreChanged() {
     assertEquals("Hello, world. R$, -- + .", spoken("Hello, world. R$, -- + ."))
-    assertEquals("USD7 .", spoken("USD7."))
+    assertNull(NumbersAsDigits.process("USD7.", true))
+    assertNull(NumbersAsDigits.process("I have 5.", true))
+    assertEquals("Page 3 of 1 0.", spoken("Page 3 of 10."))
     assertEquals("(1 2)/3 4:5 6!", spoken("(12)/34:56!"))
-    assertEquals("$ 1 2 , text. Then 3 . End!", spoken("$12, text. Then 3. End!"))
+    assertEquals("$ 1 2, text. Then 3. End!", spoken("$12, text. Then 3. End!"))
     assertEquals("1 2  ,  3 4", spoken("12  ,  34"))
   }
 
@@ -97,7 +99,7 @@ class NumbersAsDigitsTest {
     for (source in listOf("1.5kg", "-10am", "−12.5kg", "$1,500kg", "١٢年", "𝟙𝟚𐐀")) {
       assertNull(source, NumbersAsDigits.process(source, true))
     }
-    assertEquals("1 2 .foo", spoken("12.foo"))
+    assertEquals("1 2.foo", spoken("12.foo"))
   }
 
   @Test fun unicodeDigitsAreSeparatedAtCodePointBoundaries() {
