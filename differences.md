@@ -202,9 +202,9 @@ After a tap with two, three or four fingers, TalkBack waits about a third of a s
 
 TalkBack didn't recognize a two-finger tap made right after a swipe, or it paused older speech instead of the current item. Backtalk recognizes the tap and pauses the speech for the item that you swiped to.
 
-### Typing echo for words with apostrophes
+### Typing echo for words with apostrophes and hyphens
 
-TalkBack echoed a word such as "don't" as two words. Backtalk echoes it as one word. When a keyboard adds a word, its punctuation, and a space all at once, as the braille keyboard does in contracted braille, Backtalk echoes the word rather than just the space.
+TalkBack echoed a word such as "don't" or "well-known" as two words: the first part when you typed the apostrophe or hyphen, and the rest at the space. Backtalk says nothing at an apostrophe or hyphen typed straight after a letter, and echoes the whole word when it ends. A hyphen typed after a space, as a dash, still ends the word before it. When a keyboard adds a word, its punctuation, and a space all at once, as the braille keyboard does in contracted braille, Backtalk echoes the word rather than just the space.
 
 ### Order of item details
 

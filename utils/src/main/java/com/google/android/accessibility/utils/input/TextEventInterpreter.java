@@ -988,6 +988,11 @@ public class TextEventInterpreter {
     }
 
     final int newToIndex = fromIndex + wordEnd;
+    if (newToIndex < text.length() && joinsWord(text, newToIndex)) {
+      // A hyphen or apostrophe typed after a letter is usually inside a word, as in "well-known"
+      // or "don't". The whole word is echoed when it ends, rather than its first part now.
+      return false;
+    }
     final int newFromIndex = getPrecedingWhitespaceOrPunctuation(text, newToIndex);
     // Echo the last char even if it is a punctuation symbol.
     final CharSequence word = text.subSequence(newFromIndex, newToIndex + 1);
@@ -1057,8 +1062,8 @@ public class TextEventInterpreter {
   }
 
   /**
-   * Returns index of first whitespace or punctuation preceding fromIndex. An apostrophe inside a
-   * word, as in "don't", is part of the word.
+   * Returns index of first whitespace or punctuation preceding fromIndex. A hyphen or apostrophe
+   * that follows a letter or digit, as in "well-known", "don't" or "dogs'", is part of the word.
    */
   @VisibleForTesting
   static int getPrecedingWhitespaceOrPunctuation(CharSequence text, int toIndex) {
@@ -1069,7 +1074,7 @@ public class TextEventInterpreter {
       if (isWhiteSpace(text.charAt(i))) {
         return i + 1;
       }
-      if (isPunctuation(text.charAt(i)) && !isApostropheInWord(text, i)) {
+      if (isPunctuation(text.charAt(i)) && !joinsWord(text, i)) {
         // The preceding punctuation is not preserved.
         return i + 1;
       }
@@ -1078,12 +1083,17 @@ public class TextEventInterpreter {
     return 0;
   }
 
-  private static boolean isApostropheInWord(CharSequence text, int index) {
-    return text.charAt(index) == '\''
-        && index + 1 < text.length()
-        && Character.isLetterOrDigit(text.charAt(index - 1))
-        && Character.isLetterOrDigit(text.charAt(index + 1));
+  /** Whether the character at {@code index} is a hyphen or apostrophe after a letter or digit. */
+  @VisibleForTesting
+  static boolean joinsWord(CharSequence text, int index) {
+    char ch = text.charAt(index);
+    return (ch == '-' || ch == '\'' || ch == RIGHT_SINGLE_QUOTE)
+        && index > 0
+        && Character.isLetterOrDigit(text.charAt(index - 1));
   }
+
+  /** The apostrophe that keyboards type in place of a straight one. */
+  private static final char RIGHT_SINGLE_QUOTE = '\u2019';
 
   /**
    * Returns the text of the field an event is from. An empty field reports its hint as its text,

@@ -17,6 +17,8 @@
 package com.google.android.accessibility.utils.input;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -51,9 +53,41 @@ public class TextEventInterpreterTest {
   }
 
   @Test
-  public void apostropheAtTheEdgeOfAWordEndsTheWord() {
+  public void apostropheBeforeAWordIsNotPartOfIt() {
     assertEquals(6, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("rock 'n ", 7));
-    assertEquals(4, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("don'", 4));
+  }
+
+  @Test
+  public void apostropheAtTheEndOfAWordIsPartOfIt() {
+    // Nothing is echoed when the apostrophe is typed, so the word is echoed with it.
+    assertEquals(0, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("don'", 4));
+    assertEquals(4, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("the dogs' ", 9));
+  }
+
+  @Test
+  public void hyphenInsideAWordIsPartOfTheWord() {
+    assertEquals(2, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("a well-known ", 12));
+    assertEquals(0, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("555-1234 ", 8));
+  }
+
+  @Test
+  public void hyphenUsedAsADashEndsTheWord() {
+    assertEquals(5, TextEventInterpreter.getPrecedingWhitespaceOrPunctuation("yes -no ", 7));
+  }
+
+  @Test
+  public void hyphenOrApostropheTypedAfterALetterDoesNotEndTheWordYet() {
+    assertTrue(TextEventInterpreter.joinsWord("well-", 4));
+    assertTrue(TextEventInterpreter.joinsWord("don'", 3));
+    assertTrue(TextEventInterpreter.joinsWord("don\u2019", 3));
+  }
+
+  @Test
+  public void hyphenOrApostropheTypedElsewhereIsOrdinaryPunctuation() {
+    assertFalse(TextEventInterpreter.joinsWord("yes -", 4));
+    assertFalse(TextEventInterpreter.joinsWord("-", 0));
+    assertFalse(TextEventInterpreter.joinsWord("rock '", 5));
+    assertFalse(TextEventInterpreter.joinsWord("yes,", 3));
   }
 
   @Test
