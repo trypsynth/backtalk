@@ -1170,7 +1170,7 @@ public class TouchInteractionMonitor
   private void dispatchGestureToMainThreadAndClear(AccessibilityGestureEvent gestureEvent) {
     mainHandler.post(
         () -> {
-          boolean unused = service.onGesture(gestureEvent);
+          boolean unused = service.onDetectedGesture(gestureEvent);
         });
     clear();
     clearGestureDetectorOnNextDown = true;
@@ -1283,7 +1283,7 @@ public class TouchInteractionMonitor
   private void dispatchGestureToMainThread(AccessibilityGestureEvent gestureEvent) {
     mainHandler.post(
         () -> {
-          boolean unused = service.onGesture(gestureEvent);
+          boolean unused = service.onDetectedGesture(gestureEvent);
         });
   }
 
