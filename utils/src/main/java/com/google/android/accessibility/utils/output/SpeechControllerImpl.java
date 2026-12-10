@@ -1508,10 +1508,29 @@ public class SpeechControllerImpl implements SpeechController {
 
     if ((currentFeedbackItem == null) || currentFeedbackInterrupted) {
       currentFragmentIterator = null;
+      if (currentFeedbackInterrupted) {
+        stopInterruptedSpeechWithNextItem();
+      }
       speakNextItem();
     } else {
       LogUtils.v(
           TAG, "Queued speech item, waiting for \"%s\"", currentFeedbackItem.getUtteranceId());
+    }
+  }
+
+  /**
+   * The item that interrupts speech is told to stop what the engine is saying, but it goes to the
+   * end of the queue, and items that new speech can't remove, such as an announcement, can be
+   * ahead of it. The engine then said the interrupted item to its end before any of them. Whichever
+   * item is spoken next has to be the one that stops the engine.
+   */
+  private void stopInterruptedSpeechWithNextItem() {
+    // Another thread can replace or empty the queue.
+    final List<FeedbackItem> queue = feedbackQueue;
+    synchronized (queue) {
+      if (!queue.isEmpty()) {
+        queue.get(0).setFlushGlobalTtsQueue(true);
+      }
     }
   }
 
@@ -2467,6 +2486,9 @@ public class SpeechControllerImpl implements SpeechController {
     if ((currentFeedbackItem == null) || currentFeedbackInterrupted) {
       currentFragmentIterator = null;
       if (!feedbackQueue.isEmpty()) {
+        if (currentFeedbackInterrupted) {
+          stopInterruptedSpeechWithNextItem();
+        }
         speakNextItem();
       } else if (currentFeedbackItem != null) {
         final String utteranceId = currentFeedbackItem.getUtteranceId();

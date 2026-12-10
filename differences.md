@@ -172,6 +172,10 @@ With **Read by Backtalk**, **Count repeated emoji** says an emoji repeated in a 
 
 With **None**, moving by word skips emoji, as moving by character still names them. Emoji newer than Backtalk's names, Emoji 18.0, are left to the speech engine. Some languages lack CLDR names for some emoji, which are then spoken in English.
 
+### Speech that stops when you move on
+
+When you moved to another item while an announcement such as "Copied" was waiting to be spoken, TalkBack finished reading the item you had left, then the announcement, then the new item. The same happened when you stopped speech with a two-finger tap. Backtalk stops the old item at once and goes straight to the announcement.
+
 ### Resume speech where you paused it
 
 With speech engines that don't report word positions, such as RHVoice and Gryphon, TalkBack started the text over when you resumed speech. Backtalk learns how fast your engine speaks from the items that it finishes, works out how far the engine got when you paused, and resumes from the start of that sentence or phrase. It can repeat a few words, but it never skips any. Engines that report word positions still resume from the word, and with [low-latency audio](#low-latency-audio) on, speech resumes mid-word.
