@@ -36,7 +36,7 @@ Before you open a pull request, please read [Contributing to Backtalk](CONTRIBUT
 
 ## Build
 
-You need JDK 17 or newer, the Android SDK with platform 37, and NDK 27.3.13750724. The Gradle wrapper downloads the correct Gradle version, so you do not need to install Gradle.
+You need JDK 17 or newer, the Android SDK with platform 37.1, and NDK 27.3.13750724. The Gradle wrapper downloads the correct Gradle version, so you do not need to install Gradle.
 
 ### Linux or macOS
 
