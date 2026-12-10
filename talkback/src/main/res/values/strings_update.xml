@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Title of the setting that checks GitHub for a newer development build of Backtalk. [CHAR LIMIT=40] -->
+    <!-- Title of the setting that checks GitHub for a newer build of Backtalk. [CHAR LIMIT=40] -->
     <string name="title_pref_check_for_updates">Check for updates</string>
     <!-- Summary of the check for updates setting, with the build number of the running app. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_check_for_updates">Build <xliff:g id="build" example="96">%1$d</xliff:g></string>
@@ -8,6 +8,10 @@
     <string name="title_pref_auto_update_check">Automatically check for updates</string>
     <!-- Summary of the automatic update check switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_auto_update_check">Check once a day and show a notification when a new build is available</string>
+    <!-- Title of the switch in Backtalk settings that chooses which builds updates come from. When it is off, Backtalk updates only to stable releases. When it is on, it updates to development builds, which are made from each change and are less tested. [CHAR LIMIT=40] -->
+    <string name="title_pref_development_builds">Development builds</string>
+    <!-- Summary of the development builds switch. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_development_builds">Update to each change as soon as it\'s made, before it\'s in a stable release</string>
 
     <!-- Title of the notification that says a new build is available. [CHAR LIMIT=NONE] -->
     <string name="update_notification_title">Backtalk update available</string>

@@ -247,8 +247,10 @@
         <ignore regexp="summary_pause_backtalk" />
         <ignore regexp="summary_pref_auto_update_check" />
         <ignore regexp="summary_pref_check_for_updates" />
+        <ignore regexp="summary_pref_development_builds" />
         <ignore regexp="title_pref_auto_update_check" />
         <ignore regexp="title_pref_check_for_updates" />
+        <ignore regexp="title_pref_development_builds" />
         <ignore regexp="title_pref_resume_backtalk" />
         <ignore regexp="update_allow_install" />
         <ignore regexp="update_check_failed" />
