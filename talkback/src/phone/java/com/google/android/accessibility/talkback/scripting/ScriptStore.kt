@@ -251,9 +251,6 @@ class ScriptStore private constructor(private val context: Context) {
     command.bindings.forEach { remove(bindingKey(command.id, it)) }
   }
 
-  /** The example script that comes with Backtalk, for the Scripts screen to offer. */
-  @Throws(IOException::class)
-  fun exampleBytes(): ByteArray = context.assets.open(EXAMPLE_ASSET).use { it.readBytes() }
 
   private fun keys(id: String, key: String): List<String> =
     dataPrefs(id).getString(key, null)?.let { JSONArray(it).strings() }.orEmpty()
@@ -347,8 +344,6 @@ class ScriptStore private constructor(private val context: Context) {
     private const val ORIGIN = "origin_"
     private const val KEY_INDEX = "index"
     private const val KEY_ALL_OFF = "all_off"
-    const val EXAMPLE_ID = "example-plugin"
-    private const val EXAMPLE_ASSET = "scripting/example-plugin.js"
     private const val STORAGE = "storage/"
     private const val SETTING = "setting/"
     private const val BINDING_OFF = "off/"

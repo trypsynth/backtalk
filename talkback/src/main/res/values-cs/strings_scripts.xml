@@ -17,8 +17,6 @@
     <string name="scripts_now_off">Skripty vypnuty</string>
     <string name="scripts_now_on">Skripty zapnuty</string>
     <string name="scripts_unavailable">Skripty nejsou na tomto zařízení dostupné</string>
-    <string name="script_add_example">Přidat ukázkový skript</string>
-    <string name="script_add_example_summary">Oznamuje název každé aplikace, do které přepnete. Skript, od kterého můžete začít.</string>
     <string name="script_state_on">Zapnuto</string>
     <string name="script_state_off">Vypnuto</string>
     <string name="script_runs_in">Spouští se v <xliff:g id="apps">%1$s</xliff:g></string>

@@ -40,7 +40,7 @@ export const manifest = {
 backtalk.onAppEnter(() => backtalk.speak('Hello from a script'));
 ```
 
-[examples/example-plugin.js](scripting/examples/example-plugin.js) is a longer one. It also comes with Backtalk: choose **Add the example script** on the Scripts screen.
+[examples/example-plugin.js](scripting/examples/example-plugin.js) is a longer one. To try it, save it to your phone and choose **Import script** on the Scripts screen.
 
 ## The manifest
 

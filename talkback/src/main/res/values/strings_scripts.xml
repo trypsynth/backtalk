@@ -34,10 +34,6 @@
     <string name="scripts_now_on">Scripts on</string>
     <!-- Spoken when this device cannot run scripts. [CHAR LIMIT=NONE] -->
     <string name="scripts_unavailable">Scripts are not available on this device</string>
-    <!-- Button that adds the example script that comes with Backtalk. [CHAR LIMIT=40] -->
-    <string name="script_add_example">Add the example script</string>
-    <!-- Summary of the button that adds the example script. [CHAR LIMIT=NONE] -->
-    <string name="script_add_example_summary">Says the name of each app you switch to. A script to start from.</string>
     <!-- A script is turned on. [CHAR LIMIT=20] -->
     <string name="script_state_on">On</string>
     <!-- A script is turned off. [CHAR LIMIT=20] -->

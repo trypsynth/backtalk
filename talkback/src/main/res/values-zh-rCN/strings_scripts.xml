@@ -34,10 +34,6 @@
     <string name="scripts_now_on">脚本已开启</string>
     <!-- Spoken when this device cannot run scripts. [CHAR LIMIT=NONE] -->
     <string name="scripts_unavailable">此设备不支持脚本</string>
-    <!-- Button that adds the example script that comes with Backtalk. [CHAR LIMIT=40] -->
-    <string name="script_add_example">添加示例脚本</string>
-    <!-- Summary of the button that adds the example script. [CHAR LIMIT=NONE] -->
-    <string name="script_add_example_summary">朗读你切换到的每个应用的名称。可作为起步的脚本。</string>
     <!-- A script is turned on. [CHAR LIMIT=20] -->
     <string name="script_state_on">开</string>
     <!-- A script is turned off. [CHAR LIMIT=20] -->

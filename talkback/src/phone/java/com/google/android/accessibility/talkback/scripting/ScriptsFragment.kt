@@ -68,14 +68,6 @@ class ScriptsFragment : ScriptInstallFragment() {
     screen.item(Preference(requireContext()), getString(R.string.script_sources)) {
       fragment = ScriptSourcesFragment::class.java.name
     }
-    if (store.find(ScriptStore.EXAMPLE_ID) == null) {
-      screen.action(
-        getString(R.string.script_add_example),
-        getString(R.string.script_add_example_summary),
-      ) {
-        read { store.exampleBytes() }
-      }
-    }
     val (global, app) = store.all().partition { it.manifest.isGlobal }
     if (global.isEmpty() && app.isEmpty()) screen.info(getString(R.string.scripts_none))
     for ((title, scripts) in

@@ -17,8 +17,6 @@
   <string name="scripts_now_off">Скрипты отключены</string>
   <string name="scripts_now_on">Скрипты включены</string>
   <string name="scripts_unavailable">Скрипты недоступны на этом устройстве</string>
-  <string name="script_add_example">Добавить пример скрипта</string>
-  <string name="script_add_example_summary">Озвучивает название каждого приложения, на которое вы переключаетесь. Можно использовать как основу своего скрипта.</string>
   <string name="script_state_on">Включён</string>
   <string name="script_state_off">Отключён</string>
   <string name="script_runs_in">Работает в <xliff:g id="apps">%1$s</xliff:g></string>

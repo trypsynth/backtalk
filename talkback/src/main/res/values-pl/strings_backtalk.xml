@@ -346,8 +346,6 @@
   <string name="scripts_now_off">Skrypty wyłączone</string>
   <string name="scripts_now_on">Skrypty włączone</string>
   <string name="scripts_unavailable">Skrypty nie są dostępne na tym urządzeniu</string>
-  <string name="script_add_example">Dodaj przykładowy skrypt</string>
-  <string name="script_add_example_summary">Odczytuje nazwę aplikacji, do której przechodzisz. Możesz go wykorzystać jako podstawę własnego skryptu.</string>
   <string name="script_state_on">Włączony</string>
   <string name="script_state_off">Wyłączony</string>
   <string name="script_runs_in">Działa w: <xliff:g id="apps">%1$s</xliff:g></string>
