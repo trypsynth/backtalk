@@ -25,6 +25,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Removed Use Backtalk's notification list and Notification details from Advanced settings. The Notifications gesture opens Android's notification shade, as in TalkBack. A gesture set to System notification shade becomes Notifications.
 - A window name an app reports again within 3 seconds for the same window is said once, not each time.
 - Automatic icon descriptions is gone from Automatic descriptions. Google's source has no icon recognition, so the setting turned itself off again and never described an icon.
+- With Stop speech when touching the screen off, moving your finger over another part of the item you're on, such as the empty part of a row, no longer cuts off its speech.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.

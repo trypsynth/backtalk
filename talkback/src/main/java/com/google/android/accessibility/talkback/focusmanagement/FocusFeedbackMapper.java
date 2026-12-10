@@ -134,7 +134,13 @@ public class FocusFeedbackMapper {
             eventId, Feedback.focus(FOCUS_FOR_TOUCH).setTarget(touchTarget).setForceRefocus(true));
       }
       case TOUCH_UNFOCUSED_NODE -> {
-        return toTouchFocusFeedback(eventId, Feedback.focus(FOCUS_FOR_TOUCH).setTarget(touchTarget));
+        Focus.Builder focus = Feedback.focus(FOCUS_FOR_TOUCH).setTarget(touchTarget);
+        // A finger that moves over another part of the item it is on, such as the empty part of a
+        // row, touches the item that already has focus. Focusing it again says nothing, so its
+        // speech is left to finish.
+        return (touchTarget != null && touchTarget.isAccessibilityFocused())
+            ? toFeedback(eventId, focus)
+            : toTouchFocusFeedback(eventId, focus);
       }
       case LIFT -> {
         return toFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(touchTarget));

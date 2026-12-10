@@ -65,6 +65,15 @@ class FocusFeedbackMapperTouchTest {
     assertTrue(part(Action.TOUCH_FOCUSED_NODE)!!.interruptGentle())
   }
 
+  @Test
+  fun touchDoesNotStopSpeech_leavesSpeechWhenTheItemTouchedAlreadyHasFocus() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    node.isAccessibilityFocused = true
+    val focus = part(Action.TOUCH_UNFOCUSED_NODE)!!
+    assertFalse(focus.interruptGentle())
+    assertNotNull(focus.focus())
+  }
+
   private fun part(action: Action): Feedback.Part? {
     val variables =
       Mappers.Variables(
