@@ -184,6 +184,10 @@ Apps and web pages put characters that show nothing inside words, such as a soft
 
 With **Audio ducking** on, TalkBack lets music return to full volume the moment an item has been read, and lowers it again for the next one, so the music pumps up and down as you move through a list or type. Backtalk keeps the music lowered for half a second after speech ends, and only then lets it back up.
 
+### An item read once while your finger rests on it
+
+Some apps report a touch on the same item several times while your finger stays on it. TalkBack treated each report as a move onto a new item, so it stopped reading the item and started it again. Backtalk ignores the repeats and reads the item once.
+
 ### Resume speech where you paused it
 
 With speech engines that don't report word positions, such as RHVoice and Gryphon, TalkBack started the text over when you resumed speech. Backtalk learns how fast your engine speaks from the items that it finishes, works out how far the engine got when you paused, and resumes from the start of that sentence or phrase. It can repeat a few words, but it never skips any. Engines that report word positions still resume from the word, and with [low-latency audio](#low-latency-audio) on, speech resumes mid-word.

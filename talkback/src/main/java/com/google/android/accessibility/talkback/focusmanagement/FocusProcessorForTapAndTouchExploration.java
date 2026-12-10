@@ -35,6 +35,7 @@ import android.os.SystemClock;
 import android.view.ViewConfiguration;
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
 import com.google.android.accessibility.talkback.ActorState;
@@ -270,6 +271,10 @@ public class FocusProcessorForTapAndTouchExploration {
    */
   private boolean handleHoverEnterNode(
       @Nullable AccessibilityNodeInfoCompat touchedFocusableNode, EventId eventId) {
+    if (isSameItemTouchedAgain(touchedFocusableNode)) {
+      // Nothing changed for the user, so the item's speech and its timers carry on.
+      return true;
+    }
     postDelayHandler.cancelLongPress();
     postDelayHandler.cancelRefocusTimeout();
     if (touchedFocusableNode != null && !touchedFocusableNode.isAccessibilityFocused()) {
@@ -298,6 +303,29 @@ public class FocusProcessorForTapAndTouchExploration {
       postDelayHandler.longPressAfterTimeout(scriptLongPressMs);
     }
     return result;
+  }
+
+  /**
+   * Some apps report a touch on one item more than once while the finger rests on it. Until the
+   * app's own focus event arrives, the later reports carry a copy of the item that still says it
+   * has no focus, so they looked like a move onto a new item, which stops speech and focuses and
+   * reads the item again from the start.
+   *
+   * <p>This is such a report when the item is the one this touch last entered and, asked again,
+   * the app says it has focus.
+   */
+  private boolean isSameItemTouchedAgain(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null
+        && hasHoveredEnterNode
+        && !node.isAccessibilityFocused()
+        && node.equals(lastFocusableNodeBeingTouched)
+        && isFocusedInApp(node);
+  }
+
+  /** Asks the app again whether {@code node} has accessibility focus. */
+  @VisibleForTesting
+  protected boolean isFocusedInApp(AccessibilityNodeInfoCompat node) {
+    return node.refresh() && node.isAccessibilityFocused();
   }
 
   /**
