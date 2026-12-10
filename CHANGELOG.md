@@ -15,7 +15,8 @@ When you make a change that users will notice, add a line for it to the top sect
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.
 - Check for update on a script's page looks in your script sources for a newer version of that script.
 - Scripts: a rule can put an item's buttons in its Actions menu with buttonActions, without code.
-- Scripts: a computer can read the screen as Backtalk sees it over adb, for writing scripts. See the scripting guide.
+- Scripts: a script can ask to keep running while the screen is off, for example to act on a call as it starts to ring.
+- Scripts: a computer can read the screen as Backtalk sees it, load a script and read its log over adb, for writing scripts. See the scripting guide.
 
 ## 0.1.0
 

@@ -71,6 +71,11 @@ class ScriptStore private constructor(private val context: Context) {
 
   @Synchronized fun anyEnabled(): Boolean = scripts.any { it.enabled }
 
+  /** Whether a script that is on is allowed to keep running while the screen is off. */
+  @Synchronized
+  fun anyRunsWithScreenOff(): Boolean =
+    scripts.any { it.enabled && it.has(ScriptPermission.SCREEN_OFF) }
+
   /** Turns every script off without changing which ones are switched on. */
   var allOff: Boolean
     get() = index.getBoolean(KEY_ALL_OFF, false)

@@ -28,12 +28,15 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.focusmanagement.TraversalTreeCache
 import com.google.android.libraries.accessibility.utils.log.LogUtils
+import java.io.File
+import java.io.IOException
 
 /**
  * Runs the script engine only while there is something for it to do. The native library, the
  * script thread and the work on every window change cost nothing for people who use no scripts,
  * and scripts do not run, keep timers or use the network while the screen is off or Backtalk is
- * paused.
+ * paused. A script that is allowed to keep running while the screen is off is the exception: the
+ * engine stays for it, with every other script unloaded.
  */
 class LazyScriptHost(
   private val service: AccessibilityService,
@@ -53,11 +56,15 @@ class LazyScriptHost(
     object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {
         screenOn = intent.action != Intent.ACTION_SCREEN_OFF
+        activation.screenOn = screenOn
         update()
+        // The engine stayed on, so its scripts have to be told which of them still run.
+        manager?.onScreenChanged()
       }
     }
 
   init {
+    activation.screenOn = screenOn
     store.addListener(this)
     val screenChanges =
       IntentFilter().apply {
@@ -87,6 +94,28 @@ class LazyScriptHost(
     return !store.allOff
   }
 
+  override fun loadForDevelopment(fileName: String): String {
+    val folder = service.getExternalFilesDir(null) ?: return "Shared storage isn't available."
+    val file = File(folder, File(fileName).name)
+    if (!file.isFile) return "No file ${file.path}. Push the script there first."
+    return try {
+      val pkg = ScriptPackage.read(file.readBytes())
+      val manifest = pkg.manifest
+      store.install(pkg, manifest.permissions)
+      store.setEnabled(manifest.id, true)
+      val left = manifest.unsupported.takeIf { it.isNotEmpty() }?.let { ", left out: $it" }.orEmpty()
+      "Installed ${manifest.id} ${manifest.version} with ${manifest.rules.size} rules$left."
+    } catch (e: ManifestException) {
+      "Not installed. ${e.message}"
+    } catch (e: IOException) {
+      "Not installed. ${e.message}"
+    }
+  }
+
+  override fun logForDevelopment(id: String): String =
+    ScriptLog.entries(id).take(MAX_LOG_LINES).joinToString("\n") { "${it.level} ${it.message}" }
+      .ifEmpty { "The log of $id is empty." }
+
   override fun shutdown() {
     closed = true
     store.removeListener(this)
@@ -96,7 +125,11 @@ class LazyScriptHost(
 
   private fun update() {
     val wanted =
-      !closed && !paused && screenOn && !unavailable && !store.allOff && store.anyEnabled()
+      !closed &&
+        !paused &&
+        !unavailable &&
+        !store.allOff &&
+        if (screenOn) store.anyEnabled() else store.anyRunsWithScreenOff()
     val running = manager
     if (wanted && running == null) {
       start()
@@ -174,5 +207,6 @@ class LazyScriptHost(
 
   private companion object {
     const val TAG = "LazyScriptHost"
+    const val MAX_LOG_LINES = 100
   }
 }

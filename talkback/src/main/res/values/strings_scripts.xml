@@ -110,6 +110,8 @@
     <string name="script_permission_events">See all activity in every app, including typing</string>
     <!-- What the dialogs permission lets a script do. [CHAR LIMIT=NONE] -->
     <string name="script_permission_dialogs">Show dialogs over any app</string>
+    <!-- A permission a script can ask for: staying loaded while the screen is off, when scripts otherwise stop to save battery. Shown in the list of what a script can do. [CHAR LIMIT=NONE] -->
+    <string name="script_permission_screen_off">Keep running while the screen is off</string>
     <!-- Title of a dialog a script shows, so that it is clear the dialog is the script's and not the app's or the system's. [CHAR LIMIT=NONE] -->
     <string name="script_dialog_title"><xliff:g id="script">%1$s</xliff:g>: <xliff:g id="title">%2$s</xliff:g></string>
 

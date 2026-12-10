@@ -115,6 +115,7 @@ A script can only use what its manifest asks for. The user sees the list before 
 | `notifications` | The `onNotification` hook. |
 | `events` | The `onEvent` hook, which sees every accessibility event in every app. |
 | `dialogs` | `backtalk.ui`. |
+| `screenOff` | Staying loaded while the screen is off. Without it, a script is unloaded when the screen turns off and loaded again when it turns on, so it misses what happens in between, such as a call that starts to ring. It mostly suits scripts for all apps, since the lock screen is in front while the screen is off. Timers don't wake the phone: they wait while it sleeps. An older build refuses a script that asks for this, so set `minBuild`. Needs build 554. |
 
 Backtalk marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events` and `dialogs` as ones to allow only for trusted scripts.
 
@@ -165,7 +166,17 @@ To find an item's id, class and role, assign **Inspect focused item** to a gestu
 adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService screen-tree > tree.json
 ```
 
-Unlike `uiautomator dump`, this doesn't turn Backtalk off while it runs, and it shows the items as Backtalk sees them.
+Unlike `uiautomator dump`, this doesn't turn Backtalk off while it runs, and it shows the items as Backtalk sees them. Each item lists the `rules` that apply to it, has `hidden: true` if a rule hides it, and lists what scripts add to its Actions menu as `scriptActions`.
+
+To try a script from the computer, push it to Backtalk's folder on the phone and load it. This installs the script and turns it on with every permission it asks for, without asking on the phone, so it's for scripts you're writing. Needs build 554.
+
+```
+adb push my-script.js /sdcard/Android/data/fyi.quin.backtalk/files/
+adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService script-load my-script.js
+adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService script-log my-script-id
+```
+
+`script-load` prints what it installed, or why it couldn't. `script-log` prints the script's log, newest first.
 
 ### Actions in rules
 

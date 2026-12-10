@@ -81,7 +81,7 @@ object ItemInspector {
   @JvmStatic
   fun screenTreeJson(context: Context): String? =
     try {
-      screenTree(context, null)?.first?.toString(1)
+      screenTree(context, null, scriptActions = true)?.first?.toString(1)
     } catch (e: RuntimeException) {
       null
     }
@@ -94,9 +94,14 @@ object ItemInspector {
   }
 
   /** Returns the tree of the window that holds [node], or of the window in front, and its size. */
+  /**
+   * [scriptActions] also lists what scripts add to each item's Actions menu. That asks every
+   * script about every item that can take focus, so it is for the dump over adb only.
+   */
   private fun screenTree(
     context: Context,
     node: AccessibilityNodeInfoCompat?,
+    scriptActions: Boolean = false,
   ): Pair<JSONObject, Int>? {
     val activeRoot = (context as? AccessibilityService)?.rootInActiveWindow
     val root =
@@ -119,6 +124,11 @@ object ItemInspector {
         putList("flags", FLAGS.filter { (_, test) -> test(item) }.map { it.first })
         putList("actions", item.actionList.mapNotNull { it.label?.toString() })
         putList("rules", Scripts.rule(item)?.sources.orEmpty())
+        val hidden = Scripts.isHidden(item)
+        if (hidden) put("hidden", true)
+        if (scriptActions && !hidden && (item.isClickable || item.isFocusable)) {
+          putList("scriptActions", Scripts.itemActions(item).map { it.title })
+        }
         if (depth < MAX_DEPTH) {
           val children = item.children().asSequence().takeWhile { count < MAX_ITEMS }
           putList("children", children.map { describe(it, depth + 1) }.toList())

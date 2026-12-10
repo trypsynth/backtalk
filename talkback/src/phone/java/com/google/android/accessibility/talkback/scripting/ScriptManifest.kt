@@ -32,7 +32,9 @@ enum class ScriptPermission(val key: String, val sensitive: Boolean, @StringRes 
   SYSTEM("system", true, R.string.script_permission_system),
   NOTIFICATIONS("notifications", true, R.string.script_permission_notifications),
   EVENTS("events", true, R.string.script_permission_events),
-  DIALOGS("dialogs", true, R.string.script_permission_dialogs);
+  DIALOGS("dialogs", true, R.string.script_permission_dialogs),
+  /** Keeps the script loaded while the screen is off, when scripts otherwise stop. */
+  SCREEN_OFF("screenOff", false, R.string.script_permission_screen_off);
 
   companion object {
     fun fromKey(key: String): ScriptPermission? = entries.firstOrNull { it.key == key }

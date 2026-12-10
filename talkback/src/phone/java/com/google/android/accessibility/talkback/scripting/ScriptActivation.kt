@@ -104,8 +104,12 @@ class ScriptActivation(private val service: AccessibilityService) {
   var inBacktalk = false
     private set
 
+  /** Whether the screen is on. While it is off, only scripts allowed to keep running are wanted. */
+  @Volatile var screenOn = true
+
   fun wants(script: InstalledScript): Boolean =
     script.enabled &&
+      (screenOn || script.has(ScriptPermission.SCREEN_OFF)) &&
       (script.manifest.isGlobal ||
         script.manifest.apps.any {
           it.packageName != ownPackage &&

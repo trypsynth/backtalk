@@ -70,6 +70,16 @@ interface ScriptHost {
    */
   fun toggleAll(): Boolean?
 
+  /**
+   * Installs and turns on the script in [fileName], a file in Backtalk's own folder on shared
+   * storage, with every permission it asks for and without asking the user. Only for the dump
+   * over adb, which only adb and the system can ask for. Returns what to print.
+   */
+  fun loadForDevelopment(fileName: String): String = "Scripts aren't running."
+
+  /** The newest lines of a script's log, for the dump over adb. */
+  fun logForDevelopment(id: String): String = "Scripts aren't running."
+
   fun shutdown()
 }
 
@@ -257,6 +267,17 @@ object Scripts {
     host?.itemActions(node).orEmpty()
 
   @JvmStatic fun toggleAll(): Boolean? = host?.toggleAll()
+
+  /** Whether a script's rule hides the item, itself or through an item around it. */
+  fun isHidden(node: AccessibilityNodeInfoCompat): Boolean = host?.isHidden(node) == true
+
+  @JvmStatic
+  fun loadForDevelopment(fileName: String): String =
+    host?.loadForDevelopment(fileName) ?: "Scripts don't run on this device."
+
+  @JvmStatic
+  fun logForDevelopment(id: String): String =
+    host?.logForDevelopment(id) ?: "Scripts don't run on this device."
 
   private fun group(node: AccessibilityNodeInfoCompat): NodeRule? =
     rule(node, RuleAspect.GROUP)?.takeIf { it.group }

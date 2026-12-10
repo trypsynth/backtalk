@@ -327,6 +327,9 @@ class ScriptManager(
 
   override fun onScriptsChanged() = evaluate()
 
+  /** Unloads or loads the scripts that only run while the screen is on. */
+  fun onScreenChanged() = evaluate()
+
   override fun onSettingChanged(id: String, key: String) = onScriptThread {
     loaded[id]?.let {
       val value = parseJson(store.settingJson(it.script, key))

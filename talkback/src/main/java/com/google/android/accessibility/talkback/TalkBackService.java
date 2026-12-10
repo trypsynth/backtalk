@@ -4941,6 +4941,8 @@ public class TalkBackService extends AccessibilityServiceCompat
   }
 
   private static final String DUMP_ARG_SCREEN_TREE = "screen-tree";
+  private static final String DUMP_ARG_SCRIPT_LOAD = "script-load";
+  private static final String DUMP_ARG_SCRIPT_LOG = "script-log";
 
   @Override
   protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
@@ -4950,6 +4952,17 @@ public class TalkBackService extends AccessibilityServiceCompat
     if (args != null && Arrays.asList(args).contains(DUMP_ARG_SCREEN_TREE)) {
       String tree = ItemInspector.screenTreeJson(this);
       writer.println(tree != null ? tree : "{}");
+      return;
+    }
+    // "script-load <file>" installs a script that was pushed to Backtalk's folder on shared
+    // storage, and "script-log <id>" prints a script's log, so that a script can be tried from a
+    // computer.
+    if (args != null && args.length == 2 && DUMP_ARG_SCRIPT_LOAD.equals(args[0])) {
+      writer.println(Scripts.loadForDevelopment(args[1]));
+      return;
+    }
+    if (args != null && args.length == 2 && DUMP_ARG_SCRIPT_LOG.equals(args[0])) {
+      writer.println(Scripts.logForDevelopment(args[1]));
       return;
     }
     super.dump(fd, writer, args);
