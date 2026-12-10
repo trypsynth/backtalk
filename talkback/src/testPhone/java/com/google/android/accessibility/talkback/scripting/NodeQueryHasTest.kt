@@ -67,6 +67,15 @@ class NodeQueryHasTest {
   }
 
   @Test
+  fun textStartsWith_matchesTheStartOnly() {
+    val channel = node("Button", description = "Go to channel Asteria")
+    val video = node("Button", description = "A video - Go to channel Asteria - play video")
+    val query = NodeQuery.of(JSONObject("""{"className":"Button","textStartsWith":"go to channel"}"""))
+    assertTrue(query.matches(AccessibilityNodeInfoCompat.wrap(channel)))
+    assertFalse(query.matches(AccessibilityNodeInfoCompat.wrap(video)))
+  }
+
+  @Test
   fun has_cannotNest() {
     val query =
       NodeQuery.of(JSONObject("""{"has":{"has":{"text":"x"},"inside":{"text":"y"},"text":"z"}}"""))

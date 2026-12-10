@@ -191,6 +191,7 @@ A query finds items. It's an id as text, or an object with any of these; an item
 | `id` | The view id, short or full. |
 | `text` | The item's text, exactly. |
 | `textContains` | Part of the item's text or content description, ignoring case. |
+| `textStartsWith` | The start of the item's text or content description, ignoring case. Use it when a longer label elsewhere holds the same words: `{ className: 'Button', textStartsWith: 'Go to channel' }` matches a "Go to channel Asteria" button, and not a video whose label says "Go to channel Asteria" partway through. Needs build 546. |
 | `contentDescription` | The content description, exactly. |
 | `className` | The end of the class name, so `'Button'` matches `android.widget.Button`. |
 | `role` | The role the app gave the item. |
