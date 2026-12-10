@@ -838,6 +838,8 @@ Backtalk installs as `fyi.quin.backtalk`, so it installs next to Google's TalkBa
 
 Backtalk checks GitHub for new stable releases and installs them when you tap its notification. If an update can't be downloaded or installed, Backtalk says why: the download failed, the device blocked the install, there isn't enough storage, or the installed copy wasn't built by GitHub. To get each change as soon as it's made instead, turn on **Development builds** in Backtalk settings. For more information, see [Updates](README.md#updates).
 
+When Backtalk offers a stable release, it lists what changed in every stable release since the build you have, as written for users in [CHANGELOG.md](CHANGELOG.md). **What's new** in Backtalk settings shows the notes for the version you have. A development build lists the code changes since yours.
+
 ## Android TV
 
 ### Settings on the TV home screen

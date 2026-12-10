@@ -12,6 +12,10 @@
     <string name="title_pref_development_builds">Development builds</string>
     <!-- Summary of the development builds switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_development_builds">Update to each change as soon as it\'s made, before it\'s in a stable release</string>
+    <!-- Title of the setting that shows what changed in the version of Backtalk that is installed. [CHAR LIMIT=40] -->
+    <string name="title_pref_whats_new">What\'s new</string>
+    <!-- Title of the dialog that lists what changed in a version of Backtalk. [CHAR LIMIT=NONE] -->
+    <string name="whats_new_dialog_title">What\'s new in Backtalk <xliff:g id="version" example="0.2.0">%1$s</xliff:g></string>
 
     <!-- Title of the notification that says a new build is available. [CHAR LIMIT=NONE] -->
     <string name="update_notification_title">Backtalk update available</string>

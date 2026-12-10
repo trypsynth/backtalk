@@ -1,0 +1,20 @@
+# What's new in Backtalk
+
+The notes for each stable release, newest first. Backtalk shows them when it offers an update, and in **What's new** in its settings.
+
+When you make a change that users will notice, add a line for it to the top section, which is the next release. Write it for someone who uses Backtalk and doesn't read code: say what they can now do, or what no longer goes wrong. Each note is one line that starts with `- `, and Backtalk shows it as plain text, so leave out Markdown. A section's heading is `## ` and the version.
+
+## 0.2.0
+
+- Speak numbers as digits, in Verbosity, reads numbers one digit at a time, which helps with codes and account numbers.
+- A gesture can do something else in one app. Choose Set gestures for the app in the Backtalk menu while you're in it, or see Gestures for apps in settings.
+- Actions that some apps offer for an item were missing from the Actions menu and the Actions reading control. They're there now.
+- Opening an app by saying its name in voice commands is always available, and its switch is gone.
+- When an update can't be downloaded or installed, Backtalk says why.
+- Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
+- Scripts: a query can match the start of an item's text with textStartsWith, and leave items out with not.
+- Scripts: a computer can read the screen as Backtalk sees it over adb, for writing scripts. See the scripting guide.
+
+## 0.1.0
+
+- The first stable release. Backtalk updates to stable releases unless you turn on Development builds in its settings.

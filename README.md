@@ -107,7 +107,7 @@ Backtalk has two kinds of build. Stable releases are on the [stable release](htt
 
 Backtalk updates to stable releases. To get each change as soon as it's made, turn on **Development builds** in Backtalk settings. Development builds are less tested, and can change from day to day. If you turn the setting off again, Backtalk stays on the build it has until a newer stable release is made.
 
-To check now, go to **Check for updates** in Backtalk settings. To stop the daily checks, turn off **Automatically check for updates**.
+To check now, go to **Check for updates** in Backtalk settings. **What's new** below it lists what changed in the version you have, from [CHANGELOG.md](CHANGELOG.md). To stop the daily checks, turn off **Automatically check for updates**.
 
 Android only installs an update that is signed with the same key as the installed app. If you build Backtalk yourself, your build is signed with your own debug key, so it cannot be updated by the builds from GitHub. To use them, uninstall your build first.
 

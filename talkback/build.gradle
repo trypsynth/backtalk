@@ -45,9 +45,19 @@ android {
         // without Google Play services. See the app's build.gradle.
         buildConfigField("boolean", "BUNDLED_OCR", String.valueOf(project.hasProperty('bundledOcr')))
     }
+    // CHANGELOG.md, for What's new in settings.
+    sourceSets.main.assets.srcDir("${layout.buildDirectory.get().asFile}/generated/changelog")
     // Robolectric tests read the module's strings.
     testOptions.unitTests.includeAndroidResources = true
     buildFeatures {
         aidl = true
     }
 }
+
+// Puts the repository's CHANGELOG.md in the app as the asset changelog.md.
+def copyChangelog = tasks.register('copyChangelog', Copy) {
+    from rootProject.file('CHANGELOG.md')
+    into layout.buildDirectory.dir('generated/changelog')
+    rename { 'changelog.md' }
+}
+tasks.named('preBuild') { dependsOn copyChangelog }

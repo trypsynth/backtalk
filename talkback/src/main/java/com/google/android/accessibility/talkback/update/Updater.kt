@@ -134,6 +134,29 @@ object Updater {
       fragment.activity?.let { checkManually(it) }
       true
     }
+    setUpWhatsNew(fragment)
+  }
+
+  /** Sets up "What's new", which shows the notes that came with this build. */
+  private fun setUpWhatsNew(fragment: PreferenceFragmentCompat) {
+    val preference =
+      fragment.findPreference<Preference>(fragment.getString(R.string.pref_whats_new_key)) ?: return
+    val notes = Changelog.current(fragment.requireContext())
+    if (notes == null) {
+      preference.isVisible = false
+      return
+    }
+    preference.setOnPreferenceClickListener {
+      val activity = fragment.activity ?: return@setOnPreferenceClickListener true
+      A11yAlertDialogWrapper.materialDialogBuilder(activity)
+        .setTitle(activity.getString(R.string.whats_new_dialog_title, notes.version))
+        .setMessage(notes.notes.joinToString("\n"))
+        .setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+        .setCancelable(true)
+        .create()
+        .show()
+      true
+    }
   }
 
   private fun isAutomaticCheckEnabled(context: Context): Boolean =

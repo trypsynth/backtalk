@@ -27,6 +27,7 @@
     <string name="pref_app_info_key" translatable="false">pref_app_info</string>
     <string name="pref_auto_update_check_key" translatable="false">pref_auto_update_check</string>
     <string name="pref_development_builds_key" translatable="false">pref_development_builds</string>
+    <string name="pref_whats_new_key" translatable="false">pref_whats_new_key</string>
     <string name="pref_show_exit_watermark_key">pref_show_exit_watermark</string>
     <string name="pref_notification_list_key">pref_notification_list</string>
     <string name="pref_notification_parts_key">pref_notification_parts</string>

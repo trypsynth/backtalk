@@ -22,6 +22,7 @@ New features that TalkBack has never had are rarely taken, especially ones that 
 *   Say why. Describe the problem you're fixing and how you found it, such as an issue, a log, or a device and app where it happens, and say how you tested the change.
 *   Test on a device. Unit tests and lint aren't enough for a screen reader. Say which phone or watch, Android version and speech engine you tried it on, and what you did. If you couldn't try something, say so.
 *   Measure speed changes. If a change makes something faster, time it on master and on your branch, on a device, and give both numbers. Changes that should be faster but weren't measured aren't taken.
+*   Add a line to the changelog. If users will notice the change, add a line for it to the top section of [CHANGELOG.md](CHANGELOG.md), written for someone who uses Backtalk and doesn't read code. Backtalk shows those lines when it offers a stable release.
 *   Answer review. If you're asked for changes, make them or explain why not. Pull requests that go two weeks without an answer to review are closed.
 *   Agree on big changes first. For a new feature, or a change to how navigation, gestures or speech work, open an issue and wait until the approach is agreed there before you write it. An issue opened at the same time as the pull request doesn't count. Pull requests for features that weren't agreed may be closed without review.
 

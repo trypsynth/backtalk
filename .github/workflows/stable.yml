@@ -2,7 +2,8 @@ name: Stable release
 
 # Promotes the current development build to the rolling "stable" release, which the in-app updater
 # checks unless the user turned on Development builds. Run it by hand from the Actions tab once the
-# development build has been in use for a while without problems. It publishes the same APKs that
+# development build has been in use for a while without problems, and CHANGELOG.md in that build
+# has notes for the version. It publishes the same APKs that
 # are on the "dev" pre-release, without building them again, so stable users get exactly the build
 # that development users have tried.
 on:
@@ -62,11 +63,24 @@ jobs:
               exit 1
             fi
           done
-          # The same format as the development build's notes, which the updater reads: the first
-          # line is "build: <commit count>", and each later line is "- <short hash> <subject>",
-          # newest first. It lists enough commits to reach the previous stable release, so that
-          # the updater shows everything that changed since then. The updater ignores any other
-          # lines, so the notes can be edited on GitHub afterwards.
+          # What a person wrote for this version in CHANGELOG.md, as it is in the promoted commit.
+          # Each note is a line that starts with "- " under the heading "## <version>".
+          notes_of() {
+            git show "$hash:CHANGELOG.md" | awk -v version="$1" '
+              /^## / { on = ($2 == version); next }
+              on && /^- / { print "* " substr($0, 3) }'
+          }
+          if [ -z "$(notes_of "$VERSION")" ]; then
+            echo "CHANGELOG.md in build $count has no notes under \"## $VERSION\". Add them, wait for that development build, and run this again." >&2
+            exit 1
+          fi
+          # The first line is "build: <commit count>", which the updater needs. Then come this
+          # version's notes and those of up to nine releases before it, each under a heading that
+          # names its build, so the updater shows a user every release since the one they have.
+          # Notes start with "* " there, because builds from before the notes existed take every
+          # line that starts with "- " for a commit. For those builds the commits follow, in the
+          # same format as the development build's notes: "- <short hash> <subject>", newest
+          # first, and enough of them to reach the previous stable release.
           commits=50
           if previous=$(git rev-parse --verify --quiet 'refs/tags/stable^{commit}'); then
             since=$(git rev-list --count "$previous..$hash")
@@ -81,9 +95,31 @@ jobs:
           {
             echo "build: $count"
             echo
+            git show "$hash:CHANGELOG.md" | awk '/^## / { print $2 }' | head -n 10 | while IFS= read -r version; do
+              if [ "$version" = "$VERSION" ]; then
+                build=$count
+              elif released=$(git rev-parse --verify --quiet "refs/tags/v$version^{commit}"); then
+                released_offset=$(git show "$released:version.gradle" | awk '/^def buildNumberOffset = /{print $4}')
+                build=$(( $(git rev-list --count "$released") + released_offset ))
+              else
+                # A version that was never released, so no one has it.
+                continue
+              fi
+              notes=$(notes_of "$version")
+              if [ -n "$notes" ]; then
+                echo "## $version (build $build)"
+                echo
+                echo "$notes"
+                echo
+              fi
+            done
+            echo "<details><summary>All changes to the code</summary>"
+            echo
             git log -n "$commits" --format='%H %s' "$hash" | while IFS= read -r line; do
               echo "- ${line:0:7} ${line:41}"
             done
+            echo
+            echo "</details>"
           } > release-notes.md
           title="Backtalk $VERSION (build $count)"
           tag=stable

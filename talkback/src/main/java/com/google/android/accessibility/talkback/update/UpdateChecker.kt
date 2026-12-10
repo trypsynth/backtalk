@@ -38,7 +38,10 @@ data class UpdateInfo(
   val build: Int,
   /** Where to download the APK. */
   val downloadUrl: String,
-  /** The subjects of the commits that are newer than the running build, newest first. */
+  /**
+   * What changed since the running build, newest first: the notes of the stable releases that are
+   * newer than it, or the subjects of the newer commits when the release has no such notes.
+   */
   val changes: List<String>,
   /** True if the build is Backtalk under its new app ID, which installs as a new app. */
   val move: Boolean = false,
@@ -58,6 +61,9 @@ data class UpdateInfo(
  * CI writes the release notes as a line "build: <commit count>", then one line per commit as "-
  * <7-character hash> <subject>", newest first. A release is newer only when its commit count is
  * higher, so a local build of a newer commit is never offered an older build.
+ *
+ * A stable release also has the notes a person wrote for it and for the releases before it, as
+ * [Changelog] describes. Those are shown in place of the commits.
  */
 object UpdateChecker {
   private const val TAG = "UpdateChecker"
@@ -214,6 +220,14 @@ object UpdateChecker {
         .firstOrNull { it.optString("name") == apkName }
         ?.getString("browser_download_url")
         ?: throw JSONException("The release has no $apkName")
+
+    val notes =
+      Changelog.ofRelease(release.optString("body"))
+        .filter { (it.build ?: 0) > currentBuild }
+        .flatMap { it.notes }
+    if (notes.isNotEmpty()) {
+      return UpdateInfo(build, downloadUrl, notes)
+    }
 
     val commits = lines.filter { it.startsWith("- ") }.map { it.removePrefix("- ") }
     val shortHash = currentHash.take(SHORT_HASH_LENGTH)
