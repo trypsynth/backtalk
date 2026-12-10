@@ -365,8 +365,6 @@ Ukubambezeleka okungaphansi kwemizuzwana engu-0.3 kuzoshintsha ukuthepha kabili 
   <string name="title_pref_talkback_gesture_detection">Singatha ukunyakazisa umzimba ku-TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Vala i-TalkBack off bese uphinde uyivule ukuze usebenzise isethingi.</string>
   <string name="title_pref_auto_image_captioning">Izincazelo ezizenzekelayo</string>
-  <string name="title_pref_gemini_settings">Amasethingi e-Gemini</string>
-  <string name="title_pref_gemini_enabled">Umyalo Wezwi we-Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Thola izincazelo zesithombe se-AI eziningiliziwe uma ukhetha okuthi \“Chaza isithombe\” kumenyu yeTalkBack.\n\nUngathola nezincazelo ezizenzakalelayo uma ugxila esithombeni noma isithonjana. Izincazelo ezizenzakalelayo zisebenza ngaphandle koxhumano lwe-inthanethi.</string>
   <string name="title_pref_icon_detection">Izincazelo zesithonjana ezizenzekelayo</string>
   <string name="title_pref_image_description">Izincazelo zomfanekiso ezizenzekelayo</string>
@@ -406,9 +404,6 @@ Ukubambezeleka okungaphansi kwemizuzwana engu-0.3 kuzoshintsha ukuthepha kabili 
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Izithonjana ezingenalebula kuphela</string>
   <string name="title_pref_disable_auto_icon_detection">Ungazichazi izithonjana</string>
   <string name="dialog_message_on_device_ai_model_download">Uzozwa incazelo emfushane uma ugxila esithombeni kuma-app asekelwayo.\n\nIzithombe zicutshungulwa kudivayisi yakho futhi azithunyelwa kuGoogle.\n\nI-AI Ekhiqizayo iyahlolwa, ngakho izowenza amaphutha. Uma uqhubeka, wamukela %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Kuvuliwe</string>
-  <string name="title_pref_disable_gemini_support">Kuvaliwe</string>
-  <string name="summary_pref_gemini_support_enabled">I-Gemini inikwe amandla</string>
   <string name="summary_pref_gemini_support_disabled">I-Gemini ikhutshaziwe</string>
   <string name="screen_dimmed">Isikrini sifihliwe</string>
   <string name="screen_brightness_restored">Ibonisa isikrini</string>
@@ -1360,8 +1355,6 @@ Ungawasebenzisi ama-markdown empendulweni yakho.</string>
   <string name="delete_icon_description_hint">Izincazelo zezithonjana ezizenzekelayo zisuliwe</string>
   <string name="delete_image_description_hint">Izincazelo zezithombe ezizenzekelayo zisuliwe</string>
   <string name="delete_all_image_captioning_hint">Izincazelo zesithombe nezithonjana ezizenzekelayo zisuliwe</string>
-  <string name="gemini_enable_dialog_title">Sebenzisa i-Gemini ku-TalkBack</string>
-  <string name="gemini_disable_dialog_message">Ukuqonda isikrini nge-Gemini</string>
   <string name="disable_gemini_dialog_subtext">Vula ukunika amandla ukuqonda isikrini nge-Gemini</string>
   <string name="ai_services_update_dialog_title">Buyekeza i-app ye-%1$s ukuchaza izithombe</string>
   <string name="ai_services_update_dialog_message">Ukuze uzwe izincazelo zesithombe, thola uhlobo lwakamuva lwe-%1$s kuGoogle Play.\n\nUma ukudawuniloda kuqedile, buyela kumasethingi eTalkBack futhi uvule izincazelo zesithombe ezizenzekelayo futhi.</string>

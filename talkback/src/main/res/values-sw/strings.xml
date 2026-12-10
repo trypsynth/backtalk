@@ -365,8 +365,6 @@ Muda wa kusubiri wa chini ya sekunde 0.3 utabadilisha kitendo cha kugusa mara mb
   <string name="title_pref_talkback_gesture_detection">Shughulikia ishara katika TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Zima kisha uwashe tena TalkBack ili kuweka mipangilio.</string>
   <string name="title_pref_auto_image_captioning">Maelezo ya kiotomatiki</string>
-  <string name="title_pref_gemini_settings">Mipangilio ya Gemini</string>
-  <string name="title_pref_gemini_enabled">Amri ya Sauti ya Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Pata maelezo ya kina ya picha ya AI unapochagua \“Fafanua picha\” kwenye menyu ya TalkBack.\n\nUnaweza pia kupata maelezo ya kiotomatiki ukiangazia picha au aikoni. Kipengele cha maelezo ya kiotomatiki hufanya kazi bila muunganisho wa intaneti.</string>
   <string name="title_pref_icon_detection">Maelezo ya aikoni yanayowekwa kiotomatiki</string>
   <string name="title_pref_image_description">Maelezo ya picha yanayowekwa kiotomatiki</string>
@@ -406,9 +404,6 @@ Muda wa kusubiri wa chini ya sekunde 0.3 utabadilisha kitendo cha kugusa mara mb
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Aikoni zisizo na lebo pekee</string>
   <string name="title_pref_disable_auto_icon_detection">Usifafanue aikoni</string>
   <string name="dialog_message_on_device_ai_model_download">Utasikia maelezo mafupi ukiangazia picha kwenye programu zinazotumika.\n\nPicha huchakatwa katika kifaa chako na hazitumwi kamwe kwa Google.\n\nAI zalishi inafanyiwa majaribio, kwa hivyo itafanya makosa. Kwa kuendelea, unakubali %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Washa</string>
-  <string name="title_pref_disable_gemini_support">Zima</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini imewashwa</string>
   <string name="summary_pref_gemini_support_disabled">Gemini imezimwa</string>
   <string name="screen_dimmed">Skrini imefichwa</string>
   <string name="screen_brightness_restored">Inaonyesha skrini</string>
@@ -1360,8 +1355,6 @@ Usitumie alama zozote maalum za muundo katika jibu lako.</string>
   <string name="delete_icon_description_hint">Imefuta maelezo ya kiotomatiki kuhusu aikoni</string>
   <string name="delete_image_description_hint">Imefuta maelezo ya kiotomatiki kuhusu picha</string>
   <string name="delete_all_image_captioning_hint">Imefuta maelezo ya kiotomatiki kuhusu picha na aikoni</string>
-  <string name="gemini_enable_dialog_title">Tumia Gemini kwenye TalkBack</string>
-  <string name="gemini_disable_dialog_message">Kuelewa yaliyo kwenye skrini ukitumia Gemini</string>
   <string name="disable_gemini_dialog_subtext">Washa kipengele cha kuelewa yaliyo kwenye skrini ukitumia Gemini</string>
   <string name="ai_services_update_dialog_title">Sasisha programu ya %1$s ili iwekee picha maelezo</string>
   <string name="ai_services_update_dialog_message">Pakua toleo jipya kabisa la %1$s kutoka kwenye Google Play ili usikilize maelezo ya picha.\n\nUkimaliza kupakua, rudi kwenye mipangilio ya TalkBack kisha uwashe tena kipengele cha kuweka maelezo ya picha kiotomatiki.</string>

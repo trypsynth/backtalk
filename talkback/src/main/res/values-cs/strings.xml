@@ -365,8 +365,6 @@ Při nastavení prodlevy kratší než 0,3 sekundy se aktivace dvojitým klepnu
   <string name="title_pref_talkback_gesture_detection">Zpracování gest v aplikaci Backtalk</string>
   <string name="toast_pref_talkback_gesture_detection">Pokud toto nastavení chcete aktivovat, vypněte a pak zapněte Backtalk.</string>
   <string name="title_pref_auto_image_captioning">Automatické popisy</string>
-  <string name="title_pref_gemini_settings">Nastavení Gemini</string>
-  <string name="title_pref_gemini_enabled">Hlasové příkazy Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Když v nabídce Backtalk vyberete možnost Popsat obrázek, získáte podrobné popisy obrázků od AI.\n\nAutomatické popisy můžete také získat, když vyberete obrázek nebo ikonu. Automatické popisy fungují bez připojení k internetu.</string>
   <string name="title_pref_icon_detection">Automatické popisy ikon</string>
   <string name="title_pref_image_description">Automatické popisy obrázků</string>
@@ -406,9 +404,6 @@ Při nastavení prodlevy kratší než 0,3 sekundy se aktivace dvojitým klepnu
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Pouze ikony bez štítků</string>
   <string name="title_pref_disable_auto_icon_detection">Ikony nepopisovat</string>
   <string name="dialog_message_on_device_ai_model_download">Když v podporovaných aplikacích vyberete obrázek, uslyšíte krátký popis.\n\nObrázky se zpracovávají v zařízení a nikdy se neodesílají do Googlu.\n\nGenerativní umělá inteligence je experimentální, takže bude dělat chyby. Pokračováním vyjadřujete souhlas s dokumentem %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Zapnuto</string>
-  <string name="title_pref_disable_gemini_support">Vypnuto</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini je aktivní</string>
   <string name="summary_pref_gemini_support_disabled">Gemini není aktivní</string>
   <string name="screen_dimmed">Obrazovka byla skryta</string>
   <string name="screen_brightness_restored">Obrazovka se zobrazuje</string>
@@ -1360,8 +1355,6 @@ V odpovědi nepoužívej žádné formátování, například Markdown.</string
   <string name="delete_icon_description_hint">Automatické popisy ikon byly smazány</string>
   <string name="delete_image_description_hint">Automatické popisy obrázků byly smazány</string>
   <string name="delete_all_image_captioning_hint">Automatické popisy obrázků a ikon byly smazány</string>
-  <string name="gemini_enable_dialog_title">Použití Gemini v aplikaci Backtalk</string>
-  <string name="gemini_disable_dialog_message">Porozumění obrazovce s Gemini</string>
   <string name="disable_gemini_dialog_subtext">Zapnutím aktivujete porozumění obrazovce s Gemini</string>
   <string name="ai_services_update_dialog_title">Pokud chcete získat popisy obrázků, aktualizujte aplikaci %1$s</string>
   <string name="ai_services_update_dialog_message">Pokud chcete získat hlasové popisy obrázků, stáhněte si z Google Play nejnovější verzi aplikace %1$s.\n\nPo dokončení stahování se vraťte do nastavení aplikace Backtalk a znovu zapněte automatické popisy obrázků.</string>

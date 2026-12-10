@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBackகில் உள்ள சைகைகளைக் கையாளுதல்</string>
   <string name="toast_pref_talkback_gesture_detection">அமைப்பை இயக்க, TalkBackகை ஆஃப் செய்துவிட்டு மீண்டும் ஆன் செய்யுங்கள்.</string>
   <string name="title_pref_auto_image_captioning">தானியங்கு விளக்கங்கள்</string>
-  <string name="title_pref_gemini_settings">Gemini அமைப்புகள்</string>
-  <string name="title_pref_gemini_enabled">Gemini குரல் கட்டளை</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack மெனுவிலிருந்து \“படத்தை விளக்கு\” என்பதைத் தேர்ந்தெடுப்பதன் மூலம் விரிவான AI பட விளக்கங்களைப் பெறலாம்.\n\nபடத்தின் மீதோ ஐகானின் மீதோ மையப்படுத்துவதன் மூலம் தானியங்கு விளக்கங்களையும் பெறலாம். தானியங்கு விளக்கங்கள் இணைய இணைப்பு இல்லாமலே வேலை செய்யும்.</string>
   <string name="title_pref_icon_detection">ஐகானுக்கான தானியங்கு விளக்கங்கள்</string>
   <string name="title_pref_image_description">படத்திற்கான தானியங்கு விளக்கங்கள்</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">லேபிளிடப்படாத ஐகான்களுக்கு மட்டும்</string>
   <string name="title_pref_disable_auto_icon_detection">ஐகான்களை விவரிக்க வேண்டாம்</string>
   <string name="dialog_message_on_device_ai_model_download">ஆதரிக்கப்படும் ஆப்ஸில் ஒரு படத்தை நீங்கள் மையப்படுத்தும்போது அதுகுறித்த சிறிய விளக்கத்தைக் கேட்பீர்கள்.\n\nபடங்கள் உங்கள் சாதனத்திலேயே செயலாக்கப்படும், அவை Googleளுக்கு அனுப்பப்படாது.\n\nஜெனரேட்டிவ் AI பரிசோதனையில் உள்ளதால் அதன் முடிவுகளில் பிழைகள் இருக்கலாம். தொடர்வதன் மூலம், %1$s ஐ ஏற்கிறீர்கள்.</string>
-  <string name="title_pref_enable_gemini_support">இயக்கப்பட்டுள்ளது</string>
-  <string name="title_pref_disable_gemini_support">முடக்கப்பட்டுள்ளது</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini இயக்கப்பட்டுள்ளது</string>
   <string name="summary_pref_gemini_support_disabled">Gemini முடக்கப்பட்டுள்ளது</string>
   <string name="screen_dimmed">திரையை மங்கலாக்கு</string>
   <string name="screen_brightness_restored">திரையைப் பிரகாசமாக்கு</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">தானியங்கு ஐகான் விளக்கங்கள் நீக்கப்பட்டன</string>
   <string name="delete_image_description_hint">தானியங்கு பட விளக்கங்கள் நீக்கப்பட்டன</string>
   <string name="delete_all_image_captioning_hint">தானியங்கு படம் &amp; ஐகான் விளக்கங்கள் நீக்கப்பட்டன</string>
-  <string name="gemini_enable_dialog_title">TalkBackகில் Geminiயைப் பயன்படுத்துதல்</string>
-  <string name="gemini_disable_dialog_message">Gemini மூலம் திரையைப் புரிந்துகொள்ளுதல்</string>
   <string name="disable_gemini_dialog_subtext">Gemini மூலம் திரையைப் புரிந்துகொள்ளுதல் அம்சத்தை இயக்க ஆன் செய்யவும்</string>
   <string name="ai_services_update_dialog_title">படங்களை விவரிக்க %1$s ஆப்ஸைப் புதுப்பியுங்கள்</string>
   <string name="ai_services_update_dialog_message">பட விளக்கங்களைக் கேட்க, Google Playயில் இருந்து %1$s ஆப்ஸின் சமீபத்திய பதிப்பைப் பெறுங்கள்.\n\nபதிவிறக்கம் நிறைவடைந்ததும், TalkBack அமைப்புகளுக்குத் திரும்பச் சென்று, தானியங்குப் பட விளக்கங்களை மீண்டும் இயக்குங்கள்.</string>

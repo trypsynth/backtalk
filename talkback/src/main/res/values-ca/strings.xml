@@ -365,8 +365,6 @@ Si els retards són inferiors a 0,3 segons, el doble toc per activar es canviar�
   <string name="title_pref_talkback_gesture_detection">Gestiona els gestos a TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Desactiva i torna a activar TalkBack per activar aquesta opció de configuració.</string>
   <string name="title_pref_auto_image_captioning">Descripcions automàtiques</string>
-  <string name="title_pref_gemini_settings">Configuració de Gemini</string>
-  <string name="title_pref_gemini_enabled">Ordre de veu de Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Obtén descripcions detallades d\'imatges amb IA quan seleccionis \“Descriu la imatge\” al menú de TalkBack.\n\nTambé pots obtenir descripcions automàtiques quan posis el focus en una imatge o en una icona. Les descripcions automàtiques funcionen sense connexió a Internet.</string>
   <string name="title_pref_icon_detection">Descripcions automàtiques d\'icones</string>
   <string name="title_pref_image_description">Descripcions automàtiques d\'imatges</string>
@@ -406,9 +404,6 @@ Si els retards són inferiors a 0,3 segons, el doble toc per activar es canviar�
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Només les icones sense etiquetar</string>
   <string name="title_pref_disable_auto_icon_detection">No descriguis les icones</string>
   <string name="dialog_message_on_device_ai_model_download">Sentiràs una descripció breu quan posis el focus en una imatge a les aplicacions compatibles.\n\nLes imatges es processen al dispositiu i no s\'envien mai a Google.\n\nLa IA generativa és experimental, de manera que cometrà errors. En continuar, acceptes les %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Activat</string>
-  <string name="title_pref_disable_gemini_support">Desactivat</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini està activat</string>
   <string name="summary_pref_gemini_support_disabled">Gemini està desactivat</string>
   <string name="screen_dimmed">S\'ha amagat la pantalla</string>
   <string name="screen_brightness_restored">Es mostra la pantalla</string>
@@ -1360,8 +1355,6 @@ No utilitzis Markdown a la resposta.</string>
   <string name="delete_icon_description_hint">S\'han suprimit les descripcions automàtiques d\'icones</string>
   <string name="delete_image_description_hint">S\'han suprimit les descripcions automàtiques d\'imatges</string>
   <string name="delete_all_image_captioning_hint">S\'han suprimit les descripcions automàtiques d\'imatges i d\'icones</string>
-  <string name="gemini_enable_dialog_title">Utilitza Gemini a TalkBack</string>
-  <string name="gemini_disable_dialog_message">Identifica contingut de la pantalla amb Gemini</string>
   <string name="disable_gemini_dialog_subtext">Activa la identificació de contingut de la pantalla amb Gemini</string>
   <string name="ai_services_update_dialog_title">Actualitza l\'aplicació %1$s per descriure imatges</string>
   <string name="ai_services_update_dialog_message">Per escoltar descripcions d\'imatges, baixa la darrera versió d\'%1$s des de Google Play.\n\nUn cop s\'hagi completat la baixada, ves a la configuració de TalkBack de nou i torna a activar les descripcions automàtiques d\'imatges.</string>

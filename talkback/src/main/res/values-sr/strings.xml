@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">Управљање покретима у TalkBack-у</string>
   <string name="toast_pref_talkback_gesture_detection">Искључите, па поново укључите TalkBack да бисте активирали ово подешавање.</string>
   <string name="title_pref_auto_image_captioning">Аутоматски описи</string>
-  <string name="title_pref_gemini_settings">Gemini подешавања</string>
-  <string name="title_pref_gemini_enabled">Gemini гласовна команда</string>
   <string name="title_pref_category_automatic_description_summary">У TalkBack менију изаберите Опис слике да бисте добијали детаљне описе слика које пружа вештачка интелигенција.\n\nАутоматске описе можете да добијате и када фокусирате слику или икону. Аутоматски описи раде без интернет везе.</string>
   <string name="title_pref_icon_detection">Аутоматски описи икона</string>
   <string name="title_pref_image_description">Аутоматски описи слика</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Само неозначене иконе</string>
   <string name="title_pref_disable_auto_icon_detection">Не описуј иконе</string>
   <string name="dialog_message_on_device_ai_model_download">Чућете кратак опис када фокусирате слику у подржаним апликацијама.\n\nСлике се обрађују на вашем уређају и никада се не шаљу Google-у.\n\nГенеративна вештачка интелигенција је експериментална, па ће правити грешке. Ако наставите, прихватате: %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Укључено</string>
-  <string name="title_pref_disable_gemini_support">Искључено</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini је омогућен</string>
   <string name="summary_pref_gemini_support_disabled">Gemini је онемогућен</string>
   <string name="screen_dimmed">Екран је сакривен</string>
   <string name="screen_brightness_restored">Екран се приказује</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Аутоматски описи икона су избрисани</string>
   <string name="delete_image_description_hint">Аутоматски описи слика су избрисани</string>
   <string name="delete_all_image_captioning_hint">Аутоматски описи слика и икона су избрисани</string>
-  <string name="gemini_enable_dialog_title">Користите Gemini у TalkBack-у</string>
-  <string name="gemini_disable_dialog_message">Разумевање садржаја екрана уз Gemini</string>
   <string name="disable_gemini_dialog_subtext">Укључите да бисте омогућили разумевање садржаја екрана уз Gemini</string>
   <string name="ai_services_update_dialog_title">Ажурирајте апликацију %1$s ради описа слика</string>
   <string name="ai_services_update_dialog_message">Да бисте чули описе слика, преузмите најновију верзију апликације %1$s са Google Play-а.\n\nКада се преузимање заврши, вратите се на подешавања TalkBack-а и поново укључите аутоматске описе слика.</string>

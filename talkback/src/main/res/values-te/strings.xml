@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBackలో సంజ్ఞలను హ్యాండిల్ చేయండి</string>
   <string name="toast_pref_talkback_gesture_detection">సెట్టింగ్‌ను యాక్టివేట్ చేయడానికి TalkBackను ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి.</string>
   <string name="title_pref_auto_image_captioning">ఆటోమేటిక్ వివరణలు</string>
-  <string name="title_pref_gemini_settings">Gemini సెట్టింగ్‌లు</string>
-  <string name="title_pref_gemini_enabled">Gemini వాయిస్ కమాండ్</string>
   <string name="title_pref_category_automatic_description_summary">మీరు TalkBack మెనూ నుండి \“ఇమేజ్‌ను వివరించండి\” అనే ఆప్షన్‌ను ఎంచుకున్నప్పుడు డిటైల్డ్ AI ఇమేజ్ వివరణలను పొందండి.\n\nమీరు ఇమేజ్‌పై లేదా చిహ్నంపై ఫోకస్ చేసినప్పుడు మీరు ఆటోమేటిక్ వివరణలను కూడా పొందుతారు. ఆటోమేటిక్ వివరణలు ఇంటర్నెట్ కనెక్షన్ లేకుండా కూడా పని చేస్తాయి.</string>
   <string name="title_pref_icon_detection">ఆటోమేటిక్ చిహ్నం వివరణలు</string>
   <string name="title_pref_image_description">ఆటోమేటిక్ ఇమేజ్ వివరణలు</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">లేబుల్ లేని చిహ్నాలు మాత్రమే</string>
   <string name="title_pref_disable_auto_icon_detection">చిహ్నాలను వివరించవద్దు</string>
   <string name="dialog_message_on_device_ai_model_download">మీరు సపోర్ట్ చేసే యాప్స్‌లోని ఇమేజ్‌పై ఫోకస్ చేసినప్పుడు సంక్షిప్త వివరణలను వింటారు.\n\nఇమేజ్‌లను మీ పరికరంలో ప్రాసెస్ చేయడం జరుగుతుంది, ఎప్పటికీ Googleకు పంపడం జరగదు.\n\nజెనరేటివ్ AI అనేది ప్రయోగాత్మక దశలోనే ఉంది, కాబట్టి ఇది పొరపాట్లు చేయవచ్చు. కొనసాగించడం ద్వారా, మీరు %1$s‌కు అంగీకరిస్తున్నారు.</string>
-  <string name="title_pref_enable_gemini_support">ఆన్‌లో ఉంది</string>
-  <string name="title_pref_disable_gemini_support">ఆఫ్‌లో ఉంది</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ఎనేబుల్ చేయబడింది</string>
   <string name="summary_pref_gemini_support_disabled">Gemini డిజేబుల్ చేయబడింది</string>
   <string name="screen_dimmed">స్క్రీన్ దాచబడించి</string>
   <string name="screen_brightness_restored">స్క్రీన్ చూపబడుతోంది</string>
@@ -1352,8 +1347,6 @@
   <string name="delete_icon_description_hint">ఆటోమేటిక్ చిహ్నం వివరణలు తొలగించబడ్డాయి</string>
   <string name="delete_image_description_hint">ఆటోమేటిక్ ఇమేజ్ వివరణలు తొలగించబడ్డాయి</string>
   <string name="delete_all_image_captioning_hint">ఆటోమేటిక్ ఇమేజ్ &amp; చిహ్నం వివరణలు తొలగించబడ్డాయి</string>
-  <string name="gemini_enable_dialog_title">TalkBackలో Geminiని ఉపయోగించండి</string>
-  <string name="gemini_disable_dialog_message">Geminiతో స్క్రీన్ అండర్‌స్టాండింగ్</string>
   <string name="disable_gemini_dialog_subtext">Geminiతో స్క్రీన్ అండర్‌స్టాండింగ్‌ను ఎనేబుల్ చేయడానికి ఆన్ చేయండి</string>
   <string name="ai_services_update_dialog_title">ఇమేజ్‌ల గురించి వివరించడానికి %1$s యాప్‌ను అప్‌డేట్ చేయండి</string>
   <string name="ai_services_update_dialog_message">ఇమేజ్ గురించిన వివరణలను వినడానికి, Google Play నుండి %1$s తాజా వెర్షన్‌ను పొందండి.\n\nఒక్కసారి డౌన్‌లోడ్ చేయడం పూర్తయిన తర్వాత, TalkBack సెట్టింగ్‌లకు తిరిగి వచ్చి, ఆటోమేటిక్ ఇమేజ్ వివరణలను మళ్లీ ఆన్ చేయండి.</string>

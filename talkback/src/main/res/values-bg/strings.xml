@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">Обработване на жестовете в TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Изключете функцията TalkBack и я включете отново, за да активирате настройката.</string>
   <string name="title_pref_auto_image_captioning">Автоматични описания</string>
-  <string name="title_pref_gemini_settings">Настройки за Gemini</string>
-  <string name="title_pref_gemini_enabled">Гласова команда за Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Получавайте подробни генерирани от AI описания на изображенията, когато изберете „Описание на изображението“ от менюто на TalkBack.\n\nМожете също да получавате автоматични описания, когато поставите фокуса върху изображение или икона. Автоматичните описания работят без връзка с интернет.</string>
   <string name="title_pref_icon_detection">Автоматични описания на иконите</string>
   <string name="title_pref_image_description">Автоматични описания на изображенията</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Само необозначени икони</string>
   <string name="title_pref_disable_auto_icon_detection">Без описване на икони</string>
   <string name="dialog_message_on_device_ai_model_download">Когато поставите фокуса върху дадено изображение в поддържано приложение, ще чуете кратко описание.\n\nИзображенията се обработват на устройството ви и никога не се изпращат до Google.\n\nГенеративният AI е експериментална технология и ще допуска грешки. Продължавайки, приемате %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Вкл.</string>
-  <string name="title_pref_disable_gemini_support">Изкл.</string>
-  <string name="summary_pref_gemini_support_enabled">Услугата Gemini е активирана</string>
   <string name="summary_pref_gemini_support_disabled">Услугата Gemini е деактивирана</string>
   <string name="screen_dimmed">Екранът е затъмнен</string>
   <string name="screen_brightness_restored">Екранът е осветен</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Функцията за автоматични описания на иконите бе изтрита</string>
   <string name="delete_image_description_hint">Функцията за автоматични описания на изображенията бе изтрита</string>
   <string name="delete_all_image_captioning_hint">Функцията за автоматични описания на изображенията и иконите бе изтрита</string>
-  <string name="gemini_enable_dialog_title">Използване на Gemini в TalkBack</string>
-  <string name="gemini_disable_dialog_message">Разбиране на съдържанието на екрана с Gemini</string>
   <string name="disable_gemini_dialog_subtext">Включете, за да активирате функцията за разбиране на съдържанието на екрана с Gemini</string>
   <string name="ai_services_update_dialog_title">Актуализирайте приложението %1$s за описание на изображенията</string>
   <string name="ai_services_update_dialog_message">За да чувате описания на изображенията, изтеглете най-новата версия на %1$s от Google Play.\n\nСлед като изтеглянето завърши, се върнете към настройките на TalkBack и включете отново автоматичните описания на изображенията.</string>

@@ -365,8 +365,6 @@ Vonesat nën 0,3 sekonda do ta kalojnë trokitjen dy herë për të aktivizuar t
   <string name="title_pref_talkback_gesture_detection">Menaxho gjestet në TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Çaktivizo TalkBack dhe aktivizoje atë sërish për të aktivizuar këtë cilësim.</string>
   <string name="title_pref_auto_image_captioning">Përshkrimet automatike</string>
-  <string name="title_pref_gemini_settings">Cilësimet e Gemini</string>
-  <string name="title_pref_gemini_enabled">Komanda zanore e Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Merr përshkrime të detajuara të imazheve nga IA-ja kur zgjedh \“Përshkruaj imazhin\” nga menyja e TalkBack.\n\nMund të marrësh gjithashtu përshkrime automatike kur fokusohesh te një imazh në një ikonë. Përshkrimet automatike funksionojnë pa lidhje interneti.</string>
   <string name="title_pref_icon_detection">Përshkrimet automatike të ikonave</string>
   <string name="title_pref_image_description">Përshkrimet automatike të imazheve</string>
@@ -406,9 +404,6 @@ Vonesat nën 0,3 sekonda do ta kalojnë trokitjen dy herë për të aktivizuar t
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Vetëm ikonat pa etiketa</string>
   <string name="title_pref_disable_auto_icon_detection">Mos i përshkruaj ikonat</string>
   <string name="dialog_message_on_device_ai_model_download">Do të dëgjosh një përshkrim të shkurtër kur fokusohesh te një imazh në aplikacionet e mbështetura.\n\nImazhet përpunohen në pajisjen tënde dhe nuk dërgohen asnjëherë te Google.\n\nIA-ja gjeneruese është eksperimentale, kështu që do të bëjë gabime. Duke vazhduar, ti pranon %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Aktive</string>
-  <string name="title_pref_disable_gemini_support">Joaktive</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini është i aktivizuar</string>
   <string name="summary_pref_gemini_support_disabled">Gemini është i çaktivizuar</string>
   <string name="screen_dimmed">Ekrani u fsheh</string>
   <string name="screen_brightness_restored">Po shfaq ekranin</string>
@@ -1360,8 +1355,6 @@ Mos përdor asnjë shënim formati në përgjigje.</string>
   <string name="delete_icon_description_hint">Përshkrimet automatike të ikonave u fshinë</string>
   <string name="delete_image_description_hint">Përshkrimet automatike të imazheve u fshinë</string>
   <string name="delete_all_image_captioning_hint">Përshkrimet automatike të imazheve dhe ikonave u fshinë</string>
-  <string name="gemini_enable_dialog_title">Përdor Gemini në TalkBack</string>
-  <string name="gemini_disable_dialog_message">Kuptimi i ekranit me Gemini</string>
   <string name="disable_gemini_dialog_subtext">Aktivizo për të mundësuar kuptimin e ekranit me Gemini</string>
   <string name="ai_services_update_dialog_title">Përditëso aplikacionin %1$s për të përshkruar imazhet</string>
   <string name="ai_services_update_dialog_message">Për të dëgjuar përshkrimet e imazheve, merr versionin më të fundit të %1$s nga Google Play.\n\nPasi të përfundojë shkarkimi, kthehu te cilësimet e TalkBack dhe aktivizo përsëri përshkrimet automatike të imazheve.</string>

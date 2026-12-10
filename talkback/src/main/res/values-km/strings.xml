@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">គ្រប់គ្រងចលនានៅក្នុងមុខងារ TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">បិទមុខងារ TalkBack បន្ទាប់មកបើកឡើងវិញ ដើម្បីបើកដំណើរការការកំណត់។</string>
   <string name="title_pref_auto_image_captioning">ការពណ៌នាដោយស្វ័យប្រវត្តិ</string>
-  <string name="title_pref_gemini_settings">ការកំណត់ Gemini</string>
-  <string name="title_pref_gemini_enabled">ឃ្លាបញ្ជា Gemini ដោយសំឡេង</string>
   <string name="title_pref_category_automatic_description_summary">ទទួលបានការពណ៌នារូបភាព AI លម្អិត នៅពេលអ្នកជ្រើសរើស \“ពណ៌នារូបភាព\” ពីម៉ឺនុយ TalkBack។\n\nអ្នកក៏អាចទទួលបានការពណ៌នាដោយស្វ័យប្រវត្តិផងដែរ នៅពេលអ្នកផ្ដោតលើរូបភាព ឬរូបតំណាង។ ការពណ៌នាដោយស្វ័យប្រវត្តិដំណើរការដោយមិនមានការតភ្ជាប់អ៊ីនធឺណិត។</string>
   <string name="title_pref_icon_detection">ការពណ៌នារូបតំណាងដោយស្វ័យប្រវត្តិ</string>
   <string name="title_pref_image_description">ការពណ៌នារូបភាពដោយស្វ័យប្រវត្តិ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">តែរូបតំណាងគ្មានស្លាកប៉ុណ្ណោះ</string>
   <string name="title_pref_disable_auto_icon_detection">កុំពណ៌នារូបតំណាង</string>
   <string name="dialog_message_on_device_ai_model_download">អ្នកនឹងស្ដាប់ឮការពណ៌នាសង្ខេប នៅពេលអ្នកផ្ដោតលើរូបភាពនៅក្នុងកម្មវិធីដែលអាចប្រើបាន។\n\nរូបភាពត្រូវបានដំណើរការនៅលើឧបករណ៍របស់អ្នក និងមិនត្រូវបានផ្ញើទៅ Google ទេ។\n\nAI ដែលមានសមត្ថភាពបង្កើតគឺស្ថិតក្នុងដំណាក់កាលពិសោធន៍ ដូច្នេះវានឹងបង្កើតកំហុស។ តាមរយៈការបន្ត អ្នក​យល់ព្រម​តាម %1$s។</string>
-  <string name="title_pref_enable_gemini_support">បើក</string>
-  <string name="title_pref_disable_gemini_support">បិទ</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ត្រូវបានបើក</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ត្រូវបានបិទ</string>
   <string name="screen_dimmed">បានលាក់អេក្រង់</string>
   <string name="screen_brightness_restored">កំពុងបង្ហាញ​អេក្រង់</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">បានលុបការពណ៌នារូបតំណាងដោយស្វ័យប្រវត្តិ</string>
   <string name="delete_image_description_hint">បានលុបការពណ៌នារូបភាពដោយស្វ័យប្រវត្តិ</string>
   <string name="delete_all_image_captioning_hint">បានលុបការពណ៌នារូបភាព និងរូបតំណាងដោយស្វ័យប្រវត្តិ</string>
-  <string name="gemini_enable_dialog_title">ប្រើ Gemini នៅក្នុង TalkBack</string>
-  <string name="gemini_disable_dialog_message">ការយល់ខ្លឹមសារលើអេក្រង់តាមរយៈ Gemini</string>
   <string name="disable_gemini_dialog_subtext">បើកការយល់ខ្លឹមសារលើអេក្រង់តាមរយៈ Gemini</string>
   <string name="ai_services_update_dialog_title">ដំឡើងកំណែកម្មវិធី %1$s ដើម្បីពណ៌នារូបភាព</string>
   <string name="ai_services_update_dialog_message">ដើម្បីស្ដាប់ឮការពណ៌នារូបភាព សូមទាញយកកំណែចុងក្រោយបំផុតរបស់ %1$s ពី Google Play។\n\nបន្ទាប់ពីទាញយករួចរាល់ សូមត្រឡប់មកការកំណត់ TalkBack វិញ រួចបើកការពណ៌នារូបភាពដោយស្វ័យប្រវត្តិម្ដងទៀត។</string>

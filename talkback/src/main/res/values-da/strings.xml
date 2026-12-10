@@ -365,8 +365,6 @@ Forsinkelser på under 0,3 sekunder ændrer tryk to gange for at aktivere til tr
   <string name="title_pref_talkback_gesture_detection">Håndter bevægelser i TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Deaktiver TalkBack, og slå det derefter til igen for at aktivere indstillingen.</string>
   <string name="title_pref_auto_image_captioning">Automatiske beskrivelser</string>
-  <string name="title_pref_gemini_settings">Gemini-indstillinger</string>
-  <string name="title_pref_gemini_enabled">Gemini-stemmekommando</string>
   <string name="title_pref_category_automatic_description_summary">Få detaljerede AI-billedbeskrivelser ved at vælge \\"Beskriv billedet\\" i TalkBack-menuen.\n\nDu kan også få automatiske beskrivelser, når du fokuserer på et billede eller ikon. Automatiske beskrivelser fungerer uden internetforbindelse.</string>
   <string name="title_pref_icon_detection">Automatiske ikonbeskrivelser</string>
   <string name="title_pref_image_description">Automatiske billedbeskrivelser</string>
@@ -406,9 +404,6 @@ Forsinkelser på under 0,3 sekunder ændrer tryk to gange for at aktivere til tr
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Kun ikoner uden etiket</string>
   <string name="title_pref_disable_auto_icon_detection">Beskriv ikke ikoner</string>
   <string name="dialog_message_on_device_ai_model_download">Du hører en kort beskrivelse, når du fokuserer på et billede i understøttede apps.\n\nBilleder behandles på din enhed og sendes aldrig til Google.\n\nGenerativ AI er en eksperimentel funktion, og den begår derfor fejl. Ved at fortsætte accepterer du %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Til</string>
-  <string name="title_pref_disable_gemini_support">Fra</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini er aktiveret</string>
   <string name="summary_pref_gemini_support_disabled">Gemini er deaktiveret</string>
   <string name="screen_dimmed">Skærmen skjules</string>
   <string name="screen_brightness_restored">Skærmen vises</string>
@@ -1360,8 +1355,6 @@ Brug ikke markdown i dit svar.</string>
   <string name="delete_icon_description_hint">Automatiske ikonbeskrivelser er slettet</string>
   <string name="delete_image_description_hint">Automatiske billedbeskrivelser er slettet</string>
   <string name="delete_all_image_captioning_hint">Automatiske billed- og ikonbeskrivelser er slettet</string>
-  <string name="gemini_enable_dialog_title">Brug Gemini i TalkBack</string>
-  <string name="gemini_disable_dialog_message">Skærmregistrering med Gemini</string>
   <string name="disable_gemini_dialog_subtext">Aktivér for at bruge skærmregistrering med Gemini</string>
   <string name="ai_services_update_dialog_title">Opdater appen %1$s for at få billedbeskrivelser</string>
   <string name="ai_services_update_dialog_message">For at høre billedbeskrivelser skal du downloade den nyeste version af %1$s i Google Play.\n\nNår downloaden er gennemført, skal du gå tilbage til indstillingerne for TalkBack og aktivere automatiske billedbeskrivelser igen.</string>

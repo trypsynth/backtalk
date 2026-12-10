@@ -365,8 +365,6 @@ Penundaan di bawah 0,3 detik akan mengubah gestur ketuk dua kali untuk mengaktif
   <string name="title_pref_talkback_gesture_detection">Kelola gestur di TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Nonaktifkan TalkBack lalu aktifkan lagi untuk mengaktifkan setelan.</string>
   <string name="title_pref_auto_image_captioning">Deskripsi otomatis</string>
-  <string name="title_pref_gemini_settings">Setelan Gemini</string>
-  <string name="title_pref_gemini_enabled">Perintah Suara Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Dapatkan deskripsi gambar AI yang mendetail saat Anda memilih \“Deskripsikan gambar\” dari menu TalkBack.\n\nAnda juga bisa mendapatkan deskripsi otomatis saat berfokus pada gambar atau ikon. Deskripsi otomatis berfungsi tanpa koneksi internet.</string>
   <string name="title_pref_icon_detection">Deskripsi ikon otomatis</string>
   <string name="title_pref_image_description">Deskripsi gambar otomatis</string>
@@ -406,9 +404,6 @@ Penundaan di bawah 0,3 detik akan mengubah gestur ketuk dua kali untuk mengaktif
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Hanya ikon tidak berlabel</string>
   <string name="title_pref_disable_auto_icon_detection">Jangan deskripsikan ikon</string>
   <string name="dialog_message_on_device_ai_model_download">Anda akan mendengar deskripsi singkat saat berfokus pada gambar di aplikasi yang didukung.\n\nGambar diproses di perangkat Anda dan tidak pernah dikirim ke Google.\n\nAI generatif bersifat eksperimental, sehingga akan melakukan kesalahan. Dengan melanjutkan, Anda menyetujui %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Aktif</string>
-  <string name="title_pref_disable_gemini_support">Nonaktif</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini diaktifkan</string>
   <string name="summary_pref_gemini_support_disabled">Gemini dinonaktifkan</string>
   <string name="screen_dimmed">Layar disembunyikan</string>
   <string name="screen_brightness_restored">Menampilkan layar</string>
@@ -1360,8 +1355,6 @@ Jangan gunakan markdown dalam respons Anda.</string>
   <string name="delete_icon_description_hint">Deskripsi ikon otomatis dihapus</string>
   <string name="delete_image_description_hint">Deskripsi gambar otomatis dihapus</string>
   <string name="delete_all_image_captioning_hint">Deskripsi gambar &amp; ikon otomatis dihapus</string>
-  <string name="gemini_enable_dialog_title">Gunakan Gemini di TalkBack</string>
-  <string name="gemini_disable_dialog_message">Ringkas konten layar dengan Gemini</string>
   <string name="disable_gemini_dialog_subtext">Aktifkan fitur untuk meringkas konten layar dengan Gemini</string>
   <string name="ai_services_update_dialog_title">Update aplikasi %1$s untuk mendeskripsikan gambar</string>
   <string name="ai_services_update_dialog_message">Untuk mendengarkan deskripsi gambar, download %1$s versi terbaru dari Google Play.\n\nSetelah proses download selesai, kembali ke setelan TalkBack dan aktifkan kembali deskripsi gambar otomatis.</string>

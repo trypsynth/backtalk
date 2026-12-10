@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">Διαχείριση κινήσεων στο TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Απενεργοποιήστε και ενεργοποιήστε ξανά το TalkBack για ενεργοποίηση ρύθμισης.</string>
   <string name="title_pref_auto_image_captioning">Αυτόματες περιγραφές</string>
-  <string name="title_pref_gemini_settings">Ρυθμίσεις Gemini</string>
-  <string name="title_pref_gemini_enabled">Φωνητική εντολή Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Δείτε λεπτομερείς περιγραφές εικόνων AI επιλέγοντας \Περιγραφή εικόνας\ από το μενού του TalkBack.\n\nΜπορείτε επίσης να λάβετε αυτόματες περιγραφές όταν εστιάζετε σε μια εικόνα ή σε ένα εικονίδιο. Οι αυτόματες περιγραφές λειτουργούν χωρίς σύνδεση στο διαδίκτυο.</string>
   <string name="title_pref_icon_detection">Αυτόματες περιγραφές εικονιδίων</string>
   <string name="title_pref_image_description">Αυτόματες περιγραφές εικόνων</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Μόνο εικονίδια χωρίς ετικέτα</string>
   <string name="title_pref_disable_auto_icon_detection">Να μην γίνεται περιγραφή των εικονιδίων</string>
   <string name="dialog_message_on_device_ai_model_download">Όταν εστιάζετε σε μια εικόνα σε υποστηριζόμενες εφαρμογές, θα ακούτε μια σύντομη περιγραφή.\n\nΗ επεξεργασία των εικόνων πραγματοποιείται στη συσκευή σας και οι εικόνες δεν αποστέλλονται ποτέ στην Google.\n\nΤο παραγωγικό AI είναι σε πειραματικό στάδιο, οπότε θα κάνει λάθη. Αν συνεχίσετε, συμφωνείτε με τους %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Ενεργό</string>
-  <string name="title_pref_disable_gemini_support">Ανενεργό</string>
-  <string name="summary_pref_gemini_support_enabled">Το Gemini είναι ενεργό</string>
   <string name="summary_pref_gemini_support_disabled">Το Gemini είναι ανενεργό</string>
   <string name="screen_dimmed">Έχει γίνει απόκρυψη της οθόνης.</string>
   <string name="screen_brightness_restored">Η οθόνη εμφανίζεται.</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Οι αυτόματες περιγραφές εικονιδίων διαγράφηκαν</string>
   <string name="delete_image_description_hint">Οι αυτόματες περιγραφές εικόνων διαγράφηκαν</string>
   <string name="delete_all_image_captioning_hint">Οι αυτόματες περιγραφές εικόνων και εικονιδίων διαγράφηκαν</string>
-  <string name="gemini_enable_dialog_title">Χρήση του Gemini στο TalkBack</string>
-  <string name="gemini_disable_dialog_message">Κατανόηση περιεχομένου οθόνης με το Gemini</string>
   <string name="disable_gemini_dialog_subtext">Ενεργοποιήστε την επιλογή για να είναι διαθέσιμη η λειτουργία Κατανόηση περιεχομένου οθόνης με το Gemini</string>
   <string name="ai_services_update_dialog_title">Ενημέρωση της εφαρμογής %1$s για περιγραφή εικόνων</string>
   <string name="ai_services_update_dialog_message">Για να ακούσετε περιγραφές εικόνων, αποκτήστε τη νεότερη έκδοση της εφαρμογής %1$s από το Google Play.\n\nΜόλις ολοκληρωθεί η λήψη, επιστρέψτε στις ρυθμίσεις του TalkBack και ενεργοποιήστε ξανά τις αυτόματες περιγραφές εικόνων.</string>

@@ -475,8 +475,6 @@
   <string name="title_pref_talkback_gesture_detection">‏التعامل مع الإيماءات في ميزة TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">‏أَلْغِ تفعيل ميزة TalkBack، ثم فعّلها مجددًا لتنشيط الإعداد.</string>
   <string name="title_pref_auto_image_captioning">الأوصاف التلقائية</string>
-  <string name="title_pref_gemini_settings">‏إعدادات Gemini</string>
-  <string name="title_pref_gemini_enabled">‏الطلب الصوتي في Gemini</string>
   <string name="title_pref_category_automatic_description_summary">‏يمكنك الحصول على أوصاف تفصيلية للصور من إنشاء الذكاء الاصطناعي عند اختيار ”وصف الصورة“ من قائمة TalkBack.\n\nويمكنك أيضًا الحصول على أوصاف تلقائية عند التركيز على صورة أو رمز. تعمل الأوصاف التلقائية بدون اتصال بالإنترنت.</string>
   <string name="title_pref_icon_detection">الأوصاف التلقائية للرموز</string>
   <string name="title_pref_image_description">الأوصاف التلقائية للصور</string>
@@ -519,9 +517,6 @@
   <string name="dialog_message_detailed_ai_promotion">‏تعتمد الأوصاف التفصيلية للصور على الذكاء الاصطناعي التوليدي. تُرسَل الصور المحدَّدة إلى Gemini API من Google لوصفها. وعند تفعيل الذكاء الاصطناعي على الجهاز، يتم وصفها على هذا الهاتف بدلاً من ذلك ولا تُرسَل.\n\nعند استخدام مفتاح واجهة برمجة تطبيقات مجاني، قد تحتفظ Google بما تتلقّاه وتستخدمه لتحسين منتجاتها وتتيح لأشخاص مراجعته. والذكاء الاصطناعي التوليدي تجريبي، لذا سيرتكب أخطاءً. ويمكنك إيقاف الأوصاف التفصيلية للصور في أي وقت من إعدادات Backtalk.\n\nوتنطبق %1$s.</string>
   <string name="dialog_message_screen_overview_promotion">‏تُرسَل لقطة شاشة إلى Gemini API من Google لوصفها، ويستغرق ذلك عدة ثوانٍ. وعند تفعيل الذكاء الاصطناعي على الجهاز، يتم وصفها على هذا الهاتف بدلاً من ذلك ولا تُرسَل.\n\nعند استخدام مفتاح واجهة برمجة تطبيقات مجاني، قد تحتفظ Google بما تتلقّاه وتستخدمه لتحسين منتجاتها وتتيح لأشخاص مراجعته. والذكاء الاصطناعي التوليدي تجريبي، لذا سيرتكب أخطاءً. وتنطبق %1$s.</string>
   <string name="dialog_message_on_device_ai_model_download">‏ستتمكّن من سماع وصف موجز عند التركيز على صورة في التطبيقات المتوافقة.\n\nتتم معالجة الصور على جهازك ولا يتم إرسالها إلى Google أبدًا.\n\nإنّ الذكاء الاصطناعي التوليدي هو تكنولوجيا تجريبية، لذا قد يقدِّم معلومات غير دقيقة. تعني المتابعة موافقتك على %1$s.</string>
-  <string name="title_pref_enable_gemini_support">تفعيل</string>
-  <string name="title_pref_disable_gemini_support">إيقاف</string>
-  <string name="summary_pref_gemini_support_enabled">‏ميزة Gemini مُفعَّلة</string>
   <string name="summary_pref_gemini_support_disabled">‏ميزة Gemini غير مُفعَّلة</string>
   <string name="screen_dimmed">تم تعتيم الشاشة</string>
   <string name="screen_brightness_restored">إلغاء تعتيم الشاشة</string>
@@ -1526,8 +1521,6 @@
   <string name="delete_icon_description_hint">تم حذف الأوصاف التلقائية للرموز</string>
   <string name="delete_image_description_hint">تم حذف الأوصاف التلقائية للصور</string>
   <string name="delete_all_image_captioning_hint">تم حذف الأوصاف التلقائية للصور والرموز</string>
-  <string name="gemini_enable_dialog_title">‏استخدام Gemini في TalkBack</string>
-  <string name="gemini_disable_dialog_message">‏التعرُّف على محتوى الشاشة باستخدام Gemini</string>
   <string name="disable_gemini_dialog_subtext">‏فعِّل الميزة للسماح بالتعرُّف على محتوى الشاشة باستخدام Gemini</string>
   <string name="ai_services_update_dialog_title">تحديث تطبيق \"%1$s\" لوصف الصور</string>
   <string name="ai_services_update_dialog_message">‏لسماع أوصاف الصور، يجب تنزيل الإصدار الأخير من \"%1$s\" من خلال Google Play.\n\nبعد اكتمال عملية التنزيل، يُرجى الرجوع إلى إعدادات TalkBack وتفعيل ميزة أوصاف الصور التلقائية مرة أخرى.</string>

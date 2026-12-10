@@ -365,8 +365,6 @@ Decalajele sub 0,3 secunde vor schimba atingerea dublă pentru activare în atin
   <string name="title_pref_talkback_gesture_detection">Gestionează gesturile în TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Dezactivează, apoi reactivează TalkBack pentru a activa setarea.</string>
   <string name="title_pref_auto_image_captioning">Descrieri automate</string>
-  <string name="title_pref_gemini_settings">Setări pentru Gemini</string>
-  <string name="title_pref_gemini_enabled">Comandă vocală pentru Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Obține descrieri detaliate ale imaginilor AI când selectezi Descrie imaginea din meniul TalkBack.\n\nPoți obține descrieri automate și când focalizezi pe o imagine sau o pictogramă. Descrierile automate funcționează fără conexiune la internet.</string>
   <string name="title_pref_icon_detection">Descrieri automate ale pictogramelor</string>
   <string name="title_pref_image_description">Descrieri automate ale imaginilor</string>
@@ -406,9 +404,6 @@ Decalajele sub 0,3 secunde vor schimba atingerea dublă pentru activare în atin
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Doar pictogramele fără etichete</string>
   <string name="title_pref_disable_auto_icon_detection">Nu descrie pictogramele</string>
   <string name="dialog_message_on_device_ai_model_download">Vei auzi o scurtă descriere când focalizezi pe o imagine în aplicațiile acceptate.\n\nImaginile se procesează pe dispozitivul tău și nu se trimit niciodată la Google.\n\nAI generativ este experimental, așa că va face greșeli. Dacă alegi să continui, ești de acord cu %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Activată</string>
-  <string name="title_pref_disable_gemini_support">Dezactivată</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini este activat</string>
   <string name="summary_pref_gemini_support_disabled">Gemini este dezactivat</string>
   <string name="screen_dimmed">Ecranul a fost ascuns</string>
   <string name="screen_brightness_restored">Se afișează ecranul</string>
@@ -1360,8 +1355,6 @@ Nu folosi marcaje de formatare în răspuns.</string>
   <string name="delete_icon_description_hint">Descrierile automate ale pictogramelor au fost șterse</string>
   <string name="delete_image_description_hint">Descrierile automate ale imaginilor au fost șterse</string>
   <string name="delete_all_image_captioning_hint">Descrierile automate ale imaginilor și pictogramelor au fost șterse</string>
-  <string name="gemini_enable_dialog_title">Folosește Gemini în TalkBack</string>
-  <string name="gemini_disable_dialog_message">Înțelegerea conținutului de pe ecran cu ajutorul Gemini</string>
   <string name="disable_gemini_dialog_subtext">Activează pentru a permite înțelegerea conținutului de pe ecran cu ajutorul Gemini</string>
   <string name="ai_services_update_dialog_title">Actualizează aplicația %1$s pentru a descrie imagini</string>
   <string name="ai_services_update_dialog_message">Ca să auzi descrierile imaginilor, descarcă cea mai recentă versiune %1$s din Google Play.\n\nOdată încheiată descărcarea, revino la setările TalkBack și activează din nou descrierile automate ale imaginilor.</string>

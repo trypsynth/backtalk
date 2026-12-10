@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack 지원 동작 처리</string>
   <string name="toast_pref_talkback_gesture_detection">설정을 활성화하려면 TalkBack을 껐다가 다시 켜보세요.</string>
   <string name="title_pref_auto_image_captioning">자동 설명</string>
-  <string name="title_pref_gemini_settings">Gemini 설정</string>
-  <string name="title_pref_gemini_enabled">Gemini 음성 명령</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack 메뉴에서 \“이미지 설명\”을 선택하면 자세한 AI 생성 이미지 설명을 확인할 수 있습니다.\n\n이미지나 아이콘에 포커스를 맞추면 자동 설명을 볼 수도 있습니다. 자동 설명은 인터넷 연결 없이도 작동합니다.</string>
   <string name="title_pref_icon_detection">아이콘 자동 설명</string>
   <string name="title_pref_image_description">이미지 자동 설명</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">라벨이 지정되지 않은 아이콘만</string>
   <string name="title_pref_disable_auto_icon_detection">아이콘 설명 안함</string>
   <string name="dialog_message_on_device_ai_model_download">지원되는 앱에서 이미지에 포커스를 맞추면 간략한 설명이 음성으로 제공됩니다.\n\n이미지는 사용자의 기기에서 처리되며 Google로 전송되지 않습니다.\n\n생성형 AI는 실험 기능이기 때문에 실수가 발생할 수 있습니다. 계속 진행하면 %1$s에 동의하는 것으로 간주됩니다.</string>
-  <string name="title_pref_enable_gemini_support">사용</string>
-  <string name="title_pref_disable_gemini_support">사용 안함</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini가 사용 설정됨</string>
   <string name="summary_pref_gemini_support_disabled">Gemini가 사용 중지됨</string>
   <string name="screen_dimmed">화면 숨겨짐</string>
   <string name="screen_brightness_restored">화면 표시 중</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">아이콘 자동 설명 삭제됨</string>
   <string name="delete_image_description_hint">이미지 자동 설명 삭제됨</string>
   <string name="delete_all_image_captioning_hint">이미지 및 아이콘 자동 설명이 삭제됨</string>
-  <string name="gemini_enable_dialog_title">TalkBack에서 Gemini 사용</string>
-  <string name="gemini_disable_dialog_message">Gemini로 화면 이해하기</string>
   <string name="disable_gemini_dialog_subtext">Gemini로 화면 이해하기를 사용하도록 설정</string>
   <string name="ai_services_update_dialog_title">%1$s 앱을 업데이트하여 이미지 설명 사용하기</string>
   <string name="ai_services_update_dialog_message">이미지 설명을 들으려면 Google Play에서 최신 버전의 %1$s 앱을 다운로드하세요.\n\n다운로드가 완료되면 TalkBack 설정으로 돌아와 자동 이미지 설명 기능을 다시 사용 설정하세요.</string>

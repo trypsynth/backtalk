@@ -365,8 +365,6 @@ Nếu độ trễ ở mức dưới 0,3 giây, thao tác nhấn đúp để kíc
   <string name="title_pref_talkback_gesture_detection">Điều khiển cử chỉ trong TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Tắt TalkBack rồi bật lại để kích hoạt cài đặt.</string>
   <string name="title_pref_auto_image_captioning">Tự động mô tả</string>
-  <string name="title_pref_gemini_settings">Cài đặt Gemini</string>
-  <string name="title_pref_gemini_enabled">Lệnh thoại Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Nhận nội dung mô tả do AI tạo về hình ảnh khi bạn chọn \“Mô tả hình ảnh\” trong trình đơn TalkBack.\n\nBạn cũng có thể nhận được nội dung mô tả tự động khi đặt tiêu điểm vào một hình ảnh hoặc biểu tượng. Tính năng tự động mô tả hoạt động được mà không cần kết nối Internet.</string>
   <string name="title_pref_icon_detection">Tự động mô tả biểu tượng</string>
   <string name="title_pref_image_description">Tự động mô tả hình ảnh</string>
@@ -406,9 +404,6 @@ Nếu độ trễ ở mức dưới 0,3 giây, thao tác nhấn đúp để kíc
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Chỉ những biểu tượng chưa gắn nhãn</string>
   <string name="title_pref_disable_auto_icon_detection">Không mô tả biểu tượng</string>
   <string name="dialog_message_on_device_ai_model_download">Bạn sẽ nghe thấy một đoạn mô tả ngắn khi đặt tiêu điểm vào một hình ảnh trong các ứng dụng được hỗ trợ.\n\nHình ảnh được xử lý trên thiết bị của bạn và không bao giờ được gửi cho Google.\n\nAI tạo sinh đang trong quá trình thử nghiệm nên sẽ vẫn mắc lỗi. Bằng việc tiếp tục, bạn đồng ý với %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Bật</string>
-  <string name="title_pref_disable_gemini_support">Tắt</string>
-  <string name="summary_pref_gemini_support_enabled">Đã bật Gemini</string>
   <string name="summary_pref_gemini_support_disabled">Đã tắt Gemini</string>
   <string name="screen_dimmed">Đã làm mờ màn hình</string>
   <string name="screen_brightness_restored">Đang hiện rõ màn hình</string>
@@ -1360,8 +1355,6 @@ Không dùng bất kỳ định dạng đánh dấu nào trong câu trả lời.
   <string name="delete_icon_description_hint">Đã xoá tính năng tự động mô tả biểu tượng</string>
   <string name="delete_image_description_hint">Đã xoá tính năng tự động mô tả hình ảnh</string>
   <string name="delete_all_image_captioning_hint">Đã xoá tính năng tự động mô tả hình ảnh và biểu tượng</string>
-  <string name="gemini_enable_dialog_title">Sử dụng Gemini trong TalkBack</string>
-  <string name="gemini_disable_dialog_message">Tìm hiểu nội dung trên màn hình với Gemini</string>
   <string name="disable_gemini_dialog_subtext">Bật để kích hoạt tính năng Tìm hiểu nội dung trên màn hình với Gemini</string>
   <string name="ai_services_update_dialog_title">Cập nhật ứng dụng %1$s để nghe nội dung mô tả về hình ảnh</string>
   <string name="ai_services_update_dialog_message">Để nghe nội dung mô tả về hình ảnh, hãy tải phiên bản mới nhất của %1$s từ Google Play.\n\nSau khi quá trình tải xuống hoàn tất, hãy quay lại phần cài đặt của TalkBack và bật lại tính năng tự động mô tả hình ảnh.</string>

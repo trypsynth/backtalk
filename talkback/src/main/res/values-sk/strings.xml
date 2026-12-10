@@ -365,8 +365,6 @@ Ak budú oneskorenia kratšie ako 0,3 sekundy, dvojité klepnutie spúšťajúc
   <string name="title_pref_talkback_gesture_detection">Správa gest v aplikácii TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Ak chcete dané nastavenie aktivovať, vypnite a znova zapnite TalkBack.</string>
   <string name="title_pref_auto_image_captioning">Automatické opisy</string>
-  <string name="title_pref_gemini_settings">Nastavenia Gemini</string>
-  <string name="title_pref_gemini_enabled">Hlasový príkaz Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Keď v ponuke čítačky TalkBack vyberiete Opísať obrázok, získate podrobné opisy obrázkov pomocou umelej inteligencie.\n\nAutomatické opisy môžete získať aj tak, že označíte obrázok alebo ikonu. Automatické opisy fungujú aj bez internetového pripojenia.</string>
   <string name="title_pref_icon_detection">Automatické opisy ikon</string>
   <string name="title_pref_image_description">Automatické opisy obrázkov</string>
@@ -406,9 +404,6 @@ Ak budú oneskorenia kratšie ako 0,3 sekundy, dvojité klepnutie spúšťajúc
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Iba neoznačené ikony</string>
   <string name="title_pref_disable_auto_icon_detection">Neopisovať ikony</string>
   <string name="dialog_message_on_device_ai_model_download">Keď označíte obrázok v podporovaných aplikáciách, prehrá sa stručný opis.\n\nObrázky sú spracúvané vo vašom zariadení a nikdy sa neodosielajú Googlu.\n\nGeneratívna umelá inteligencia je experimentálna, takže bude robiť chyby. Pokračovaním vyjadrujete súhlas s dokumentom %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Zapnuté</string>
-  <string name="title_pref_disable_gemini_support">Vypnuté</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini je povolený</string>
   <string name="summary_pref_gemini_support_disabled">Gemini je zakázaný</string>
   <string name="screen_dimmed">Obrazovka je skrytá</string>
   <string name="screen_brightness_restored">Obrazovka je zobrazená</string>
@@ -1360,8 +1355,6 @@ V odpovedi nepoužívajte formát markdown.</string>
   <string name="delete_icon_description_hint">Automatické opisy ikon boli odstránené</string>
   <string name="delete_image_description_hint">Automatické opisy obrázkov boli odstránené</string>
   <string name="delete_all_image_captioning_hint">Automatické opisy obrázkov a ikon boli odstránené</string>
-  <string name="gemini_enable_dialog_title">Používanie Gemini vo funkcii TalkBack</string>
-  <string name="gemini_disable_dialog_message">Porozumenie obsahu obrazovky pomocou Gemini</string>
   <string name="disable_gemini_dialog_subtext">Zapnite, keď chcete povoliť porozumenie obsahu obrazovky pomocou Gemini</string>
   <string name="ai_services_update_dialog_title">Ak chcete získať opisy obrázkov, aktualizuje aplikáciu %1$s</string>
   <string name="ai_services_update_dialog_message">Ak chcete mať možnosť vypočuť si opisy obrázkov, stiahnite si zo služby Google Play najnovšiu verziu aplikácie %1$s.\n\nPo dokončení sťahovania sa vráťte do nastavení aplikácie TalkBack a znova zapnite automatické opisy obrázkov.</string>

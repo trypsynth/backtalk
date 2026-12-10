@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack ਵਿੱਚ ਇਸ਼ਾਰਿਆਂ ਨੂੰ ਸੰਭਾਲੋ</string>
   <string name="toast_pref_talkback_gesture_detection">ਸੈਟਿੰਗ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ TalkBack ਨੂੰ ਬੰਦ ਕਰ ਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।</string>
   <string name="title_pref_auto_image_captioning">ਸਵੈਚਲਿਤ ਵਰਣਨ</string>
-  <string name="title_pref_gemini_settings">Gemini ਸੈਟਿੰਗਾਂ</string>
-  <string name="title_pref_gemini_enabled">Gemini ਅਵਾਜ਼ੀ ਆਦੇਸ਼</string>
   <string name="title_pref_category_automatic_description_summary">ਤੁਹਾਡੇ ਵੱਲੋਂ TalkBack ਮੀਨੂ ਤੋਂ \“ਚਿੱਤਰ ਦਾ ਵਰਣਨ ਕਰੋ\” ਦੀ ਚੋਣ ਕਰਨ \'ਤੇ ਵੇਰਵੇ ਸਹਿਤ AI ਚਿੱਤਰ ਵਰਣਨ ਪ੍ਰਾਪਤ ਕਰੋ।\n\nਤੁਸੀਂ ਕਿਸੇ ਚਿੱਤਰ ਜਾਂ ਪ੍ਰਤੀਕ \'ਤੇ ਫੋਕਸ ਕਰਨ ਵੇਲੇ, ਸਵੈਚਲਿਤ ਵਰਣਨ ਵੀ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦੇ ਹੋ। ਸਵੈਚਲਿਤ ਵਰਣਨ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੇ ਕੰਮ ਕਰਦੇ ਹਨ।</string>
   <string name="title_pref_icon_detection">ਸਵੈਚਲਿਤ ਪ੍ਰਤੀਕ ਵਰਣਨ</string>
   <string name="title_pref_image_description">ਸਵੈਚਲਿਤ ਚਿੱਤਰ ਵਰਣਨ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">ਸਿਰਫ਼ ਲੇਬਲ-ਰਹਿਤ ਪ੍ਰਤੀਕ</string>
   <string name="title_pref_disable_auto_icon_detection">ਪ੍ਰਤੀਕਾਂ ਦਾ ਵਰਣਨ ਨਾ ਕਰੋ</string>
   <string name="dialog_message_on_device_ai_model_download">ਜਦੋਂ ਤੁਸੀਂ ਸਮਰਥਿਤ ਐਪਾਂ ਵਿੱਚ ਕਿਸੇ ਚਿੱਤਰ \'ਤੇ ਫੋਕਸ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਨੂੰ ਇੱਕ ਸੰਖੇਪ ਵਰਣਨ ਸੁਣਾਈ ਦੇਵੇਗਾ।\n\nਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਹੀ ਚਿੱਤਰਾਂ \'ਤੇ ਪ੍ਰਕਿਰਿਆ ਕੀਤੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਇਹ ਕਦੇ ਵੀ Google ਨੂੰ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ।\n\nਜਨਰੇਟਿਵ AI ਪ੍ਰਯੋਗਮਈ ਹੈ, ਇਸ ਲਈ ਇਸ ਵੱਲੋਂ ਗਲਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਜਾਰੀ ਰੱਖ ਕੇ, ਤੁਸੀਂ %1$s ਨਾਲ ਸਹਿਮਤ ਹੁੰਦੇ ਹੋ।</string>
-  <string name="title_pref_enable_gemini_support">ਚਾਲੂ ਹੈ</string>
-  <string name="title_pref_disable_gemini_support">ਬੰਦ ਹੈ</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ਚਾਲੂ ਹੈ</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ਬੰਦ ਹੈ</string>
   <string name="screen_dimmed">ਸਕ੍ਰੀਨ ਨੂੰ ਲੁਕਾਇਆ ਗਿਆ</string>
   <string name="screen_brightness_restored">ਸਕ੍ਰੀਨ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">ਸਵੈਚਲਿਤ ਪ੍ਰਤੀਕ ਦੇ ਵਰਣਨਾਂ ਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
   <string name="delete_image_description_hint">ਸਵੈਚਲਿਤ ਚਿੱਤਰ ਦੇ ਵਰਣਨਾਂ ਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
   <string name="delete_all_image_captioning_hint">ਸਵੈਚਲਿਤ ਚਿੱਤਰ ਅਤੇ ਪ੍ਰਤੀਕ ਦੇ ਵਰਣਨਾਂ ਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
-  <string name="gemini_enable_dialog_title">Gemini ਨੂੰ TalkBack ਵਿੱਚ ਵਰਤੋ</string>
-  <string name="gemini_disable_dialog_message">Gemini ਨਾਲ ਸਕ੍ਰੀਨ ਨੂੰ ਸਮਝਣ ਦੀ ਵਿਸ਼ੇਸ਼ਤਾ</string>
   <string name="disable_gemini_dialog_subtext">Gemini ਨਾਲ ਸਕ੍ਰੀਨ ਨੂੰ ਸਮਝਣ ਦੀ ਵਿਸ਼ੇਸ਼ਤਾ ਚਾਲੂ ਕਰੋ</string>
   <string name="ai_services_update_dialog_title">ਚਿੱਤਰਾਂ ਦਾ ਵਰਣਨ ਕਰਨ ਲਈ %1$s ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ</string>
   <string name="ai_services_update_dialog_message">ਚਿੱਤਰ ਦੇ ਵਰਣਨਾਂ ਦੀ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ, Google Play ਤੋਂ %1$s ਦਾ ਨਵੀਨਤਮ ਵਰਜਨ ਡਾਊਨਲੋਡ ਕਰੋ।\n\nਡਾਊਨਲੋਡ ਦੇ ਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ, TalkBack ਸੈਟਿੰਗਾਂ \'ਤੇ ਵਾਪਸ ਆਓ ਅਤੇ ਸਵੈਚਲਿਤ ਚਿੱਤਰ ਵਰਣਨਾਂ ਦੀ ਸੁਵਿਧਾ ਨੂੰ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।</string>

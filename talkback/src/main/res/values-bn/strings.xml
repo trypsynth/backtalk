@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">টকব্যাকে জেসচার ম্যানেজ করুন</string>
   <string name="toast_pref_talkback_gesture_detection">সেটিং অ্যাক্টিভেট করতে টকব্যাক বন্ধ করে আবার চালু করুন।</string>
   <string name="title_pref_auto_image_captioning">অটোমেটিক বিবরণ</string>
-  <string name="title_pref_gemini_settings">Gemini সেটিংস</string>
-  <string name="title_pref_gemini_enabled">Gemini ভয়েস কমান্ড</string>
   <string name="title_pref_category_automatic_description_summary">টকব্যাক মেনু থেকে \\"ছবির বিবরণ দিন\\" বেছে নিয়ে AI ছবির বিস্তারিত বিবরণ পান।\n\nএছাড়াও, কোনও ছবি বা আইকনের উপর ফোকাস করলে আপনি অটোমেটিক বিবরণ পেতে পারেন। ইন্টারনেট কানেকশন না থাকলেও অটোমেটিক বিবরণ কাজ করে।</string>
   <string name="title_pref_icon_detection">আইকনের অটোমেটিক বিবরণ</string>
   <string name="title_pref_image_description">ছবির অটোমেটিক বিবরণ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">শুধুমাত্র লেবেল না করা আইকন</string>
   <string name="title_pref_disable_auto_icon_detection">আইকনের বিবরণ দেবেন না</string>
   <string name="dialog_message_on_device_ai_model_download">যে অ্যাপের ক্ষেত্রে ফিচার কাজ করে সেই অ্যাপের কোনও ছবিতে ফোকাস করলে আপনি সংক্ষিপ্ত বিবরণ শুনতে পাবেন।\n\nআপনার ডিভাইসেই ছবি প্রসেস করা হয় এবং সেটি কখনই Google-এ পাঠানো হয় না।\n\nজেনারেটিভ AI পরীক্ষামূলক লেভেলে রয়েছে, তাই এটি ভুল করতে পারে। চালিয়ে যাওয়ার অর্থ হল, আপনি %1$s মেনে চলার ব্যাপারে সম্মতি জানাচ্ছেন।</string>
-  <string name="title_pref_enable_gemini_support">চালু করুন</string>
-  <string name="title_pref_disable_gemini_support">বন্ধ করুন</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini চালু করা আছে</string>
   <string name="summary_pref_gemini_support_disabled">Gemini বন্ধ করা আছে</string>
   <string name="screen_dimmed">স্ক্রিন লুকানো হয়েছে</string>
   <string name="screen_brightness_restored">স্ক্রিন দেখানো হচ্ছে</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">আইকনের অটোমেটিক বিবরণ মুছে ফেলা হয়েছে</string>
   <string name="delete_image_description_hint">ছবির অটোমেটিক বিবরণ মুছে ফেলা হয়েছে</string>
   <string name="delete_all_image_captioning_hint">ছবি ও আইকনের অটোমেটিক বিবরণ মুছে ফেলা হয়েছে</string>
-  <string name="gemini_enable_dialog_title">TalkBack-এ Gemini ব্যবহার করুন</string>
-  <string name="gemini_disable_dialog_message">Gemini-এর মাধ্যমে স্ক্রিনে থাকা কন্টেন্ট বোঝা</string>
   <string name="disable_gemini_dialog_subtext">Gemini-এর মাধ্যমে স্ক্রিনে থাকা কন্টেন্ট বোঝার সুবিধা পেতে চালু করুন</string>
   <string name="ai_services_update_dialog_title">ছবি সম্পর্কে বিবরণ দিতে %1$s অ্যাপ আপডেট করুন</string>
   <string name="ai_services_update_dialog_message">ছবি সম্পর্কে বিবরণ জানতে, Google Play থেকে %1$s-এর  লেটেস্ট ভার্সন ডাউনলোড করুন।\n\nডাউনলোড সম্পূর্ণ হলে, \'টকব্যাক\' সেটিংসে ফিরে আসুন এবং অটোমেটিক ছবি সম্পর্কে বিবরণ পাওয়ার সুবিধা আবার চালু করুন।</string>

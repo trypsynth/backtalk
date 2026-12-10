@@ -363,8 +363,6 @@
   <string name="title_pref_talkback_gesture_detection">Уключыць распазнаванне жэстаў у TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Каб актываваць наладу, выключыце і зноў уключыце TalkBack.</string>
   <string name="title_pref_auto_image_captioning">Аўтаматычныя апісанні</string>
-  <string name="title_pref_gemini_settings">Налады Gemini</string>
-  <string name="title_pref_gemini_enabled">Галасавая каманда Gemini</string>
   <string name="title_pref_category_automatic_description_summary">AI будзе ствараць падрабязныя апісанні відарысаў, калі вы выбераце пункт \"Апісаць відарыс\" у меню TalkBack.\n\nТаксама аўтаматычныя апісанні могуць з’яўляцца, калі вы пяройдзеце да відарыса ці значка. Аўтаматычныя апісанні працуюць без падключэння да інтэрнэту.</string>
   <string name="title_pref_icon_detection">Аўтаматычнае апісанне значкоў</string>
   <string name="title_pref_image_description">Аўтаматычнае апісанне відарысаў</string>
@@ -404,9 +402,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Толькі значкі без метак</string>
   <string name="title_pref_disable_auto_icon_detection">Не апісваць значкі</string>
   <string name="dialog_message_on_device_ai_model_download">Перайшоўшы да відарыса ў праграмах, якія падтрымліваюць гэту функцыю, вы пачуеце кароткае апісанне.\n\nВідарысы апрацоўваюцца на прыладзе і ніколі не адпраўляюцца ў Google.\n\nФункцыя генератыўнага штучнага інтэлекту з’яўляецца эксперыментальнай і можа рабіць памылкі. Працягваючы, вы прымаеце палажэнні наступнага дакумента: %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Уключыць</string>
-  <string name="title_pref_disable_gemini_support">Выключыць</string>
-  <string name="summary_pref_gemini_support_enabled">Сэрвіс Gemini уключаны</string>
   <string name="summary_pref_gemini_support_disabled">Сэрвіс Gemini адключаны</string>
   <string name="screen_dimmed">Экран зацемнены</string>
   <string name="screen_brightness_restored">Паказваецца экран</string>
@@ -1358,8 +1353,6 @@
   <string name="delete_icon_description_hint">Аўтаматычныя апісанні значкоў выдалены</string>
   <string name="delete_image_description_hint">Аўтаматычныя апісанні відарысаў выдалены</string>
   <string name="delete_all_image_captioning_hint">Аўтаматычныя апісанні відарысаў і значкоў выдалены</string>
-  <string name="gemini_enable_dialog_title">Выкарыстанне Gemini ў TalkBack</string>
-  <string name="gemini_disable_dialog_message">Улічванне сэрвісам Gemini даных з экрана</string>
   <string name="disable_gemini_dialog_subtext">Уключыце, каб даць магчымасць Gemini улічваць даныя з экрана</string>
   <string name="ai_services_update_dialog_title">Каб атрымліваць апісанні відарысаў, абнавіце праграму \"%1$s\"</string>
   <string name="ai_services_update_dialog_message">Каб слухаць апісанні відарысаў, усталюйце апошнюю версію праграмы \"%1$s\" з Google Play.\n\nКалі спампоўванне завершыцца, вярніцеся ў налады TalkBack і паўторна ўключыце аўтаматычнае апісанне відарысаў.</string>

@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBackમાં સંકેતો હૅન્ડલ કરો</string>
   <string name="toast_pref_talkback_gesture_detection">સેટિંગને સક્રિય કરવા માટે, TalkBackને બંધ કરીને ફરી ચાલુ કરો.</string>
   <string name="title_pref_auto_image_captioning">ઑટોમૅટિક વર્ણનો</string>
-  <string name="title_pref_gemini_settings">Geminiના સેટિંગ</string>
-  <string name="title_pref_gemini_enabled">Gemini વૉઇસ આદેશ</string>
   <string name="title_pref_category_automatic_description_summary">તમે TalkBack મેનૂમાં જઈને \“છબીનું વર્ણન કરો\” પસંદ કરો, પછી AI છબીના વિગતવાર વર્ણનો મેળવો.\n\nજ્યારે તમે કોઈ છબી કે આઇકન પર ફોકસ કરો છો, ત્યારે તમને ઑટોમૅટિક વર્ણનોની સુવિધા પણ મળી શકે છે. કોઈ ઇન્ટરનેટ કનેક્શન વિના પણ ઑટોમૅટિક વર્ણનોની સુવિધા કામ કરે છે.</string>
   <string name="title_pref_icon_detection">આઇકનના ઑટોમૅટિક વર્ણનો</string>
   <string name="title_pref_image_description">છબીના ઑટોમૅટિક વર્ણનો</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">માત્ર લેબલ વિનાના આઇકન</string>
   <string name="title_pref_disable_auto_icon_detection">આઇકનનું વર્ણન કરશો નહીં</string>
   <string name="dialog_message_on_device_ai_model_download">તમે જ્યારે સપોર્ટેડ ઍપમાં કોઈ છબી પર ફોકસ કરો, ત્યારે તમને સંક્ષિપ્ત વર્ણન સાંભળવા મળશે.\n\nછબીઓ પર પ્રક્રિયા તમારા ડિવાઇસમાં જ કરવામાં આવે છે અને તેને ક્યારેય Googleને મોકલવામાં આવતી નથી.\n\nજનરેટિવ AI પ્રાયોગિક છે, તેથી તે ભૂલો કરશે. ચાલુ રાખીને, તમે %1$s સાથે સંમત થાઓ છો.</string>
-  <string name="title_pref_enable_gemini_support">ચાલુ</string>
-  <string name="title_pref_disable_gemini_support">બંધ</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ચાલુ છે</string>
   <string name="summary_pref_gemini_support_disabled">Gemini બંધ છે</string>
   <string name="screen_dimmed">સ્ક્રીન છુપાવી</string>
   <string name="screen_brightness_restored">સ્ક્રીન બતાવી રહ્યાં છીએ</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">આઇકનના ઑટોમૅટિક વર્ણનો ડિલીટ કર્યા</string>
   <string name="delete_image_description_hint">છબીના ઑટોમૅટિક વર્ણનો ડિલીટ કર્યા</string>
   <string name="delete_all_image_captioning_hint">છબી અને આઇકનના ઑટોમૅટિક વર્ણનો ડિલીટ કર્યા</string>
-  <string name="gemini_enable_dialog_title">TalkBackમાં Geminiનો ઉપયોગ કરો</string>
-  <string name="gemini_disable_dialog_message">Gemini વડે સ્ક્રીન સમજવી</string>
   <string name="disable_gemini_dialog_subtext">Gemini વડે સ્ક્રીન સમજવાની સુવિધા ચાલુ કરવા માટે ચાલુ કરો</string>
   <string name="ai_services_update_dialog_title">છબીઓનું વર્ણન કરવા માટે %1$s ઍપ અપડેટ કરો</string>
   <string name="ai_services_update_dialog_message">છબીના વર્ણનો સાંભળવા માટે, Google Play પરથી %1$sનું નવીનતમ વર્ઝન મેળવો.\n\nએકવાર ડાઉનલોડ કરવાનું પૂર્ણ થઈ જાય, પછી TalkBack સેટિંગ પર પાછા ફરો અને છબીના ઑટોમૅટિક વર્ણનો ફરી ચાલુ કરો.</string>

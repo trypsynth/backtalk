@@ -365,8 +365,6 @@ Bei Verzögerungen unter 0,3 Sekunden wird die Aktivierung durch Doppeltippen z
   <string name="title_pref_talkback_gesture_detection">Touch-Gesten in Backtalk verarbeiten</string>
   <string name="toast_pref_talkback_gesture_detection">Schalte Backtalk aus und wieder ein, um die Einstellung zu aktivieren.</string>
   <string name="title_pref_auto_image_captioning">Automatische Beschreibungen</string>
-  <string name="title_pref_gemini_settings">Gemini-Einstellungen</string>
-  <string name="title_pref_gemini_enabled">Gemini-Sprachbefehl</string>
   <string name="title_pref_category_automatic_description_summary">Wenn du im Backtalk-Menü „Bild beschreiben“ auswählst, erhältst du detaillierte KI‑gestützte Bildbeschreibungen.\n\nWenn der Fokus auf ein Bild oder Symbol gerichtet ist, kannst du auch automatische Beschreibungen erhalten. Automatische Beschreibungen funktionieren auch ohne Internetverbindung.</string>
   <string name="title_pref_icon_detection">Automatische Symbolbeschreibungen</string>
   <string name="title_pref_image_description">Automatische Bildbeschreibungen</string>
@@ -406,9 +404,6 @@ Bei Verzögerungen unter 0,3 Sekunden wird die Aktivierung durch Doppeltippen z
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Nur unbeschriftete Symbole</string>
   <string name="title_pref_disable_auto_icon_detection">Symbole nicht beschreiben</string>
   <string name="dialog_message_on_device_ai_model_download">Wenn du in unterstützten Apps den Fokus auf ein Bild verschiebst, hörst du eine kurze Beschreibung dazu.\n\nDie Bilder werden auf deinem Gerät verarbeitet und nicht an Google gesendet.\n\nGenerative KI ist experimentell und wird daher Fehler machen. Wenn du fortfährst, stimmst du den %1$s zu.</string>
-  <string name="title_pref_enable_gemini_support">An</string>
-  <string name="title_pref_disable_gemini_support">Aus</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ist aktiviert</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ist deaktiviert</string>
   <string name="screen_dimmed">Display ausgeblendet</string>
   <string name="screen_brightness_restored">Display wird angezeigt</string>
@@ -1360,8 +1355,6 @@ Verwende in deiner Antwort kein Markdown.</string>
   <string name="delete_icon_description_hint">Automatische Symbolbeschreibungen gelöscht</string>
   <string name="delete_image_description_hint">Automatische Bildbeschreibungen gelöscht</string>
   <string name="delete_all_image_captioning_hint">Automatische Bild- und Symbolbeschreibungen gelöscht</string>
-  <string name="gemini_enable_dialog_title">Gemini in Backtalk verwenden</string>
-  <string name="gemini_disable_dialog_message">Bildschirmverständnis mit Gemini</string>
   <string name="disable_gemini_dialog_subtext">Aktivieren, um Bildschirmverständnis mit Gemini zu aktivieren</string>
   <string name="ai_services_update_dialog_title">%1$s aktualisieren, um Bildbeschreibungen zu hören</string>
   <string name="ai_services_update_dialog_message">Wenn du dir Bildbeschreibungen vorlesen lassen möchtest, musst du die aktuelle Version von %1$s bei Google Play herunterladen.\n\nSobald der Download abgeschlossen ist, kannst du die automatischen Bildbeschreibungen in den Backtalk-Einstellungen aktivieren.</string>

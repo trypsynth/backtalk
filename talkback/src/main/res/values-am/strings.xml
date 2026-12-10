@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">በTalkBack ውስጥ ምልክቶችን ይያዙ</string>
   <string name="toast_pref_talkback_gesture_detection">ቅንብሩን ለማግበር TalkBackን ያጥፉ እና ከዚያ ያብሩት።</string>
   <string name="title_pref_auto_image_captioning">ራስ-ሰር መግለጫዎች</string>
-  <string name="title_pref_gemini_settings">የGemini ቅንብሮች</string>
-  <string name="title_pref_gemini_enabled">የGemini የድምጽ ትዕዛዝ</string>
   <string name="title_pref_category_automatic_description_summary">ከTalkBack ምናሌ \«ምስልን ግለጽ» የሚለውን ሲመርጡ ዝርዝር የሰው ሠራሽ አስተውሎት ምስል መግለጫዎችን ያግኙ።\n\nnእንዲሁም በምስል ወይም አዶ ላይ ትኩረት ሲያደርጉ ራስ ሰር መግለጫዎችን ማግኘት ይችላሉ። ራስ ሰር መግለጫዎች ከበይነመረብ ግንኙነት ውጪ ይሠራሉ።</string>
   <string name="title_pref_icon_detection">ራስ-ሰር የአዶ መግለጫዎች</string>
   <string name="title_pref_image_description">ራስ-ሰር የምስል መግለጫዎች</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">ያልተሰየሙ አዶዎች ብቻ</string>
   <string name="title_pref_disable_auto_icon_detection">አዶዎችን አትግለጽ</string>
   <string name="dialog_message_on_device_ai_model_download">በሚደገፉ መተግበሪያዎች ውስጥ ባለ ምስል ላይ ትኩረት ሲያደርጉ አጭር መግለጫ ይሰማሉ።\n\nምስሎች በመሣሪያዎ ላይ ይሰናዳሉ እና ወደ Google በጭራሽ አይላኩም።\n\nአመንጪ ሰው ሠራሽ አስተውሎት የሙከራ ነው ስለዚህ ስህተቶች ይሠራል። በመቀጠልዎ፣ በ%1$s ተስማምተዋል።</string>
-  <string name="title_pref_enable_gemini_support">አብራ</string>
-  <string name="title_pref_disable_gemini_support">አጥፋ</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ነቅቷል</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ተሰናክሏል</string>
   <string name="screen_dimmed">የተደበቀ ማያ ገፅ</string>
   <string name="screen_brightness_restored">ማያ ገፅ በማሳየት ላይ</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">ራስ-ሰር የአዶ መግለጫዎች ተሰርዘዋል</string>
   <string name="delete_image_description_hint">ራስ-ሰር የምስል መግለጫዎች ተሰርዘዋል</string>
   <string name="delete_all_image_captioning_hint">ራስ-ሰር የምስል እና አዶ መግለጫዎች ተሰርዘዋል</string>
-  <string name="gemini_enable_dialog_title">በTalkBack ውስጥ Geminiን ይጠቀሙ</string>
-  <string name="gemini_disable_dialog_message">ከGemini ጋር የማያ ገጹን መረዳት</string>
   <string name="disable_gemini_dialog_subtext">ከGemini ጋር የማያ ገጹን መረዳትን ለማንቃት ያብሩ</string>
   <string name="ai_services_update_dialog_title">ምስሎችን ለመግለጽ %1$s መተግበሪያን ያዘምኑ</string>
   <string name="ai_services_update_dialog_message">የምስል መግለጫዎችን ለመስማት የ%1$s የቅርብ ጊዜ ሥሪትን ከGoogle Play ያግኙ።\n\nአንዴ ማውረዱ ከተጠናቀቀ በኋላ ወደ TalkBack ቅንብሮች ይመለሱ እና ራስ-ሰር የምስል መግለጫዎችን እንደገና ያብሩ።</string>

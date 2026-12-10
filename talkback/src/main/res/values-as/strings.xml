@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBackত নিৰ্দেশনাসমূহ নিয়ন্ত্ৰণ কৰক</string>
   <string name="toast_pref_talkback_gesture_detection">ছেটিংটো সক্ৰিয় কৰিবলৈ প্ৰথমে TalkBack অফ কৰক আৰু তাৰ পাছত অন কৰক।</string>
   <string name="title_pref_auto_image_captioning">স্বয়ংক্ৰিয় বিৱৰণ</string>
-  <string name="title_pref_gemini_settings">Geminiৰ ছেটিং</string>
-  <string name="title_pref_gemini_enabled">Geminiক কণ্ঠস্বৰৰ জৰিয়তে দিয়া নিৰ্দেশ</string>
   <string name="title_pref_category_automatic_description_summary">আপুনি TalkBackৰ মেনুৰ পৰা \“প্ৰতিচ্ছবি বৰ্ণনা কৰক\” বাছনি কৰিলে সবিশেষপূৰ্ণ AI প্ৰতিচ্ছবিৰ বিৱৰণ লাভ কৰিব।\n\nআপুনি কোনো প্ৰতিচ্ছবি বা চিহ্নত ফ’কাছ কৰিলে স্বয়ংক্ৰিয় বিৱৰণো পাব পাৰে। স্বয়ংক্ৰিয় বিৱৰণে ইণ্টাৰনেট সংযোগৰ অবিহনে কাম কৰে।</string>
   <string name="title_pref_icon_detection">স্বয়ংক্ৰিয় চিহ্নৰ বিৱৰণ</string>
   <string name="title_pref_image_description">স্বয়ংক্ৰিয় প্ৰতিচ্ছবিৰ বিৱৰণ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">কেৱল লেবেল নথকা চিহ্ন</string>
   <string name="title_pref_disable_auto_icon_detection">চিহ্নৰ বৰ্ণনা নকৰিব</string>
   <string name="dialog_message_on_device_ai_model_download">আপুনি সমৰ্থিত এপ্‌সমূহত কোনো প্ৰতিচ্ছবিত ফ’কাছ কৰিলে এটা চমু বিৱৰণ শুনিব।\n\nপ্ৰতিচ্ছবিবোৰ আপোনাৰ ডিভাইচত প্ৰক্ৰিয়াকৰণ কৰা হয় আৰু সেয়া কেতিয়াও Googleলৈ পঠিওৱা নহয়।\n\nGenerative AI হৈছে পৰীক্ষামূলক, সেয়ে ই ভুল কৰিব পাৰে। অব্যাহত ৰাখি, আপুনি %1$sত সন্মতি দিয়ে।</string>
-  <string name="title_pref_enable_gemini_support">অন আছে</string>
-  <string name="title_pref_disable_gemini_support">অফ আছে</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini সক্ষম কৰা হৈছে</string>
   <string name="summary_pref_gemini_support_disabled">Gemini অক্ষম কৰা হৈছে</string>
   <string name="screen_dimmed">স্ক্ৰীনখন লুকুওৱা হৈছে</string>
   <string name="screen_brightness_restored">স্ক্ৰীনখন দেখুৱাই থকা হৈছে</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ মচা হৈছে</string>
   <string name="delete_image_description_hint">প্ৰতিচ্ছবিৰ স্বয়ংক্ৰিয় বিৱৰণ মচা হৈছে</string>
   <string name="delete_all_image_captioning_hint">প্ৰতিচ্ছবি আৰু চিহ্নৰ স্বয়ংক্ৰিয় বিৱৰণ মচা হৈছে</string>
-  <string name="gemini_enable_dialog_title">TalkBackত Gemini ব্যৱহাৰ কৰক</string>
-  <string name="gemini_disable_dialog_message">Geminiৰ জৰিয়তে স্ক্ৰীনত থকা কথাবোৰ বুজি পোৱাৰ সুবিধা</string>
   <string name="disable_gemini_dialog_subtext">Geminiৰ জৰিয়তে স্ক্ৰীনত থকা কথাবোৰ বুজি পোৱাৰ সুবিধাটো সক্ষম কৰিবলৈ অন কৰক</string>
   <string name="ai_services_update_dialog_title">প্ৰতিচ্ছবি বৰ্ণনা কৰিবলৈ %1$s এপ্‌টো আপডে’ট কৰক</string>
   <string name="ai_services_update_dialog_message">প্ৰতিচ্ছবিৰ বিৱৰণ শুনিবলৈ, Google Playৰ পৰা %1$sৰ  শেহতীয়া সংস্কৰণটো ডাউনল’ড কৰক।\n\nডাউনল’ড কৰি হ’লে, TalkBackৰ ছেটিঙলৈ উভতি আহক আৰু প্ৰতিচ্ছবিৰ স্বয়ংক্ৰিয় বিৱৰণ পুনৰ অন কৰক।</string>

@@ -365,8 +365,6 @@ Fokus koʻchganidan keyin TalkBack qanchalik tez gapirishini boshqaradi. Qisqaro
   <string name="title_pref_talkback_gesture_detection">TalkBack| funksiyasida imo-ishoralarni aniqlashni yoqish</string>
   <string name="toast_pref_talkback_gesture_detection">O\'zgarishlar kuchga kirishi uchun TalkBack funksiyasini qayta ishga tushiring.</string>
   <string name="title_pref_auto_image_captioning">Avtomatik tavsiflar</string>
-  <string name="title_pref_gemini_settings">Gemini sozlamalari</string>
-  <string name="title_pref_gemini_enabled">Gemini ovozli buyruqlari</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack menyusidagi \“Rasmni tavsiflash\” bandini tanlab, AI yordamida batafsil rasm tavsiflarini oling.\n\nShuningdek, rasm yoki belgini fokuslab, avtomatik tavsiflarni olish mumkin. Avtomatik tavsiflar ishlashida internet aloqasi kerak emas.</string>
   <string name="title_pref_icon_detection">Avtomatik belgi tavsiflari</string>
   <string name="title_pref_image_description">Avtomatik rasm tavsiflari</string>
@@ -406,9 +404,6 @@ Fokus koʻchganidan keyin TalkBack qanchalik tez gapirishini boshqaradi. Qisqaro
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Faqat yozuvsiz belgilar</string>
   <string name="title_pref_disable_auto_icon_detection">Belgilarga tavsif bermang</string>
   <string name="dialog_message_on_device_ai_model_download">Mos ilovalarda rasmga fokus qaratsangiz, qisqacha tavsifini eshitasiz.\n\nRasmlar qurilmangizda qayta ishlanadi va hech qachon Google\'ga yuborilmaydi.\n\nGenerativ AI hozir tajriba bosqichida, shu sababli u xato qilishi mumkin. Davom etish orqali siz %1$sga rozilik bildirasiz.</string>
-  <string name="title_pref_enable_gemini_support">Yoniq</string>
-  <string name="title_pref_disable_gemini_support">Oʻchiq</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini yoniq</string>
   <string name="summary_pref_gemini_support_disabled">Gemini oʻchiq</string>
   <string name="screen_dimmed">Ekran xira</string>
   <string name="screen_brightness_restored">Ekran yorqin</string>
@@ -1360,8 +1355,6 @@ Javobingizda hech qanday formatlash ishoralaridan foydalanmang.</string>
   <string name="delete_icon_description_hint">Avtomatik belgi tavsiflari oʻchirildi</string>
   <string name="delete_image_description_hint">Avtomatik rasm tavsiflari oʻchirildi</string>
   <string name="delete_all_image_captioning_hint">Avtomatik rasm va belgi tavsiflari oʻchirildi</string>
-  <string name="gemini_enable_dialog_title">TalkBackda Gemini ishlatish</string>
-  <string name="gemini_disable_dialog_message">Gemini bilan ekran kontentini tekshirish</string>
   <string name="disable_gemini_dialog_subtext">Gemini bilan ekran kontentini tekshirish funksiyasini yoqish</string>
   <string name="ai_services_update_dialog_title">Rasmlarni tavsiflash uchun %1$s ilovasini yangilang</string>
   <string name="ai_services_update_dialog_message">Rasm tavsiflarini tinglash uchun Google Play orqali %1$s ilovasining oxirgi versiyasini oling.\n\nYuklab olinganidan keyin TalkBack sozlamalariga qaytib, avtomatik rasm tavsiflarini qayta yoqing.</string>

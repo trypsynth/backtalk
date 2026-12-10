@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack में हाथ के जेस्चर हैंडल करें</string>
   <string name="toast_pref_talkback_gesture_detection">सेटिंग को चालू करने के लिए, TalkBack को बंद करें और फिर से चालू करें.</string>
   <string name="title_pref_auto_image_captioning">अपने-आप मिलने वाली जानकारी</string>
-  <string name="title_pref_gemini_settings">Gemini की सेटिंग</string>
-  <string name="title_pref_gemini_enabled">Gemini को बोलकर निर्देश देने की सुविधा</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack मेन्यू से \“इमेज के बारे में जानकारी सुनें\” को चुनकर, एआई से तैयार होने वाली इमेज के बारे में ज़्यादा जानकारी पाएं.\n\nआपके पास किसी इमेज या आइकॉन पर फ़ोकस करके, अपने-आप मिलने वाली जानकारी की सुविधा इस्तेमाल करने का विकल्प भी होता है. अपने-आप मिलने वाली जानकारी की सुविधा, किसी इंटरनेट कनेक्शन के बिना भी काम करती है.</string>
   <string name="title_pref_icon_detection">आइकॉन के बारे में अपने-आप मिलने वाली जानकारी</string>
   <string name="title_pref_image_description">इमेज के बारे में अपने-आप मिलने वाली जानकारी</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">सिर्फ़ बिना लेबल वाले आइकॉन के लिए</string>
   <string name="title_pref_disable_auto_icon_detection">आइकॉन के बारे में जानकारी नहीं सुननी है</string>
   <string name="dialog_message_on_device_ai_model_download">अगर इस सुविधा के साथ काम करने वाले ऐप्लिकेशन में किसी इमेज पर फ़ोकस किया जाता है, तो आपको कम शब्दों में जानकारी सुनाई देगी.\n\nइमेज आपके डिवाइस में ही प्रोसेस होती हैं, इन्हें Google के पास प्रोसेस करने के लिए नहीं भेजा जाता है.\n\nफ़िलहाल, जनरेटिव एआई की सुविधा एक्सपेरिमेंट के तौर पर उपलब्ध है. इसलिए, इसके जवाबों में आपको गलतियां देखने को मिलेंगी. जारी रखने का मतलब है कि आप %1$s से सहमत हैं.</string>
-  <string name="title_pref_enable_gemini_support">चालू करें</string>
-  <string name="title_pref_disable_gemini_support">बंद करें</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini की सुविधा चालू है</string>
   <string name="summary_pref_gemini_support_disabled">Gemini की सुविधा बंद है</string>
   <string name="screen_dimmed">स्क्रीन की रोशनी कम कर दी गई है</string>
   <string name="screen_brightness_restored">स्क्रीन की रोशनी बढ़ा दी गई है</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">आइकॉन के बारे में अपने-आप मिली जानकारी मिटा दी गई</string>
   <string name="delete_image_description_hint">इमेज के बारे में अपने-आप मिली जानकारी मिटा दी गई</string>
   <string name="delete_all_image_captioning_hint">इमेज और आइकॉन के बारे में अपने-आप मिली जानकारी मिटा दी गई</string>
-  <string name="gemini_enable_dialog_title">TalkBack में Gemini का इस्तेमाल करें</string>
-  <string name="gemini_disable_dialog_message">स्क्रीन पर मौजूद कॉन्टेंट को Gemini की मदद से समझने की सुविधा</string>
   <string name="disable_gemini_dialog_subtext">स्क्रीन पर मौजूद कॉन्टेंट को Gemini की मदद से समझने की सुविधा चालू करें</string>
   <string name="ai_services_update_dialog_title">इमेज के बारे में जानकारी जनरेट करने के लिए, %1$s ऐप्लिकेशन को अपडेट करें</string>
   <string name="ai_services_update_dialog_message">इमेज के बारे में पूरी जानकारी सुनने के लिए, Google Play से %1$s का नया वर्शन डाउनलोड करें.\n\nडाउनलोड पूरा होने के बाद, TalkBack की सेटिंग में जाएं और इमेज के बारे में अपने-आप जानकारी पाने की सुविधा चालू करें.</string>

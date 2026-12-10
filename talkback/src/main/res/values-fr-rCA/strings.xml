@@ -365,8 +365,6 @@ Les délais inférieurs à 0,3 seconde changeront l\'activation en touchant deu
   <string name="title_pref_talkback_gesture_detection">Prendre en charge les gestes dans TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Désactivez et réactivez TalkBack pour activer le paramètre.</string>
   <string name="title_pref_auto_image_captioning">Descriptions automatiques</string>
-  <string name="title_pref_gemini_settings">Paramètres Gemini</string>
-  <string name="title_pref_gemini_enabled">Commande vocale Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Obtenez des descriptions d\'images détaillées générées par l\'IA lorsque vous sélectionnez « Décrire l\'image » dans le menu TalkBack.\n\nVous pouvez également obtenir des descriptions automatiques en mettant en évidence une image ou une icône. Les descriptions automatiques fonctionnent sans connexion Internet.</string>
   <string name="title_pref_icon_detection">Descriptions automatiques d\'icônes</string>
   <string name="title_pref_image_description">Descriptions automatiques d\'images</string>
@@ -406,9 +404,6 @@ Les délais inférieurs à 0,3 seconde changeront l\'activation en touchant deu
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Icônes non étiquetées uniquement</string>
   <string name="title_pref_disable_auto_icon_detection">Ne pas décrire les icônes</string>
   <string name="dialog_message_on_device_ai_model_download">Vous entendrez une brève description lorsque vous mettrez en évidence une image dans les applis prises en charge.\n\nLes images sont traitées sur votre appareil et ne sont jamais envoyées à Google.\n\nL\'IA générative est expérimentale, elle est donc susceptible de se tromper. En continuant, vous acceptez les %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Activée</string>
-  <string name="title_pref_disable_gemini_support">Désactivée</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini est activé</string>
   <string name="summary_pref_gemini_support_disabled">Gemini est désactivé</string>
   <string name="screen_dimmed">Écran masqué</string>
   <string name="screen_brightness_restored">Écran affiché</string>
@@ -1360,8 +1355,6 @@ N\'utilisez pas de mise en forme Markdown dans votre réponse.</string>
   <string name="delete_icon_description_hint">Descriptions automatiques d\'icônes supprimées</string>
   <string name="delete_image_description_hint">Descriptions automatiques d\'images supprimées</string>
   <string name="delete_all_image_captioning_hint">Descriptions automatiques d\'images et d\'icônes supprimées</string>
-  <string name="gemini_enable_dialog_title">Utiliser Gemini dans TalkBack</string>
-  <string name="gemini_disable_dialog_message">Compréhension du texte à l\'écran avec Gemini</string>
   <string name="disable_gemini_dialog_subtext">Basculer pour activer la compréhension du texte à l\'écran avec Gemini</string>
   <string name="ai_services_update_dialog_title">Mettre à jour l\'appli %1$s pour décrire les images</string>
   <string name="ai_services_update_dialog_message">Pour entendre des descriptions d\'images, téléchargez la dernière version de %1$s sur Google Play.\n\nUne fois le téléchargement terminé, revenez aux paramètres de TalkBack et réactivez les descriptions automatiques d\'images.</string>

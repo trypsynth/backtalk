@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">Включить распознавание жестов в Backtalk</string>
   <string name="toast_pref_talkback_gesture_detection">Чтобы изменения вступили в силу, перезагрузите Backtalk.</string>
   <string name="title_pref_auto_image_captioning">Автоматические описания</string>
-  <string name="title_pref_gemini_settings">Настройки Gemini</string>
-  <string name="title_pref_gemini_enabled">Голосовая команда Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Прослушайте подробное описание изображения, сгенерированное ИИ, выбрав \\"Описать изображение\\" в меню Backtalk.\n\nВы также сможете получать автоматические описания при переходе к изображению или значку. Эта функция работает без подключения к интернету.</string>
   <string name="title_pref_icon_detection">Автоматические описания значков</string>
   <string name="title_pref_image_description">Автоматические описания изображений</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Только значки без подписей</string>
   <string name="title_pref_disable_auto_icon_detection">Не описывать значки</string>
   <string name="dialog_message_on_device_ai_model_download">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Включить</string>
-  <string name="title_pref_disable_gemini_support">Отключить</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini включён.</string>
   <string name="summary_pref_gemini_support_disabled">Gemini отключён.</string>
   <string name="screen_dimmed">Экран затемнён</string>
   <string name="screen_brightness_restored">Затемнение экрана выключено</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Автоматические описания значков удалены.</string>
   <string name="delete_image_description_hint">Автоматические описания изображений удалены.</string>
   <string name="delete_all_image_captioning_hint">Автоматические описания изображений и значков удалены.</string>
-  <string name="gemini_enable_dialog_title">Использование Gemini в Backtalk</string>
-  <string name="gemini_disable_dialog_message">Использование Gemini</string>
   <string name="disable_gemini_dialog_subtext">Включите, чтобы использовать Gemini для чтения с экрана.</string>
   <string name="ai_services_update_dialog_title">Чтобы прослушивать описание изображений, обновите приложение \"%1$s\"</string>
   <string name="ai_services_update_dialog_message">Чтобы прослушивать голосовые описания изображений, установите последнюю версию приложения \"%1$s\" из Google Play.\n\nПосле этого откройте настройки Backtalk и снова включите автоматические описания изображений.</string>

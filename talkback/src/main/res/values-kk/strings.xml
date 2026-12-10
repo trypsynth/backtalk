@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack функциясында қимылды анықтау параметрін іске қосу</string>
   <string name="toast_pref_talkback_gesture_detection">Параметрді іске қосу үшін TalkBack функциясын өшіріп қосыңыз.</string>
   <string name="title_pref_auto_image_captioning">Автоматты сипаттамалар</string>
-  <string name="title_pref_gemini_settings">Gemini тапсырмалары</string>
-  <string name="title_pref_gemini_enabled">Gemini дауыстық пәрмені</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack мәзірінен \\"Суретті сипаттау\\" параметрін таңдаған кезде, AI суретінің толық сипаттамасын алыңыз.\n\nСуретке не белгішеге өткен кезде, автоматты сипаттамалар шығады. Автоматты сипаттамалар интернетсіз істей береді.</string>
   <string name="title_pref_icon_detection">Автоматты белгіше сипаттамалары</string>
   <string name="title_pref_image_description">Автоматты сурет сипаттамалары</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Жазуы жоқ белгішелер ғана</string>
   <string name="title_pref_disable_auto_icon_detection">Белгішелерді сипаттамау</string>
   <string name="dialog_message_on_device_ai_model_download">Қолдау көрсетілетін қолданбаларда суретке өткен кезде, оның қысқаша сипаттамасын естисіз.\n\nСуреттер құрылғыңызда өңделеді және ешқашан Google-ға жіберілмейді.\n\nЖасампаз жасанды интеллект – эксперименттік технология, сондықтан ол қателер жібереді. Жалғастыру арқылы %1$s талаптарына келісесіз.</string>
-  <string name="title_pref_enable_gemini_support">Қосулы</string>
-  <string name="title_pref_disable_gemini_support">Өшірулі</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini қосулы</string>
   <string name="summary_pref_gemini_support_disabled">Gemini өшірулі</string>
   <string name="screen_dimmed">Экран күңгірттелді.</string>
   <string name="screen_brightness_restored">Экран жарықтығы арттырылды.</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Белгішенің автоматты сипаттамалары жойылды.</string>
   <string name="delete_image_description_hint">Суреттің автоматты сипаттамалары жойылды.</string>
   <string name="delete_all_image_captioning_hint">Сурет пен белгішенің автоматты сипаттамалары жойылды.</string>
-  <string name="gemini_enable_dialog_title">Gemini функциясын TalkBack-те пайдалану</string>
-  <string name="gemini_disable_dialog_message">Gemini көмегімен экран бетіндегіні түсіну</string>
   <string name="disable_gemini_dialog_subtext">Gemini көмегімен экран бетіндегіні түсіну функциясын іске қосу үшін қосу</string>
   <string name="ai_services_update_dialog_title">Суреттерді сипаттау үшін %1$s қолданбасын жаңартыңыз</string>
   <string name="ai_services_update_dialog_message">Сурет сипаттамаларын тыңдау үшін Google Play-ден %1$s қолданбасының соңғы нұсқасын жүктеп алыңыз.\n\nЖүктеп алған соң, TalkBack параметрлеріне оралып, автоматты сурет сипаттамаларын қайта қосыңыз.</string>

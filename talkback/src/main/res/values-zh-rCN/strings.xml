@@ -421,8 +421,6 @@
   <string name="title_pref_talkback_gesture_detection">在 Backtalk 中处理手势</string>
   <string name="toast_pref_talkback_gesture_detection">请关闭 Backtalk，然后再次开启，即可激活此设置。</string>
   <string name="title_pref_auto_image_captioning">自动描述</string>
-  <string name="title_pref_gemini_settings">Gemini 设置</string>
-  <string name="title_pref_gemini_enabled">Gemini 语音指令</string>
   <string name="title_pref_category_automatic_description_summary">从 Backtalk 菜单中选择“描述图片”，即可获取由 AI 生成的详细图片描述。\n\n您还可以在焦点移到图片或图标上时自动获取描述。自动描述功能在未联网时也可正常运行。</string>
   <string name="title_pref_icon_detection">自动图标描述</string>
   <string name="title_pref_image_description">自动图片描述</string>
@@ -462,9 +460,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">仅限无标签的图标</string>
   <string name="title_pref_disable_auto_icon_detection">不描述图标</string>
   <string name="dialog_message_on_device_ai_model_download">在支持的应用中，当焦点位于图片上时，您会听到简短的描述。\n\n图片会在您的设备上进行处理，绝不会发送给 Google。\n\n由于生成式 AI 尚处于实验阶段，因此难免会犯错。继续操作即表示您同意《%1$s》。</string>
-  <string name="title_pref_enable_gemini_support">开启</string>
-  <string name="title_pref_disable_gemini_support">关闭</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini 已启用</string>
   <string name="summary_pref_gemini_support_disabled">Gemini 已停用</string>
   <string name="screen_dimmed">已隐藏屏幕画面</string>
   <string name="screen_brightness_restored">已显示屏幕画面</string>
@@ -1490,8 +1485,6 @@
   <string name="delete_icon_description_hint">已删除自动图标描述</string>
   <string name="delete_image_description_hint">已删除自动图片描述</string>
   <string name="delete_all_image_captioning_hint">已删除自动图片和图标描述</string>
-  <string name="gemini_enable_dialog_title">在 Backtalk 中使用 Gemini</string>
-  <string name="gemini_disable_dialog_message">使用 Gemini 了解屏幕内容</string>
   <string name="disable_gemini_dialog_subtext">开启即可使用 Gemini 了解屏幕内容</string>
   <string name="ai_services_update_dialog_title">更新“%1$s”应用即可获得图片描述</string>
   <string name="ai_services_update_dialog_message">如需系统朗读图片描述内容，请从 Google Play 下载最新版“%1$s”。\n\n下载完成后，请返回 Backtalk 设置，重新打开“自动图片描述”。</string>

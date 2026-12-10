@@ -364,8 +364,6 @@ Kontrolē, cik drīz pēc fokusa pārvietošanas tiek atskaņots TalkBack paziņ
   <string name="title_pref_talkback_gesture_detection">Žestu apstrāde funkcijā TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Izslēdziet un atkal ieslēdziet TalkBack, lai aktivizētu šo iestatījumu.</string>
   <string name="title_pref_auto_image_captioning">Automātiskie apraksti</string>
-  <string name="title_pref_gemini_settings">Gemini iestatījumi</string>
-  <string name="title_pref_gemini_enabled">Gemini balss komanda</string>
   <string name="title_pref_category_automatic_description_summary">Saņemiet detalizētus MI attēlu aprakstus, TalkBack izvēlnē atlasot vienumu “Aprakstīt attēlu”.\n\nVarat arī saņemt automātiskus aprakstus, izceļot attēlu vai ikonu. Automātiskie apraksti darbojas bez interneta savienojuma.</string>
   <string name="title_pref_icon_detection">Automātiski ikonu apraksti</string>
   <string name="title_pref_image_description">Automātiski attēlu apraksti</string>
@@ -405,9 +403,6 @@ Kontrolē, cik drīz pēc fokusa pārvietošanas tiek atskaņots TalkBack paziņ
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Tikai ikonas bez iezīmēm</string>
   <string name="title_pref_disable_auto_icon_detection">Neaprakstīt ikonas</string>
   <string name="dialog_message_on_device_ai_model_download">Izceļot attēlu atbalstītajās lietotnēs, tiks atskaņots īss apraksts.\n\nAttēli tiek apstrādāti jūsu ierīcē un nekad netiek sūtīti uzņēmumam Google.\n\nĢeneratīvais MI ir eksperimentāls rīks un pieļauj kļūdas. Turpinot jūs piekrītat šādiem noteikumiem: %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Ieslēgt</string>
-  <string name="title_pref_disable_gemini_support">Izslēgt</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ir iespējots</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ir atspējots</string>
   <string name="screen_dimmed">Ekrāns paslēpts</string>
   <string name="screen_brightness_restored">Ekrāns tiek rādīts</string>
@@ -1360,8 +1355,6 @@ Atbildē nesniedziet informāciju par formatējumu.</string>
   <string name="delete_icon_description_hint">Automātiskie ikonu apraksti ir izdzēsti.</string>
   <string name="delete_image_description_hint">Automātiskie attēlu apraksti ir izdzēsti.</string>
   <string name="delete_all_image_captioning_hint">Automātiskie attēlu un ikonu apraksti ir izdzēsti.</string>
-  <string name="gemini_enable_dialog_title">Gemini izmantošana funkcijā TalkBack</string>
-  <string name="gemini_disable_dialog_message">Ekrāna elementu izskaidrošana, izmantojot Gemini</string>
   <string name="disable_gemini_dialog_subtext">Ieslēdziet, lai iespējotu ekrāna elementu izskaidrošanu, izmantojot Gemini.</string>
   <string name="ai_services_update_dialog_title">Lai varētu aprakstīt attēlus, jāatjaunina lietotne %1$s</string>
   <string name="ai_services_update_dialog_message">Lai klausītos attēlu aprakstus, lejupielādējiet lietotnes %1$s jaunāko versiju no pakalpojuma Google Play.\n\nKad lejupielāde ir pabeigta, atgriezieties TalkBack iestatījumos un vēlreiz ieslēdziet automātiskos attēlu aprakstus.</string>

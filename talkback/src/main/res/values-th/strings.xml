@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">จัดการการแตะสัมผัสใน TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">ปิดและเปิด TalkBack ขึ้นมาใหม่เพื่อเปิดใช้การตั้งค่า</string>
   <string name="title_pref_auto_image_captioning">คำอธิบายอัตโนมัติ</string>
-  <string name="title_pref_gemini_settings">การตั้งค่า Gemini</string>
-  <string name="title_pref_gemini_enabled">คำสั่งเสียง Gemini</string>
   <string name="title_pref_category_automatic_description_summary">ดูคำอธิบายรูปภาพ AI โดยละเอียดเมื่อเลือก \\"อธิบายรูปภาพ\\" จากเมนู TalkBack\n\nรวมถึงยังดูคำอธิบายอัตโนมัติเมื่อโฟกัสที่รูปภาพหรือไอคอนหนึ่งๆ ได้ด้วย คำอธิบายอัตโนมัติสามารถทำงานได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต</string>
   <string name="title_pref_icon_detection">คำอธิบายไอคอนอัตโนมัติ</string>
   <string name="title_pref_image_description">คำอธิบายรูปภาพอัตโนมัติ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">เฉพาะไอคอนที่ไม่มีป้ายกำกับไว้</string>
   <string name="title_pref_disable_auto_icon_detection">ไม่ต้องอธิบายไอคอน</string>
   <string name="dialog_message_on_device_ai_model_download">คุณจะได้ยินคำอธิบายสั้นๆ เมื่อโฟกัสที่รูปภาพในแอปที่รองรับ\n\nรูปภาพได้รับการประมวลผลบนอุปกรณ์และจะไม่มีการส่งไปยัง Google\n\nGenerative AI อยู่ในขั้นทดลองจึงอาจทำงานผิดพลาดได้ การดำเนินการต่อหมายความว่าคุณยอมรับ%1$s</string>
-  <string name="title_pref_enable_gemini_support">เปิด</string>
-  <string name="title_pref_disable_gemini_support">ปิด</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini เปิดใช้อยู่</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ปิดใช้อยู่</string>
   <string name="screen_dimmed">ซ่อนหน้าจอแล้ว</string>
   <string name="screen_brightness_restored">กำลังแสดงหน้าจอ</string>
@@ -1361,8 +1356,6 @@
   <string name="delete_icon_description_hint">ลบคำอธิบายไอคอนอัตโนมัติแล้ว</string>
   <string name="delete_image_description_hint">ลบคำอธิบายรูปภาพอัตโนมัติแล้ว</string>
   <string name="delete_all_image_captioning_hint">ลบคำอธิบายรูปภาพและไอคอนอัตโนมัติแล้ว</string>
-  <string name="gemini_enable_dialog_title">ใช้ Gemini ใน TalkBack</string>
-  <string name="gemini_disable_dialog_message">ทำความเข้าใจหน้าจอด้วย Gemini</string>
   <string name="disable_gemini_dialog_subtext">เปิดเพื่อเปิดใช้การทำความเข้าใจหน้าจอด้วย Gemini</string>
   <string name="ai_services_update_dialog_title">อัปเดตแอป %1$s เพื่ออธิบายรูปภาพ</string>
   <string name="ai_services_update_dialog_message">อัปเดต %1$s เป็นเวอร์ชันล่าสุดจาก Google Play เพื่อฟังคำอธิบายรูปภาพ\n\nเมื่อการดาวน์โหลดเสร็จสมบูรณ์ ให้กลับมาที่การตั้งค่า TalkBack แล้วเปิดคำอธิบายรูปภาพอัตโนมัติอีกครั้ง</string>

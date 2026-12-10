@@ -365,8 +365,6 @@ Odak noktası taşındıktan sonra TalkBack\'in konuşma hızını belirler. Dah
   <string name="title_pref_talkback_gesture_detection">TalkBack\'teki hareketleri işleme</string>
   <string name="toast_pref_talkback_gesture_detection">Ayarı etkinleştirmek için TalkBack\'i kapatıp tekrar açın.</string>
   <string name="title_pref_auto_image_captioning">Otomatik açıklamalar</string>
-  <string name="title_pref_gemini_settings">Gemini ayarları</string>
-  <string name="title_pref_gemini_enabled">Gemini Sesli Komutu</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack menüsündeki \\"Resmi açıkla\\" seçeneğini kullanarak yapay zeka destekli ayrıntılı resim açıklamaları alabilirsiniz.\n\nBir resme veya simgeye odaklandığınızda da otomatik açıklamalar alabilirsiniz. Otomatik açıklamalar, internet bağlantısı olmadan çalışır.</string>
   <string name="title_pref_icon_detection">Otomatik simge açıklamaları</string>
   <string name="title_pref_image_description">Otomatik resim açıklamaları</string>
@@ -406,9 +404,6 @@ Odak noktası taşındıktan sonra TalkBack\'in konuşma hızını belirler. Dah
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Yalnızca etiketsiz simgeler</string>
   <string name="title_pref_disable_auto_icon_detection">Simgeler açıklanmasın</string>
   <string name="dialog_message_on_device_ai_model_download">Desteklenen uygulamalarda bir resme odaklandığınızda kısa açıklamasını duyarsınız.\n\nResimler cihazınızda işlenir ve hiçbir zaman Google\'a gönderilmez.\n\nÜretken yapay zeka deneysel bir teknoloji olduğundan hata yapabilir. Devam ederek %1$s hükümlerini kabul edersiniz.</string>
-  <string name="title_pref_enable_gemini_support">Açık</string>
-  <string name="title_pref_disable_gemini_support">Kapalı</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini etkinleştirildi</string>
   <string name="summary_pref_gemini_support_disabled">Gemini devre dışı bırakıldı</string>
   <string name="screen_dimmed">Ekran gizlendi</string>
   <string name="screen_brightness_restored">Ekran gösteriliyor</string>
@@ -1360,8 +1355,6 @@ Yanıtınızda Markdown kullanmayın.</string>
   <string name="delete_icon_description_hint">Otomatik simge açıklamaları silindi</string>
   <string name="delete_image_description_hint">Otomatik resim açıklamaları silindi</string>
   <string name="delete_all_image_captioning_hint">Otomatik resim ve simge açıklamaları silindi</string>
-  <string name="gemini_enable_dialog_title">TalkBack\'te Gemini\'ı kullanın</string>
-  <string name="gemini_disable_dialog_message">Gemini ile ekrandakileri anlama</string>
   <string name="disable_gemini_dialog_subtext">Gemini ile ekrandakileri anlamak için bu özelliği etkinleştirin</string>
   <string name="ai_services_update_dialog_title">Resimlerin açıklanması için %1$s uygulamasını güncelleyin</string>
   <string name="ai_services_update_dialog_message">Resim açıklamalarını duymak için Google Play\'den %1$s uygulamasının en yeni sürümünü indirin.\n\nİndirme işlemi tamamlandıktan sonra TalkBack ayarlarına geri dönüp otomatik resim açıklamalarını tekrar etkinleştirin.</string>

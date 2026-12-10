@@ -365,8 +365,6 @@ Nadzoruje, kako hitro funkcija TalkBack govori po premiku fokusa. S krajšo zaka
   <string name="title_pref_talkback_gesture_detection">Zaznava potez v funkciji TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Nastavitev aktivirate tako, da funkcijo TalkBack izklopite in jo znova vklopite.</string>
   <string name="title_pref_auto_image_captioning">Samodejni opisi</string>
-  <string name="title_pref_gemini_settings">Nastavitve Geminija</string>
-  <string name="title_pref_gemini_enabled">Glasovni ukaz za Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Ko v meniju funkcije TalkBack izberete »Opis slike«, si lahko ogledate podrobne opise slik, generirane z umetno inteligenco.\n\nKo fokus premaknete na sliko ali ikono, si lahko ogledate tudi samodejne opise. Samodejni opisi delujejo brez internetne povezave.</string>
   <string name="title_pref_icon_detection">Samodejni opisi ikon</string>
   <string name="title_pref_image_description">Samodejni opisi slik</string>
@@ -406,9 +404,6 @@ Nadzoruje, kako hitro funkcija TalkBack govori po premiku fokusa. S krajšo zaka
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Samo ikone brez oznake</string>
   <string name="title_pref_disable_auto_icon_detection">Ne opisuj ikon</string>
   <string name="dialog_message_on_device_ai_model_download">Ko v podprtih aplikacijah fokus premaknete na sliko, slišite kratek opis.\n\nSlike se obdelajo v napravi in se nikoli ne pošljejo Googlu.\n\nGenerativna umetna inteligenca je preizkusna, zato bo delala napake. Z nadaljevanjem potrjujete, da se strinjate z naslednjim: %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Vklopljeno</string>
-  <string name="title_pref_disable_gemini_support">Izklopljeno</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini je omogočen</string>
   <string name="summary_pref_gemini_support_disabled">Gemini je onemogočen</string>
   <string name="screen_dimmed">Zaslon je zatemnjen</string>
   <string name="screen_brightness_restored">Zaslon je znova osvetljen</string>
@@ -1360,8 +1355,6 @@ V odgovor ne vključi nobenih oznak.</string>
   <string name="delete_icon_description_hint">Samodejni opisi ikon so izbrisani</string>
   <string name="delete_image_description_hint">Samodejni opisi slik so izbrisani</string>
   <string name="delete_all_image_captioning_hint">Samodejni opisi slik in ikon so izbrisani</string>
-  <string name="gemini_enable_dialog_title">Uporaba Geminija v funkciji TalkBack</string>
-  <string name="gemini_disable_dialog_message">Razumevanje zaslona z Geminijem</string>
   <string name="disable_gemini_dialog_subtext">Vklopite, če želite omogočiti razumevanje zaslona z Geminijem</string>
   <string name="ai_services_update_dialog_title">Posodobitev aplikacije %1$s za opisovanje slik</string>
   <string name="ai_services_update_dialog_message">Če želite slišati opise slik, prenesite najnovejšo različico aplikacije %1$s iz Googla Play.\n\nKo je aplikacija prenesena, se vrnite v nastavitve funkcije TalkBack in znova vklopite samodejne opise slik.</string>

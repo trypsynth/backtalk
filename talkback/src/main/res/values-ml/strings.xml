@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack-ൽ ജെസ്‌ച്ചറുകൾ കെെകാര്യം ചെയ്യുക</string>
   <string name="toast_pref_talkback_gesture_detection">ക്രമീകരണം സജീവമാക്കാൻ TalkBack ഓഫാക്കി വീണ്ടും ഓണാക്കുക.</string>
   <string name="title_pref_auto_image_captioning">സ്വയമേവയുള്ള വിവരണങ്ങൾ</string>
-  <string name="title_pref_gemini_settings">Gemini ക്രമീകരണം</string>
-  <string name="title_pref_gemini_enabled">Gemini ശബ്ദ കമാൻഡ്</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack മെനുവിൽ നിന്ന് നിങ്ങൾ \“ചിത്രം വിവരിക്കുക\” തിരഞ്ഞെടുക്കുമ്പോൾ, AI ചിത്രത്തിന്റെ വിശദമായ വിവരണങ്ങൾ നേടുക.\n\nനിങ്ങൾ ഒരു ചിത്രം അല്ലെങ്കിൽ ഐക്കൺ ഫോക്കസ് ചെയ്യുമ്പോൾ സ്വയമേവയുള്ള വിവരണങ്ങളും നിങ്ങൾക്ക് നേടാം. ഇന്റർനെറ്റ് കണക്ഷനില്ലാതെ തന്നെ സ്വയമേവയുള്ള വിവരണങ്ങൾ പ്രവർത്തിക്കും.</string>
   <string name="title_pref_icon_detection">സ്വയമേവയുള്ള ഐക്കൺ വിവരണങ്ങൾ</string>
   <string name="title_pref_image_description">സ്വയമേവയുള്ള ചിത്ര വിവരണങ്ങൾ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">ലേബൽ ചെയ്യാത്ത ഐക്കണുകൾക്ക് മാത്രം</string>
   <string name="title_pref_disable_auto_icon_detection">ഐക്കണുകൾ വിവരിക്കരുത്</string>
   <string name="dialog_message_on_device_ai_model_download">പിന്തുണയുള്ള ആപ്പുകളിലെ ചിത്രത്തിൽ ഫോക്കസ് ചെയ്യുമ്പോൾ നിങ്ങളൊരു ഹ്രസ്വ വിവരണം കേൾക്കും.\n\nചിത്രങ്ങൾ നിങ്ങളുടെ ഉപകരണത്തിലാണ് പ്രോസസ് ചെയ്യുന്നത്, അവ ഒരിക്കലും Google-ലേക്ക് അയയ്ക്കില്ല.\n\nജനറേറ്റീവ് AI പരീക്ഷണാത്മകമാണ്, അത് തെറ്റുകൾ വരുത്തും. തുടരുന്നതിലൂടെ, നിങ്ങൾ %1$s അംഗീകരിക്കുന്നു.</string>
-  <string name="title_pref_enable_gemini_support">ഓണാണ്</string>
-  <string name="title_pref_disable_gemini_support">ഓഫാണ്</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini പ്രവർത്തനക്ഷമമാണ്</string>
   <string name="summary_pref_gemini_support_disabled">Gemini പ്രവർത്തനരഹിതമാണ്</string>
   <string name="screen_dimmed">സ്ക്രീൻ മറച്ചിരിക്കുന്നു</string>
   <string name="screen_brightness_restored">സ്ക്രീൻ കാണിക്കുന്നു</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">സ്വയമേവയുള്ള ഐക്കൺ വിവരണങ്ങൾ ഇല്ലാതാക്കി</string>
   <string name="delete_image_description_hint">സ്വയമേവയുള്ള ചിത്ര വിവരണങ്ങൾ ഇല്ലാതാക്കി</string>
   <string name="delete_all_image_captioning_hint">സ്വയമേവയുള്ള ചിത്ര, ഐക്കൺ വിവരണങ്ങൾ ഇല്ലാതാക്കി</string>
-  <string name="gemini_enable_dialog_title">TalkBack-ൽ Gemini ഉപയോഗിക്കുക</string>
-  <string name="gemini_disable_dialog_message">Gemini ഉപയോഗിച്ചുള്ള സ്ക്രീൻ മനസ്സിലാക്കൽ</string>
   <string name="disable_gemini_dialog_subtext">Gemini ഉപയോഗിച്ചുള്ള സ്ക്രീൻ മനസ്സിലാക്കൽ പ്രവർത്തനക്ഷമമാക്കാൻ ഓണാക്കുക</string>
   <string name="ai_services_update_dialog_title">ചിത്രങ്ങൾ വിവരിക്കുന്നതിന് %1$s ആപ്പ് അപ്‌ഡേറ്റ് ചെയ്യുക</string>
   <string name="ai_services_update_dialog_message">ചിത്രത്തിന്റെ വിവരണങ്ങൾ കേൾക്കുന്നതിന്, Google Play-യിൽ നിന്ന് %1$s  എന്നതിന്റെ ഏറ്റവും പുതിയ പതിപ്പ് നേടുക.\n\nഡൗൺലോഡ് ചെയ്യുന്നത് പൂർത്തിയായി കഴിഞ്ഞ്, TalkBack ക്രമീകരണത്തിലേക്ക് മടങ്ങിയെത്തി ചിത്രത്തിന്റെ സ്വയമേവയുള്ള വിവരണങ്ങൾ വീണ്ടും ഓണാക്കുക.</string>

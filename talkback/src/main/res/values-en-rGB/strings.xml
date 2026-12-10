@@ -365,8 +365,6 @@ Delays below 0.3 seconds will change double-tap to activate to two-finger tap to
   <string name="title_pref_talkback_gesture_detection">Handle gestures in Backtalk</string>
   <string name="toast_pref_talkback_gesture_detection">Turn Backtalk off then on again to activate the setting.</string>
   <string name="title_pref_auto_image_captioning">Automatic descriptions</string>
-  <string name="title_pref_gemini_settings">Gemini settings</string>
-  <string name="title_pref_gemini_enabled">Gemini voice command</string>
   <string name="title_pref_category_automatic_description_summary">Get detailed AI image descriptions when you select \'Describe image\' from the Backtalk menu.\n\nYou can also get automatic descriptions when you focus on an image or icon. Automatic descriptions work without an Internet connection.</string>
   <string name="title_pref_icon_detection">Automatic icon descriptions</string>
   <string name="title_pref_image_description">Automatic image descriptions</string>
@@ -406,9 +404,6 @@ Delays below 0.3 seconds will change double-tap to activate to two-finger tap to
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Unlabelled icons only</string>
   <string name="title_pref_disable_auto_icon_detection">Don\'t describe icons</string>
   <string name="dialog_message_on_device_ai_model_download">You’ll hear a brief description when you focus on an image in supported apps.\n\nImages are processed on your device and never sent to Google.\n\nGenerative AI is experimental, so it will make mistakes. By continuing, you agree to the %1$s.</string>
-  <string name="title_pref_enable_gemini_support">On</string>
-  <string name="title_pref_disable_gemini_support">Off</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini is enabled</string>
   <string name="summary_pref_gemini_support_disabled">Gemini is disabled</string>
   <string name="screen_dimmed">Screen hidden</string>
   <string name="screen_brightness_restored">Showing screen</string>
@@ -1360,8 +1355,6 @@ Do not use any markdown in your response.</string>
   <string name="delete_icon_description_hint">Automatic icon descriptions deleted</string>
   <string name="delete_image_description_hint">Automatic image descriptions deleted</string>
   <string name="delete_all_image_captioning_hint">Automatic image and icon descriptions deleted</string>
-  <string name="gemini_enable_dialog_title">Use Gemini in Backtalk</string>
-  <string name="gemini_disable_dialog_message">Screen understanding with Gemini</string>
   <string name="disable_gemini_dialog_subtext">Turn on to enable screen understanding with Gemini</string>
   <string name="ai_services_update_dialog_title">Update %1$s app to describe images</string>
   <string name="ai_services_update_dialog_message">To hear image descriptions, get the latest version of %1$s from Google Play.\n\nOnce downloading is complete, come back to Backtalk settings and turn on automatic image descriptions again.</string>

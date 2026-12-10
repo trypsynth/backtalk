@@ -365,8 +365,6 @@ Atzerapena 0,3 segundokoa baino gutxiagokoa bada, elementuak 2 hatzekin aktibat
   <string name="title_pref_talkback_gesture_detection">Kudeatu TalkBack-en keinuak</string>
   <string name="toast_pref_talkback_gesture_detection">Ezarpena aktibatzeko, desaktibatu TalkBack eta, gero, aktiba ezazu berriro.</string>
   <string name="title_pref_auto_image_captioning">Azalpen automatikoak</string>
-  <string name="title_pref_gemini_settings">Gemini-ren ezarpenak</string>
-  <string name="title_pref_gemini_enabled">Gemini-ren ahozko aginduak</string>
   <string name="title_pref_category_automatic_description_summary">Lortu irudien AA bidezko azalpen xehatuak TalkBack-en menuan \\"Azaldu irudi hau\\" hautatuta.\n\nHalaber, irudi edo ikono bat fokuratuta lor ditzakezu azalpen automatikoak. Azalpen automatikoek ez dute Interneteko konexiorik behar.</string>
   <string name="title_pref_icon_detection">Ikonoen azalpen automatikoak</string>
   <string name="title_pref_image_description">Irudien azalpen automatikoak</string>
@@ -406,9 +404,6 @@ Atzerapena 0,3 segundokoa baino gutxiagokoa bada, elementuak 2 hatzekin aktibat
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Etiketatu gabeko ikonoak soilik</string>
   <string name="title_pref_disable_auto_icon_detection">Ez azaldu ikonoak</string>
   <string name="dialog_message_on_device_ai_model_download">Azalpen labur bat entzungo duzu aplikazio bateragarrietan irudi bat fokuratzean.\n\nIrudiak gailuan prozesatzen dira eta ez dira inoiz bidaltzen Google-ra.\n\nAA generatiboa esperimentala da; beraz, akatsak egingo ditu. Aurrera eginez gero, onartu egingo dituzu %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Aktibatuta</string>
-  <string name="title_pref_disable_gemini_support">Desaktibatuta</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini gaituta dago</string>
   <string name="summary_pref_gemini_support_disabled">Gemini desgaituta dago</string>
   <string name="screen_dimmed">Pantaila ezkutatu da</string>
   <string name="screen_brightness_restored">Pantaila ikusgai dago</string>
@@ -1360,8 +1355,6 @@ Ez erabili markatzerik erantzunean.</string>
   <string name="delete_icon_description_hint">Ezabatu dira ikonoen azalpen automatikoak</string>
   <string name="delete_image_description_hint">Ezabatu dira irudien azalpen automatikoak</string>
   <string name="delete_all_image_captioning_hint">Ezabatu dira irudi eta ikonoen azalpen automatikoak</string>
-  <string name="gemini_enable_dialog_title">Erabili Gemini TalkBack-en</string>
-  <string name="gemini_disable_dialog_message">Gemini bidez pantaila ulertzea</string>
   <string name="disable_gemini_dialog_subtext">Aktiba ezazu Gemini bidez pantaila ulertzeko aukera gaitzeko</string>
   <string name="ai_services_update_dialog_title">Eguneratu %1$s aplikazioa irudien azalpenak lortzeko</string>
   <string name="ai_services_update_dialog_message">Irudien azalpenak entzuteko, eskuratu %1$s aplikazioaren azken bertsioa Google Play-n.\n\nDeskargatu ondoren, itzuli TalkBack-en ezarpenetara eta aktibatu irudien azalpen automatikoak berriro.</string>

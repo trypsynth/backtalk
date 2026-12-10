@@ -365,8 +365,6 @@ Vertragings onder 0,3 sekondes sal Dubbeltik om te Aktiveer verander na Tweeving
   <string name="title_pref_talkback_gesture_detection">Hanteer gebare in TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Skakel TalkBack af en dan weer aan om die instelling te aktiveer.</string>
   <string name="title_pref_auto_image_captioning">Outomatiese beskrywings</string>
-  <string name="title_pref_gemini_settings">Gemini-instellings</string>
-  <string name="title_pref_gemini_enabled">Gemini-stemopdrag</string>
   <string name="title_pref_category_automatic_description_summary">Kry gedetailleerde AI-prentbeskrywings wanneer jy \“Beskryf prent\” op die TalkBack-kieslys kies.\n\nJy kan ook outomatiese beskrywings kry wanneer jy op ’n prent of ikoon fokus. Outomatiese beskrywings werk sonder ’n internetverbinding.</string>
   <string name="title_pref_icon_detection">Outomatiese ikoonbeskrywings</string>
   <string name="title_pref_image_description">Outomatiese prentbeskrywings</string>
@@ -406,9 +404,6 @@ Vertragings onder 0,3 sekondes sal Dubbeltik om te Aktiveer verander na Tweeving
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Net etiketlose ikone</string>
   <string name="title_pref_disable_auto_icon_detection">Moenie ikone beskryf nie</string>
   <string name="dialog_message_on_device_ai_model_download">Jy sal ’n kort beskrywing hoor wanneer jy op ’n prent in gesteunde apps fokus.\n\nPrente word op jou toestel verwerk en word nooit na Google toe gestuur nie.\n\nGeneratiewe AI is eksperimenteel en dit sal dus foute maak. Deur voort te gaan, stem jy in tot %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Aan</string>
-  <string name="title_pref_disable_gemini_support">Af</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini is geaktiveer</string>
   <string name="summary_pref_gemini_support_disabled">Gemini is gedeaktiveer</string>
   <string name="screen_dimmed">Skerm word versteek</string>
   <string name="screen_brightness_restored">Wys tans skerm</string>
@@ -1360,8 +1355,6 @@ Moenie enige Markdown in jou antwoord gebruik nie.</string>
   <string name="delete_icon_description_hint">Outomatiese ikoonbeskrywings is uitgevee</string>
   <string name="delete_image_description_hint">Outomatiese prentbeskrywings is uitgevee</string>
   <string name="delete_all_image_captioning_hint">Outomatiese prent- en ikoonbeskrywings is uitgevee</string>
-  <string name="gemini_enable_dialog_title">Gebruik Gemini in TalkBack</string>
-  <string name="gemini_disable_dialog_message">Skermbegrip met Gemini</string>
   <string name="disable_gemini_dialog_subtext">Skakel aan om skermbegrip met Gemini te aktiveer</string>
   <string name="ai_services_update_dialog_title">Dateer %1$s-app op om prente te beskryf</string>
   <string name="ai_services_update_dialog_message">Kry die jongste weergawe van %1$s van Google Play af om prentbeskrywings te hoor.\n\nSodra dit klaar afgelaai is, kom terug na TalkBack-instellings en skakel weer outomatiese prentbeskrywings aan.</string>

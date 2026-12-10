@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">ჟესტების გაშიფვრა TalkBack-ში</string>
   <string name="toast_pref_talkback_gesture_detection">გამორთეთ და შემდეგ ისევ ჩართეთ TalkBack პარამეტრის გასააქტიურებლად.</string>
   <string name="title_pref_auto_image_captioning">ავტომატური აღწერილობები</string>
-  <string name="title_pref_gemini_settings">Gemini-ს პარამეტრები</string>
-  <string name="title_pref_gemini_enabled">Gemini ხმოვანი ბრძანება</string>
   <string name="title_pref_category_automatic_description_summary">მიიღეთ გენერაციული სურათის დეტალური აღწერები \“Describe image\”-ის არჩევისას TalkBack მენიუდან.\n\nავტომატური აღწერების მიღება სურათის ან ხატულას ფოკუსში მოქცევის დროსაც შეგიძლიათ. ავტომატური აღწერები ინტერნეტ-კავშირის გარეშეც მუშაობს.</string>
   <string name="title_pref_icon_detection">ხატულას ავტომატური აღწერები</string>
   <string name="title_pref_image_description">სურათის ავტომატური აღწერები</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">მხოლოდ ულეიბლო ხატულები</string>
   <string name="title_pref_disable_auto_icon_detection">არ აღიწეროს ხატულები</string>
   <string name="dialog_message_on_device_ai_model_download">მოისმენთ მოკლე აღწერას, როდესაც ფოკუსში მოაქცევთ სურათს მხარდაჭერილ აპებში.\n\nსურათები მუშავდება თქვენს მოწყობილობაში და არასდროს ეგზავნება Google-ს.\n\nგენერაციული ხელოვნური ინტელექტი ექსპერიმენტულია, შესაბამისად, დაუშვებს შეცდომებს. გაგრძელებით თქვენ ეთანხმებით %1$s-ს.</string>
-  <string name="title_pref_enable_gemini_support">ჩართული</string>
-  <string name="title_pref_disable_gemini_support">გამორთული</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ჩართულია</string>
   <string name="summary_pref_gemini_support_disabled">Gemini გათიშულია</string>
   <string name="screen_dimmed">ეკრანი დამალულია</string>
   <string name="screen_brightness_restored">ეკრანი ნაჩვენებია</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">ხატულას ავტომატური აღწერა წაიშალა</string>
   <string name="delete_image_description_hint">სურათის ავტომატური აღწერა წაიშალა</string>
   <string name="delete_all_image_captioning_hint">სურათის და ხატულას ავტომატური აღწერა წაიშალა</string>
-  <string name="gemini_enable_dialog_title">Gemini-ს გამოყენება TalkBack-ში</string>
-  <string name="gemini_disable_dialog_message">ეკრანის აღქმა Gemini-ს მეშვეობით</string>
   <string name="disable_gemini_dialog_subtext">ჩართეთ Gemini-ს მეშვეობით ეკრანის აღქმის ჩასართავად</string>
   <string name="ai_services_update_dialog_title">სურათების აღწერისთვის განაახლეთ %1$s აპი</string>
   <string name="ai_services_update_dialog_message">თუ გსურთ მოისმინოთ სურათის აღწერები, Google Play-დან ჩამოტვირთეთ %1$s-ის უახლესი ვერსია.\n\nჩამოტვირთვის დასრულების შემდეგ დაბრუნდით TalkBack-ის პარამეტრებში და ხელახლა ჩართეთ სურათის ავტომატური აღწერები.</string>

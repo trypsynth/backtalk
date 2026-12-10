@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">‏TalkBack میں اشاروں کو ہینڈل کریں</string>
   <string name="toast_pref_talkback_gesture_detection">‏ترتیب کو فعال کرنے کے لیے TalkBack کو آف کریں اور پھر دوبارہ آن کریں۔</string>
   <string name="title_pref_auto_image_captioning">خودکار تفصیلات</string>
-  <string name="title_pref_gemini_settings">‏‫Gemini کی ترتیبات</string>
-  <string name="title_pref_gemini_enabled">‏Gemini صوتی کمانڈ</string>
   <string name="title_pref_category_automatic_description_summary">‏جب آپ TalkBack مینو سے /\"تصویر کی وضاحت کریں/\" کو منتخب کرتے ہیں تو تفصیلی AI سے تخلیق کردہ تصویر کی تفصیلات حاصل کریں۔\n\nجب آپ کسی تصویر یا آئیکن پر فوکس کرتے ہیں تو آپ خودکار تفصیلات بھی حاصل کر سکتے ہیں۔ خودکار تفصیلات انٹرنیٹ کنکشن کے بغیر کام نہیں کرتی ہیں۔</string>
   <string name="title_pref_icon_detection">خودکار آئیکن کی تفصیلات</string>
   <string name="title_pref_image_description">خودکار تصویر کی تفصیلات</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">صرف بغیر لیبل والے آئیکنز</string>
   <string name="title_pref_disable_auto_icon_detection">آئیکنز کی وضاحت نہ کریں</string>
   <string name="dialog_message_on_device_ai_model_download">‏جب آپ تعاون یافتہ ایپس میں کسی تصویر پر فوکس کرتے ہیں تو آپ کو ایک مختصر تفصیل سنائی دے گی۔\n\nتصاویر آپ کے آلہ پر پروسیس کی جاتی ہیں اور کبھی بھی Google کو نہیں بھیجی جاتی ہیں۔\n\nتخلیق کر سکنے والا AI تجرباتی ہے، اس لئے اس سے غلطیاں سرزد ہوں گی۔ جاری رکھ کر، آپ %1$s سے متفق ہیں۔</string>
-  <string name="title_pref_enable_gemini_support">آن ہے</string>
-  <string name="title_pref_disable_gemini_support">آف ہے</string>
-  <string name="summary_pref_gemini_support_enabled">‏Gemini فعال ہے</string>
   <string name="summary_pref_gemini_support_disabled">‏Gemini غیر فعال ہے</string>
   <string name="screen_dimmed">اسکرین چھپا دی گئی</string>
   <string name="screen_brightness_restored">اسکرین دکھا رہا ہے</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">خودکار آئیکن کی تفصیلات حذف ہو گئیں</string>
   <string name="delete_image_description_hint">خودکار تصویر کی تفصیلات حذف ہو گئیں</string>
   <string name="delete_all_image_captioning_hint">خودکار تصویر اور آئیکن کی تفصیلات حذف ہو گئیں</string>
-  <string name="gemini_enable_dialog_title">‏TalkBack میں Gemini کا استعمال کریں</string>
-  <string name="gemini_disable_dialog_message">‏Gemini کے ساتھ اسکرین کو سمجھنا</string>
   <string name="disable_gemini_dialog_subtext">‏Gemini کے ساتھ اسکرین کو سمجھنے کو فعال کرنے کے لیے آن کریں</string>
   <string name="ai_services_update_dialog_title">تصاویر کی وضاحت کرنے کے لیے %1$s ایپ کو اپ ڈیٹ کریں</string>
   <string name="ai_services_update_dialog_message">‏تصویر کی تفصیلات سننے کے لیے، Google Play سے %1$s تازہ ترین ورژن حاصل کریں۔\n\nڈاؤن لوڈ مکمل ہونے کے بعد، TalkBack کی ترتیبات پر واپس جائیں اور خودکار تصویر کی تفصیلات کو دوبارہ آن کریں۔</string>

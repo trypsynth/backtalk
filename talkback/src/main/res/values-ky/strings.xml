@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack\'теги жаңсоолорду тууралоо</string>
   <string name="toast_pref_talkback_gesture_detection">Параметрди иштетүү үчүн TalkBack\'ти өчүрүп, кайра күйгүзүңүз.</string>
   <string name="title_pref_auto_image_captioning">Автоматтык учкай маалыматтар</string>
-  <string name="title_pref_gemini_settings">Gemini параметрлери</string>
-  <string name="title_pref_gemini_enabled">Gemini үн буйругу</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack менюсунан \\"Сүрөт тууралуу учкай маалымат\\" баскычын басып, жасалма интеллекттин жардамы менен сүрөттөр тууралуу толук маалыматты уга аласыз.\n\nОшондой эле сүрөткө же сүрөтчөгө өткөндө учкай маалыматты автоматтык түрдө ала аласыз. Автоматтык сүрөттөмөлөр Интернет байланышы жок иштейт.</string>
   <string name="title_pref_icon_detection">Сүрөтчөлөр тууралуу автоматтык учкай маалыматтар</string>
   <string name="title_pref_image_description">Сүрөттөр тууралуу автоматтык учкай маалыматтар</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Белгиленбеген сүрөтчөлөр гана</string>
   <string name="title_pref_disable_auto_icon_detection">Сүрөтчөлөр тууралуу учкай маалымат берилбесин</string>
   <string name="dialog_message_on_device_ai_model_download">Курсорду колдоого алынган колдонмодогу сүрөткө алып барганыңызда, анын кыскача сүрөттөмөсүн угасыз.\n\nСүрөттөр түзмөгүңүздө гана иштетилип, Google\'га жөнөтүлбөйт.\n\nГенеративдүү жасалма интеллект сынамык режимде иштеп жаткандыктан, ката кетириши мүмкүн. Улантуу менен, %1$s шарттарына макулдугуңузду билдиресиз.</string>
-  <string name="title_pref_enable_gemini_support">Күйүк</string>
-  <string name="title_pref_disable_gemini_support">Өчүк</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini иштетилди</string>
   <string name="summary_pref_gemini_support_disabled">Gemini өчүрүлдү</string>
   <string name="screen_dimmed">Экран жашырылды</string>
   <string name="screen_brightness_restored">Экран көрсөтүлүүдө</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Сүрөтчөлөрдүн автоматтык түшүндүрмөлөрү өчүрүлдү</string>
   <string name="delete_image_description_hint">Сүрөттөрдүн автоматтык түшүндүрмөлөрү өчүрүлдү</string>
   <string name="delete_all_image_captioning_hint">Сүрөттөр менен сүрөтчөлөрдүн автоматтык түшүндүрмөлөрү өчүрүлдү</string>
-  <string name="gemini_enable_dialog_title">Gemini\'ды TalkBack\'те колдонуу</string>
-  <string name="gemini_disable_dialog_message">Экрандагыны Gemini менен түшүнүү</string>
   <string name="disable_gemini_dialog_subtext">Экрандагыны Gemini менен түшүнүү үчүн күйгүзүңүз</string>
   <string name="ai_services_update_dialog_title">Сүрөттөр жөнүндө учкай маалыматты алуу үчүн %1$s колдонмосун жаңыртыңыз</string>
   <string name="ai_services_update_dialog_message">Сүрөттөрдүн учкай маалыматын угуу үчүн Google Play\'ден %1$s колдонмосунун эң акыркы версиясын жүктөп алыңыз.\n\nЖүктөп алгандан кийин TalkBack параметрлерине кайтып, сүрөттөрдүн автоматтык учкай маалыматын кайрадан күйгүзүңүз.</string>

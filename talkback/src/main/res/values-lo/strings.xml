@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">ຈັດການທ່າທາງໃນ TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">ປິດ TalkBack ແລ້ວເປີດຄືນໃໝ່ເພື່ອເປີດໃຊ້ການຕັ້ງຄ່າ.</string>
   <string name="title_pref_auto_image_captioning">ຄຳອະທິບາຍອັດຕະໂນມັດ</string>
-  <string name="title_pref_gemini_settings">ການຕັ້ງຄ່າ Gemini</string>
-  <string name="title_pref_gemini_enabled">ຄຳສັ່ງສຽງ Gemini</string>
   <string name="title_pref_category_automatic_description_summary">ຮັບຄຳອະທິບາຍຮູບ AI ແບບລະອຽດເມື່ອທ່ານເລືອກ \“ອະທິບາຍຮູບ\” ຈາກເມນູ TalkBack.\n\nທ່ານຍັງສາມາດຮັບຄຳອະທິບາຍອັດຕະໂນມັດໄດ້ນຳເມື່ອທ່ານໂຟກັສຢູ່ທີ່ຮູບ ຫຼື ໄອຄອນ. ຄໍາອະທິບາຍອັດຕະໂນມັດເຮັດວຽກໂດຍບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ.</string>
   <string name="title_pref_icon_detection">ຄຳອະທິບາຍໄອຄອນອັດຕະໂນມັດ</string>
   <string name="title_pref_image_description">ຄຳອະທິບາຍຮູບອັດຕະໂນມັດ</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">ໄອຄອນທີ່ບໍ່ມີປ້າຍກຳກັບເທົ່ານັ້ນ</string>
   <string name="title_pref_disable_auto_icon_detection">ຢ່າອະທິບາຍໄອຄອນ</string>
   <string name="dialog_message_on_device_ai_model_download">ທ່ານຈະໄດ້ຍິນຄຳອະທິບາຍສັ້ນໆເມື່ອທ່ານໂຟກັສໃສ່ຮູບພາບໃນແອັບທີ່ຮອງຮັບ.\n\nຮູບພາບຖືກປະມວນຜົນຢູ່ອຸປະກອນຂອງທ່ານ ແລະ ຈະບໍ່ມີການສົ່ງໄປຫາ Google.\n\nAI ສ້າງເນື້ອຫາເປັນເວີຊັນທົດລອງ, ດັ່ງນັ້ນມັນຈຶ່ງອາດເຮັດວຽກຜິດພາດໄດ້. ໂດຍການສືບຕໍ່, ແມ່ນຖືວ່າທ່ານຍອມຮັບ %1$s.</string>
-  <string name="title_pref_enable_gemini_support">ເປີດ</string>
-  <string name="title_pref_disable_gemini_support">ປິດ</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ຖືກເປີດການນຳໃຊ້ຢູ່</string>
   <string name="summary_pref_gemini_support_disabled">Gemini ຖືກປິດການນຳໃຊ້ຢູ່</string>
   <string name="screen_dimmed">ເຊື່ອງໜ້າຈໍແລ້ວ</string>
   <string name="screen_brightness_restored">ກຳລັງສະແດງໜ້າຈໍ</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">ລຶບຄຳອະທິບາຍໄອຄອນອັດຕະໂນມັດແລ້ວ</string>
   <string name="delete_image_description_hint">ລຶບຄຳອະທິບາຍຮູບອັດຕະໂນມັດແລ້ວ</string>
   <string name="delete_all_image_captioning_hint">ລຶບຄຳອະທິບາຍຮູບ ແລະ ໄອຄອນອັດຕະໂນມັດແລ້ວ</string>
-  <string name="gemini_enable_dialog_title">ໃຊ້ Gemini ໃນ TalkBack</string>
-  <string name="gemini_disable_dialog_message">ຄວາມເຂົ້າໃຈໜ້າຈໍດ້ວຍ Gemini</string>
   <string name="disable_gemini_dialog_subtext">ເປີດເພື່ອເປີດການນຳໃຊ້ຄວາມເຂົ້າໃຈໜ້າຈໍດ້ວຍ Gemini</string>
   <string name="ai_services_update_dialog_title">ອັບເດດແອັບ %1$s ເພື່ອອະທິບາຍຮູບ</string>
   <string name="ai_services_update_dialog_message">ເພື່ອຟັງຄຳອະທິບາຍຮູບ, ກະລຸນາອັບເດດ %1$s ເປັນເວີຊັນຫຼ້າສຸດຈາກ Google Play.\n\nເມື່ອການດາວໂຫຼດສຳເລັດ, ໃຫ້ກັບຄືນມາຫາການຕັ້ງຄ່າ TalkBack ແລ້ວເປີດຄຳອະທິບາຍຮູບອັດຕະໂນມັດອີກຄັ້ງ.</string>

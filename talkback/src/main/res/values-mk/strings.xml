@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">Управувајте со движењата во TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Исклучете го, па вклучете го TalkBack повторно за да ја активирате поставката.</string>
   <string name="title_pref_auto_image_captioning">Автоматски описи</string>
-  <string name="title_pref_gemini_settings">Поставки за Gemini</string>
-  <string name="title_pref_gemini_enabled">Гласовна наредба за Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Добивајте детални описи на слики со AI кога ќе изберете „Опиши слика“ од менито TalkBack.\n\nМоже да добивате и автоматски описи кога ќе се фокусирате на слика или икона. Автоматските описи функционираат без интернет-врска.</string>
   <string name="title_pref_icon_detection">Автоматски описи на иконите</string>
   <string name="title_pref_image_description">Автоматски описи на сликите</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Само неетикетираните икони</string>
   <string name="title_pref_disable_auto_icon_detection">Не опишувај ги иконите</string>
   <string name="dialog_message_on_device_ai_model_download">Ќе слушнете краток опис кога ќе се фокусирате на слика во поддржаните апликации.\n\nСликите се обработуваат на вашиот уред и никогаш не се испраќаат до Google.\n\nГенеративната AI е експериментална, па ќе прави грешки. Ако продолжите, се согласувате со %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Вклучено</string>
-  <string name="title_pref_disable_gemini_support">Исклучено</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini е овозможен</string>
   <string name="summary_pref_gemini_support_disabled">Gemini е оневозможен</string>
   <string name="screen_dimmed">Екранот е скриен</string>
   <string name="screen_brightness_restored">Екранот се покажува</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Автоматските описи на иконите се избришани</string>
   <string name="delete_image_description_hint">Автоматските описи на сликите се избришани</string>
   <string name="delete_all_image_captioning_hint">Автоматските описи на сликите и иконите се избришани</string>
-  <string name="gemini_enable_dialog_title">Користете Gemini во TalkBack</string>
-  <string name="gemini_disable_dialog_message">Разбирање на екранот со Gemini</string>
   <string name="disable_gemini_dialog_subtext">Вклучете за да овозможите разбирање на екранот со Gemini</string>
   <string name="ai_services_update_dialog_title">Ажурирајте ја апликацијата %1$s за опишување слики</string>
   <string name="ai_services_update_dialog_message">За да ги слушате описите на сликите, преземете ја најновата верзија на %1$s од Google Play.\n\nОткако ќе заврши преземањето, вратете се во поставките за TalkBack и вклучете ги автоматските описи на слики повторно.</string>

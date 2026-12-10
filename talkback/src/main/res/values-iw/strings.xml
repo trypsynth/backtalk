@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">‏ניהול התנועות ב-TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">‏יש להשבית ולהפעיל מחדש את TalkBack כדי להפעיל את ההגדרה.</string>
   <string name="title_pref_auto_image_captioning">תיאורים אוטומטיים</string>
-  <string name="title_pref_gemini_settings">‏הגדרות Gemini</string>
-  <string name="title_pref_gemini_enabled">‏פקודה קולית של Gemini</string>
   <string name="title_pref_category_automatic_description_summary">‏בוחרים באפשרות \'תיאור התמונה\' בתפריט TalkBack ומקבלים תיאורים מפורטים של תוכן ויזואלי באמצעות AI.‏\n\nאפשר גם לקבל תיאורים אוטומטיים כשמתמקדים בתמונה או בסמל. התיאורים האוטומטיים פועלים גם בלי חיבור לאינטרנט.</string>
   <string name="title_pref_icon_detection">תיאורים אוטומטיים של סמלים</string>
   <string name="title_pref_image_description">תיאורי תמונות אוטומטיים</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">רק סמלים בלי תווית</string>
   <string name="title_pref_disable_auto_icon_detection">לא לתאר סמלים</string>
   <string name="dialog_message_on_device_ai_model_download">‏כשמתמקדים בתוכן ויזואלי באפליקציות נתמכות, מושמע תיאור קצר.\n\nהתוכן הויזואלי מעובד במכשיר ולעולם לא נשלח אל Google.‏\n\n‏AI הגנרטיבי הוא טכנולוגיה ניסיונית כך שעלולות להיות טעויות. המשך התהליך מבטא את הסכמתך ל%1$s.</string>
-  <string name="title_pref_enable_gemini_support">מצב פעיל</string>
-  <string name="title_pref_disable_gemini_support">מצב מושבת</string>
-  <string name="summary_pref_gemini_support_enabled">‏‫Gemini מופעל</string>
   <string name="summary_pref_gemini_support_disabled">‏‫Gemini מושבת</string>
   <string name="screen_dimmed">המסך מוסתר</string>
   <string name="screen_brightness_restored">המסך מוצג</string>
@@ -1359,8 +1354,6 @@
   <string name="delete_icon_description_hint">תיאורי הסמלים האוטומטיים נמחקו</string>
   <string name="delete_image_description_hint">תיאורי התמונות האוטומטיים נמחקו</string>
   <string name="delete_all_image_captioning_hint">תיאורי התמונות והסמלים להשמעה אוטומטית נמחקו</string>
-  <string name="gemini_enable_dialog_title">‏שימוש ב-Gemini ב-TalkBack</string>
-  <string name="gemini_disable_dialog_message">‏הבנת המסך עם Gemini</string>
   <string name="disable_gemini_dialog_subtext">‏הפעלה של הבנת המסך עם Gemini</string>
   <string name="ai_services_update_dialog_title">צריך לעדכן את האפליקציה %1$s כדי לקבל תיאורי תמונות</string>
   <string name="ai_services_update_dialog_message">‏כדי לשמוע תיאורי תמונות, צריך להוריד את הגרסה העדכנית של %1$s מ-Google Play‏.\n\nלאחר ההורדה, אפשר לחזור להגדרות TalkBack ולהפעיל שוב את תיאורי התמונות האוטומטיים.</string>

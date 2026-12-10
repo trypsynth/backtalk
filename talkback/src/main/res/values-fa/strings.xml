@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">‏کنترل اشاره‌ها در TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">‏برای فعال کردن این تنظیم، TalkBack را خاموش و دوباره روشن کنید.</string>
   <string name="title_pref_auto_image_captioning">توضیحات خودکار</string>
-  <string name="title_pref_gemini_settings">‏تنظیمات Gemini</string>
-  <string name="title_pref_gemini_enabled">‏فرمان صوتی Gemini</string>
   <string name="title_pref_category_automatic_description_summary">‏هنگام انتخاب کردن \«شرح تصویر\» در منو TalkBack، شرح دقیق تصویر را از هوش مصنوعی دریافت می‌کنید.\n\nهمچنین می‌توانید هنگام تمرکز کردن روی تصویر یا نماد، شرح آن را به‌طور خودکار دریافت کنید. شرح خودکار بدون اتصال اینترنت کار می‌کند.</string>
   <string name="title_pref_icon_detection">شرح خودکار نماد</string>
   <string name="title_pref_image_description">شرح خودکار تصاویر</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">فقط نمادهای بدون برچسب</string>
   <string name="title_pref_disable_auto_icon_detection">نیاز به شرح نمادها نیست</string>
   <string name="dialog_message_on_device_ai_model_download">‏وقتی روی تصویری در برنامه‌های پشتیبانی‌شده تمرکز می‌کنید، شرح مختصری خواهید شنید.\n\nتصاویر در دستگاهتان پردازش می‌شود و هرگز برای Google ارسال نمی‌شود.\n\nهوش مصنوعی زایا در مرحله آزمایش است و بنابراین اشتباهاتی خواهد داشت. درصورت ادامه دادن، با %1$s موافقت می‌کنید.</string>
-  <string name="title_pref_enable_gemini_support">روشن</string>
-  <string name="title_pref_disable_gemini_support">خاموش</string>
-  <string name="summary_pref_gemini_support_enabled">‏Gemini فعال است</string>
   <string name="summary_pref_gemini_support_disabled">‏Gemini غیرفعال است</string>
   <string name="screen_dimmed">صفحه‌نمایش پنهان شده است</string>
   <string name="screen_brightness_restored">صفحه‌نمایش نمایان است</string>
@@ -1361,8 +1356,6 @@
   <string name="delete_icon_description_hint">شرح‌های خودکار نماد حذف شد</string>
   <string name="delete_image_description_hint">شرح‌های خودکار تصویر حذف شد</string>
   <string name="delete_all_image_captioning_hint">شرح‌های خودکار تصویر و نماد حذف شد</string>
-  <string name="gemini_enable_dialog_title">‏استفاده از Gemini در TalkBack</string>
-  <string name="gemini_disable_dialog_message">‏درک صفحه‌نمایش با Gemini</string>
   <string name="disable_gemini_dialog_subtext">‏برای فعال کردن درک صفحه‌نمایش با Gemini، روشن کنید</string>
   <string name="ai_services_update_dialog_title">برای دریافت شرح تصاویر، برنامه %1$s را به‌روز کنید</string>
   <string name="ai_services_update_dialog_message">‏برای شنیدن شرح تصاویر، جدیدترین نسخه %1$s را از Google Play دریافت کنید.\n\nوقتی بارگیری کامل شد، به تنظیمات TalkBack برگردید و شرح خودکار تصاویر را دوباره روشن کنید.</string>

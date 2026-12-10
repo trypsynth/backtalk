@@ -364,8 +364,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack でジェスチャーを処理する</string>
   <string name="toast_pref_talkback_gesture_detection">設定を有効にするには、TalkBack をオフにして再度オンにします。</string>
   <string name="title_pref_auto_image_captioning">説明の自動読み上げ</string>
-  <string name="title_pref_gemini_settings">Gemini の設定</string>
-  <string name="title_pref_gemini_enabled">Gemini の音声コマンド</string>
   <string name="title_pref_category_automatic_description_summary">TalkBack メニューから [画像の説明] を選択すると、AI による画像の詳細な説明を確認できます。\n\n画像やアイコンにフォーカスを合わせると、説明の自動読み上げも利用できます。説明の自動読み上げは、インターネットに接続していなくても機能します。</string>
   <string name="title_pref_icon_detection">アイコンの説明の自動読み上げ</string>
   <string name="title_pref_image_description">画像の説明の自動読み上げ</string>
@@ -405,9 +403,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">ラベルのないアイコンのみ</string>
   <string name="title_pref_disable_auto_icon_detection">アイコンの説明をしない</string>
   <string name="dialog_message_on_device_ai_model_download">対応アプリで画像にフォーカスを合わせると、簡単な説明が読み上げられます。\n\n画像はデバイス上で処理され、Google に送信されることはありません。\n\n生成 AI は試験運用版のため、誤りが発生する場合もあります。続行すると、%1$sに同意したことになります。</string>
-  <string name="title_pref_enable_gemini_support">ON</string>
-  <string name="title_pref_disable_gemini_support">OFF</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini が有効になっています</string>
   <string name="summary_pref_gemini_support_disabled">Gemini が無効になっています</string>
   <string name="screen_dimmed">画面を非表示にしました</string>
   <string name="screen_brightness_restored">画面を表示しています</string>
@@ -1357,8 +1352,6 @@
   <string name="delete_icon_description_hint">アイコンの説明の自動読み上げを削除しました</string>
   <string name="delete_image_description_hint">画像の説明の自動読み上げを削除しました</string>
   <string name="delete_all_image_captioning_hint">画像とアイコンの説明の自動読み上げを削除しました</string>
-  <string name="gemini_enable_dialog_title">TalkBack で Gemini を使用する</string>
-  <string name="gemini_disable_dialog_message">Gemini での画面認識</string>
   <string name="disable_gemini_dialog_subtext">ON にすると Gemini での画面認識が有効になります</string>
   <string name="ai_services_update_dialog_title">画像の説明を読み上げるには %1$s アプリを更新してください</string>
   <string name="ai_services_update_dialog_message">画像の説明を読み上げるには、最新バージョンの %1$s を Google Play から入手してください。\n\nダウンロードが終わったら TalkBack の設定に戻って、画像の説明の自動読み上げをもう一度有効にしてください。</string>

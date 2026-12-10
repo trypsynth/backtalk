@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBack मधील हँडल जेश्चर</string>
   <string name="toast_pref_talkback_gesture_detection">सेटिंग अ‍ॅक्टिव्हेट करण्यासाठी TalkBack बंद करा आणि नंतर पुन्हा सुरू करा.</string>
   <string name="title_pref_auto_image_captioning">ऑटोमॅटिक वर्णने</string>
-  <string name="title_pref_gemini_settings">Gemini सेटिंग्ज</string>
-  <string name="title_pref_gemini_enabled">Gemini व्हॉइस कमांड</string>
   <string name="title_pref_category_automatic_description_summary">तुम्ही TalkBack मेनूमधून \“इमेजचे वर्णन करा\” निवडता, तेव्हा AI इमेजची तपशीलवार वर्णने मिळवा.\n\nतुम्ही इमेज किंवा आयकन वर फोकस करता, तेव्हा तुम्ही आपोआप वर्णनेदेखील मिळवू शकता. ऑटोमॅटिक वर्णने इंटरनेट कनेक्शनशिवाय काम करतात.</string>
   <string name="title_pref_icon_detection">ऑटोमॅटिक आयकन वर्णने</string>
   <string name="title_pref_image_description">ऑटोमॅटिक इमेज वर्णने</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">फक्त लेबल न केलेले आयकन</string>
   <string name="title_pref_disable_auto_icon_detection">आयकनचे वर्णन करू नका</string>
   <string name="dialog_message_on_device_ai_model_download">तुम्ही सपोर्ट असलेल्या अ‍ॅप्समधील इमेजवर फोकस करता, तेव्हा तुम्हाला एक संक्षिप्त वर्णन ऐकू येईल.\n\nइमेजवरील प्रक्रिया ही तुमच्या डिव्हाइसवर केली जात असून, त्या कधीही Google कडे पाठवल्या जात नाहीत.\n\nजनरेटिव्ह AI प्रायोगिक आहे, त्यामुळे त्याकडून चुका होतील. पुढे सुरू ठेवून, तुम्ही %1$s ला सहमती दर्शवता.</string>
-  <string name="title_pref_enable_gemini_support">सुरू आहे</string>
-  <string name="title_pref_disable_gemini_support">बंद आहे</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini सुरू केले आहे</string>
   <string name="summary_pref_gemini_support_disabled">Gemini बंद केले आहे</string>
   <string name="screen_dimmed">स्क्रीन लपवली आहे</string>
   <string name="screen_brightness_restored">स्क्रीन दाखवत आहे</string>
@@ -1363,8 +1358,6 @@ TalkBack सेटिंग्जमध्ये TalkBack मेनू आणि
   <string name="delete_icon_description_hint">ऑटोमॅटिक आयकनची वर्णने हटवली आहेत</string>
   <string name="delete_image_description_hint">ऑटोमॅटिक इमेजची वर्णने हटवली आहेत</string>
   <string name="delete_all_image_captioning_hint">ऑटोमॅटिक इमेज आणि आयकनची वर्णने हटवली आहेत</string>
-  <string name="gemini_enable_dialog_title">TalkBack मध्ये Gemini वापरा</string>
-  <string name="gemini_disable_dialog_message">Gemini च्या मदतीने स्क्रीनवरील गोष्टी समजून घेणे</string>
   <string name="disable_gemini_dialog_subtext">Gemini च्या मदतीने स्क्रीनवरील गोष्टी समजून घेण्यास सुरुवात करण्यासाठी सुरू करा</string>
   <string name="ai_services_update_dialog_title">इमेजचे वर्णन करण्यासाठी %1$s अ‍ॅप अपडेट करा</string>
   <string name="ai_services_update_dialog_message">इमेजची वर्णने ऐकण्यासाठी, Google Play वरून %1$s  ची नवीनतम आवृत्ती मिळवा.\n\nडाउनलोड पूर्ण झाल्यावर, TalkBack सेटिंग्जवर परत या आणि ऑटोमॅटिक इमेज वर्णने पुन्हा सुरू करा.</string>

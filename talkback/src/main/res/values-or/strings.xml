@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">TalkBackରେ ଥିବା ଜେଶ୍ଚରଗୁଡ଼ିକୁ ପରିଚାଳନା କରନ୍ତୁ</string>
   <string name="toast_pref_talkback_gesture_detection">ସେଟିଂକୁ ସକ୍ରିୟ କରିବା ପାଇଁ TalkBackକୁ ବନ୍ଦ କରି ତା\'ପରେ ପୁଣି ଚାଲୁ କରନ୍ତୁ।</string>
   <string name="title_pref_auto_image_captioning">ସ୍ୱତଃ ବର୍ଣ୍ଣନା</string>
-  <string name="title_pref_gemini_settings">Gemini ସେଟିଂସ</string>
-  <string name="title_pref_gemini_enabled">Gemini ଭଏସ କମାଣ୍ଡ</string>
   <string name="title_pref_category_automatic_description_summary">ଆପଣ TalkBack ମେନୁରୁ \\"ଇମେଜର ବର୍ଣ୍ଣନା କରନ୍ତୁ\\"କୁ ଚୟନ କଲେ ବିସ୍ତୃତ AI ଇମେଜ ବର୍ଣ୍ଣନା ପାଆନ୍ତୁ।\n\nଆପଣ ଏକ ଇମେଜ କିମ୍ୱା ଆଇକନ ଉପରେ ଫୋକସ କଲେ ଆପଣ ସ୍ୱତଃ ବର୍ଣ୍ଣନା ମଧ୍ୟ ପାଇପାରିବେ। ଏକ ଇଣ୍ଟର୍ନେଟ କନେକ୍ସନ ବିନା ସ୍ୱତଃ ବର୍ଣ୍ଣନା କାର୍ଯ୍ୟ କରେ।</string>
   <string name="title_pref_icon_detection">ସ୍ୱତଃ ଆଇକନ ବର୍ଣ୍ଣନା</string>
   <string name="title_pref_image_description">ସ୍ୱତଃ ଇମେଜ ବର୍ଣ୍ଣନା</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">କେବଳ ଲେବଲ କରାଯାଇନଥିବା ଆଇକନ</string>
   <string name="title_pref_disable_auto_icon_detection">ଆଇକନକୁ ବର୍ଣ୍ଣନା କରନ୍ତୁ ନାହିଁ</string>
   <string name="dialog_message_on_device_ai_model_download">ସପୋର୍ଟ କରୁଥିବା ଆପ୍ସରେ ଆପଣ ଏକ ଇମେଜ ଉପରେ ଫୋକସ କଲେ ଏକ ସଂକ୍ଷିପ୍ତ ବର୍ଣ୍ଣନା ଶୁଣିବେ।\n\nଇମେଜଗୁଡ଼ିକୁ ଆପଣଙ୍କ ଡିଭାଇସରେ ପ୍ରକ୍ରିୟାନ୍ୱିତ କରାଯାଏ ଏବଂ ସେଗୁଡ଼ିକୁ କେବେ ବି Googleକୁ ପଠାଯାଏ ନାହିଁ।\n\nଜେନେରେଟିଭ AI ପରୀକ୍ଷାମୂଳକ ଅଟେ, ତେଣୁ ଏହା ଭୁଲ କରିବ। ଜାରି ରଖି, ଆପଣ %1$sରେ ସମ୍ମତ ହୁଅନ୍ତି।</string>
-  <string name="title_pref_enable_gemini_support">ଚାଲୁ ଅଛି</string>
-  <string name="title_pref_disable_gemini_support">ବନ୍ଦ ଅଛି</string>
-  <string name="summary_pref_gemini_support_enabled">Geminiକୁ ସକ୍ଷମ କରାଯାଇଛି</string>
   <string name="summary_pref_gemini_support_disabled">Geminiକୁ ଅକ୍ଷମ କରାଯାଇଛି</string>
   <string name="screen_dimmed">ସ୍କ୍ରିନ୍ ଲୁଚାଯାଇଛି</string>
   <string name="screen_brightness_restored">ସ୍କ୍ରିନ୍ ଦେଖାଯାଉଛି</string>
@@ -1359,8 +1354,6 @@
   <string name="delete_icon_description_hint">ଆଇକନର ସ୍ୱତଃ ବର୍ଣ୍ଣନାଗୁଡ଼ିକୁ ଡିଲିଟ କରାଯାଇଛି</string>
   <string name="delete_image_description_hint">ଇମେଜର ସ୍ୱତଃ ବର୍ଣ୍ଣନାଗୁଡ଼ିକୁ ଡିଲିଟ କରାଯାଇଛି</string>
   <string name="delete_all_image_captioning_hint">ଇମେଜ ଓ ଆଇକନର ସ୍ୱତଃ ବର୍ଣ୍ଣନାଗୁଡ଼ିକୁ ଡିଲିଟ କରାଯାଇଛି</string>
-  <string name="gemini_enable_dialog_title">TalkBackରେ Gemini ବ୍ୟବହାର କରନ୍ତୁ</string>
-  <string name="gemini_disable_dialog_message">Gemini ସହ ସ୍କ୍ରିନକୁ ବୁଝିବା</string>
   <string name="disable_gemini_dialog_subtext">\"Gemini ସହ ସ୍କ୍ରିନକୁ ବୁଝିବା\"କୁ ସକ୍ଷମ କରିବା ପାଇଁ ଚାଲୁ କରନ୍ତୁ</string>
   <string name="ai_services_update_dialog_title">ଇମେଜଗୁଡ଼ିକୁ ବର୍ଣ୍ଣନା କରିବା ପାଇଁ %1$s ଆପକୁ ଅପଡେଟ କରନ୍ତୁ</string>
   <string name="ai_services_update_dialog_message">ଇମେଜର ବର୍ଣ୍ଣନାକୁ ଶୁଣିବା ପାଇଁ Google Playରୁ %1$sର ନବୀନତମ ଭର୍ସନ ପାଆନ୍ତୁ।\n\nଡାଉନଲୋଡ କରିବା ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ TalkBack ସେଟିଂସକୁ ଫେରି ଆସନ୍ତୁ ଏବଂ ଇମେଜର ସ୍ୱତଃ ବର୍ଣ୍ଣନାକୁ ପୁଣି ଚାଲୁ କରନ୍ତୁ।</string>

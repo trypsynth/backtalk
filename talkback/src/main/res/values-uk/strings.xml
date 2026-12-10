@@ -365,8 +365,6 @@
   <string name="title_pref_talkback_gesture_detection">Розпізнавати жести в TalkBack</string>
   <string name="toast_pref_talkback_gesture_detection">Щоб активувати це налаштування, вимкніть і знову ввімкніть TalkBack.</string>
   <string name="title_pref_auto_image_captioning">Автоматичні описи</string>
-  <string name="title_pref_gemini_settings">Налаштування Gemini</string>
-  <string name="title_pref_gemini_enabled">Голосова команда для Gemini</string>
   <string name="title_pref_category_automatic_description_summary">Отримуйте детальні описи зображень, створені за допомогою ШІ, коли вибираєте опцію \"Опис зображення\" в меню TalkBack.\n\nВи також можете отримувати автоматичні описи, коли виділяєте зображення чи значок. Автоматичні описи працюють без інтернет-з’єднання.</string>
   <string name="title_pref_icon_detection">Автоматичні описи значків</string>
   <string name="title_pref_image_description">Автоматичні описи зображень</string>
@@ -406,9 +404,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Лише значки без міток</string>
   <string name="title_pref_disable_auto_icon_detection">Не описувати значки</string>
   <string name="dialog_message_on_device_ai_model_download">Коли ви виділите зображення в підтримуваному додатку, буде озвучено його короткий опис.\n\nЗображення обробляються на пристрої і ніколи не надсилаються на сервери Google.\n\nГенеративний ШІ – це експериментальна технологія, тому він може робити помилки. Продовжуючи, ви приймаєте %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Увімкнути</string>
-  <string name="title_pref_disable_gemini_support">Вимкнути</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini ввімкнено</string>
   <string name="summary_pref_gemini_support_disabled">Gemini вимкнено</string>
   <string name="screen_dimmed">Екран приховано</string>
   <string name="screen_brightness_restored">Екран показано</string>
@@ -1360,8 +1355,6 @@
   <string name="delete_icon_description_hint">Автоматичні описи значків видалено</string>
   <string name="delete_image_description_hint">Автоматичні описи зображень видалено</string>
   <string name="delete_all_image_captioning_hint">Автоматичні описи зображень і значків видалено</string>
-  <string name="gemini_enable_dialog_title">Використовувати Gemini в TalkBack</string>
-  <string name="gemini_disable_dialog_message">Розпізнавання вмісту екрана за допомогою Gemini</string>
   <string name="disable_gemini_dialog_subtext">Увімкніть, щоб дозволити розпізнавання вмісту екрана за допомогою Gemini</string>
   <string name="ai_services_update_dialog_title">Оновіть додаток %1$s, щоб користуватись описами зображень</string>
   <string name="ai_services_update_dialog_message">Щоб слухати описи зображень, завантажте останню версію додатка %1$s із Google Play.\n\nПісля завантаження перейдіть у налаштування TalkBack і ще раз увімкніть автоматичні описи зображень.</string>

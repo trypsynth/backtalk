@@ -365,8 +365,6 @@ Odgode kraće od 0,3 sekunde promijenit će dvostruki dodir za aktivaciju u dod
   <string name="title_pref_talkback_gesture_detection">Upravljanje pokretima u TalkBacku</string>
   <string name="toast_pref_talkback_gesture_detection">Isključite TalkBack, a zatim ga ponovo uključite da biste uključili postavku.</string>
   <string name="title_pref_auto_image_captioning">Automatski opisi</string>
-  <string name="title_pref_gemini_settings">Postavke za Gemini</string>
-  <string name="title_pref_gemini_enabled">Gemini – glasovna naredba</string>
   <string name="title_pref_category_automatic_description_summary">Primajte detaljne opise AI slika kad odaberete opciju \\"Opiši sliku\\" s TalkBackovog izbornika.\n\nMožete dobiti i automatske opise kad fokusirate sliku ili ikonu. Automatski opisi funkcioniraju bez internetske veze.</string>
   <string name="title_pref_icon_detection">Automatski opisi ikona</string>
   <string name="title_pref_image_description">Automatski opisi slika</string>
@@ -406,9 +404,6 @@ Odgode kraće od 0,3 sekunde promijenit će dvostruki dodir za aktivaciju u dod
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Samo neoznačene ikone</string>
   <string name="title_pref_disable_auto_icon_detection">Nemoj opisivati ikone</string>
   <string name="dialog_message_on_device_ai_model_download">Čut ćete kratki opis kad fokusirate sliku u podržanim aplikacijama.\n\nSlike se obrađuju na vašem uređaju i nikad se ne šalju Googleu.\n\nGenerativni AI je u eksperimentalnoj fazi, pa može pogriješiti. Nastavkom upotrebe prihvaćate da se na vašu upotrebu primjenjuju %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Uključeno</string>
-  <string name="title_pref_disable_gemini_support">Isključeno</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini je omogućen</string>
   <string name="summary_pref_gemini_support_disabled">Gemini je onemogućen</string>
   <string name="screen_dimmed">Zaslon je skriven</string>
   <string name="screen_brightness_restored">Zaslon se prikazuje</string>
@@ -1360,8 +1355,6 @@ U odgovoru nemoj upotrebljavati nikakvo formatiranje.</string>
   <string name="delete_icon_description_hint">Izbrisani su automatski opisi ikona</string>
   <string name="delete_image_description_hint">Izbrisani su automatski opisi slika</string>
   <string name="delete_all_image_captioning_hint">Izbrisani su automatski opisi slika i ikona</string>
-  <string name="gemini_enable_dialog_title">Upotreba Geminija u TalkBacku</string>
-  <string name="gemini_disable_dialog_message">Razumijevanje zaslona uz Gemini</string>
   <string name="disable_gemini_dialog_subtext">Uključite da biste omogućili razumijevanje zaslona uz Gemini</string>
   <string name="ai_services_update_dialog_title">Ažurirajte %1$s za opisivanje slika</string>
   <string name="ai_services_update_dialog_message">Da biste čuli opise slika, preuzmite najnoviju verziju aplikacije %1$s s Google Playa.\n\nKad preuzimanje završi, vratite se na postavke TalkBacka i ponovno uključite automatske opise slika.</string>

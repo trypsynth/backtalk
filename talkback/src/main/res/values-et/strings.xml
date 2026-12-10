@@ -365,8 +365,6 @@ Alla 0,3-sekundiliste viivituste korral muutub aktiveerimiseks määratud topelt
   <string name="title_pref_talkback_gesture_detection">Liigutuste töötlemine TalkBackis</string>
   <string name="toast_pref_talkback_gesture_detection">Lülitage TalkBack välja ja siis uuesti sisse, et seade aktiveerida.</string>
   <string name="title_pref_auto_image_captioning">Automaatsed kirjeldused</string>
-  <string name="title_pref_gemini_settings">Gemini seaded</string>
-  <string name="title_pref_gemini_enabled">Gemini häälkäsklus</string>
   <string name="title_pref_category_automatic_description_summary">AI üksikasjalike pildikirjelduste kuulamiseks tehke TalkBacki menüüs valik „Pildi kirjeldamine“.\n\nSamuti võite kuulata automaatseid kirjeldusi, kui tõstate esile pildi või ikooni. Automaatsed kirjeldused toimivad ilma internetiühenduseta.</string>
   <string name="title_pref_icon_detection">Automaatsed ikoonikirjeldused</string>
   <string name="title_pref_image_description">Automaatsed pildikirjeldused</string>
@@ -406,9 +404,6 @@ Alla 0,3-sekundiliste viivituste korral muutub aktiveerimiseks määratud topelt
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Ainult siltideta ikoonid</string>
   <string name="title_pref_disable_auto_icon_detection">Ära kirjelda ikoone</string>
   <string name="dialog_message_on_device_ai_model_download">Kui tõstate toetatud rakendustes esile pildi, kuulete lühikirjeldust.\n\nPilte töödeldakse teie seadmes ja neid ei saadeta kunagi Google’ile.\n\nGeneratiivne AI on katsejärgus, mistõttu teeb see vigu. Jätkates nõustute dokumendiga %1$s.</string>
-  <string name="title_pref_enable_gemini_support">Sees</string>
-  <string name="title_pref_disable_gemini_support">Väljas</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini on lubatud</string>
   <string name="summary_pref_gemini_support_disabled">Gemini on keelatud</string>
   <string name="screen_dimmed">Ekraanikuva on peidetud</string>
   <string name="screen_brightness_restored">Ekraanikuva on nähtav</string>
@@ -1360,8 +1355,6 @@ Pärast seda saab vastuses kirjeldada navigeerimisribade ja silmapaistvate nuppu
   <string name="delete_icon_description_hint">Automaatsed ikoonikirjeldused on kustutatud</string>
   <string name="delete_image_description_hint">Automaatsed pildikirjeldused on kustutatud</string>
   <string name="delete_all_image_captioning_hint">Automaatsed pildi- ja ikoonikirjeldused on kustutatud</string>
-  <string name="gemini_enable_dialog_title">Gemini kasutamine funktsioonis TalkBack</string>
-  <string name="gemini_disable_dialog_message">Ekraani mõistmine Geminiga</string>
   <string name="disable_gemini_dialog_subtext">Lülitage sisse, et võimaldada Gemini abil ekraani mõistmine</string>
   <string name="ai_services_update_dialog_title">Piltide kirjeldamiseks värskendage rakendust %1$s</string>
   <string name="ai_services_update_dialog_message">Piltide kirjelduste kuulamiseks hankige Google Playst rakenduse %1$s uusim versioon.\n\nKui allalaadimine on lõppenud, naaske TalkBacki seadetesse ja lülitage automaatsed piltide kirjeldused uuesti sisse.</string>

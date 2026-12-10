@@ -1555,17 +1555,7 @@ Delays below 0.3 seconds will change double-tap to activate to two-finger tap to
     -->
     <string name="title_pref_auto_image_captioning">Automatic descriptions</string>
 
-  <!--
-  Source: Preference title.
-  Description: This preference to control Gemini feature. [CHAR_LIMIT=NONE]
-  -->
-    <string name="title_pref_gemini_settings">Gemini settings</string>
 
-    <!--
-    Source: Preference title.
-    Description: This preference to control Gemini feature. [CHAR_LIMIT=NONE]
-    -->
-    <string name="title_pref_gemini_enabled">Gemini voice commands</string>
 
   <!--
   Source: Preference title.
@@ -1765,23 +1755,8 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
   <!-- Message for dialog shown when a user wants to enable detailed image description. [CHAR LIMIT=NONE]  -->
   <string name="dialog_message_on_device_ai_model_download">You’ll hear a brief description when you focus on an image in supported apps.\n\nImages are processed on your device and never sent to Google.\n\nGenerative AI is experimental, so it will make mistakes. By continuing, you agree to <xliff:g id="Gen AI Terms of Service" example="Google\'s Terms of Service">%1$s</xliff:g>.</string>
 
-  <!--
-    Source: Option text for the "Gemini support" setting.
-    Description: To turn on the feature. [CHAR LIMIT=NONE]
-  -->
-  <string name="title_pref_enable_gemini_support">On</string>
 
-  <!--
-    Source: Option text for the "Gemini support" setting.
-    Description: To turn off the feature. [CHAR LIMIT=NONE]
-  -->
-  <string name="title_pref_disable_gemini_support">Off</string>
 
-  <!--
-    Source: Summary subtext for the "Gemini support" setting.
-    Description: Explains whether user has opted in Gemini . [CHAR LIMIT=NONE]
-  -->
-    <string name="summary_pref_gemini_support_enabled">Gemini is enabled</string>
 
   <!--
     Source: Summary subtext for the "Gemini support" setting.
@@ -4293,10 +4268,6 @@ Do not use any markdown in your response."</string>
   <string name="delete_image_description_hint">Automatic image descriptions deleted</string>
   <!-- The hint of the image-description module has been deleted. [CHAR_LIMIT=NONE]-->
   <string name="delete_all_image_captioning_hint">Automatic image &amp; icon descriptions deleted</string>
-  <!-- The title of the dialog to disable/enable of the Gemini support. [CHAR_LIMIT=NONE]-->
-  <string name="gemini_enable_dialog_title">Use Gemini in Backtalk</string>
-  <!-- The message of the dialog to disable/enable of the Gemini support. [CHAR_LIMIT=NONE]-->
-  <string name="gemini_disable_dialog_message">Screen understanding with Gemini</string>
   <!-- The subtext of the dialog to disable Gemini feature. [CHAR_LIMIT=NONE]-->
   <string name="disable_gemini_dialog_subtext">Turn on to enable screen understanding with Gemini</string>
 

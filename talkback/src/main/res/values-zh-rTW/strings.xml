@@ -364,8 +364,6 @@
   <string name="title_pref_talkback_gesture_detection">在 TalkBack 中處理手勢</string>
   <string name="toast_pref_talkback_gesture_detection">將 TalkBack 關閉再重新開啟，即可啟動設定。</string>
   <string name="title_pref_auto_image_captioning">自動描述</string>
-  <string name="title_pref_gemini_settings">Gemini 設定</string>
-  <string name="title_pref_gemini_enabled">Gemini 語音指令</string>
   <string name="title_pref_category_automatic_description_summary">在 TalkBack 選單中選取「描述圖片」，即可取得詳細的 AI 圖片描述。\n\n將焦點移到圖片或圖示時，系統也會自動提供描述。自動描述功能不必連上網路也能使用。</string>
   <string name="title_pref_icon_detection">自動描述圖示</string>
   <string name="title_pref_image_description">自動描述圖片</string>
@@ -405,9 +403,6 @@
   <string name="title_pref_enable_auto_icon_detection_unlabelled_only">僅限無標籤圖示</string>
   <string name="title_pref_disable_auto_icon_detection">不要描述圖示</string>
   <string name="dialog_message_on_device_ai_model_download">在支援的應用程式中，系統會在焦點移到圖片時，簡短描述圖片內容。\n\n圖片只會在裝置端處理，絕對不會傳送給 Google。\n\n生成式 AI 仍在實驗階段，因此可能會出錯。選擇繼續即表示您同意《%1$s》。</string>
-  <string name="title_pref_enable_gemini_support">開啟</string>
-  <string name="title_pref_disable_gemini_support">關閉</string>
-  <string name="summary_pref_gemini_support_enabled">Gemini 已啟用</string>
   <string name="summary_pref_gemini_support_disabled">Gemini 已停用</string>
   <string name="screen_dimmed">螢幕畫面已隱藏</string>
   <string name="screen_brightness_restored">已重新顯示螢幕畫面</string>
@@ -1359,8 +1354,6 @@
   <string name="delete_icon_description_hint">自動描述圖示模組已刪除</string>
   <string name="delete_image_description_hint">自動描述圖片模組已刪除</string>
   <string name="delete_all_image_captioning_hint">自動描述圖片和圖示模組已刪除</string>
-  <string name="gemini_enable_dialog_title">在 TalkBack 使用 Gemini</string>
-  <string name="gemini_disable_dialog_message">使用 Gemini 瞭解螢幕內容</string>
   <string name="disable_gemini_dialog_subtext">開啟即可使用 Gemini 瞭解螢幕內容</string>
   <string name="ai_services_update_dialog_title">更新 %1$s 應用程式即可描述圖片</string>
   <string name="ai_services_update_dialog_message">如要聆聽圖片描述，請前往 Google Play 取得最新版 %1$s。\n\n下載完成後，請返回 TalkBack 設定，並再次開啟自動描述圖片功能。</string>
