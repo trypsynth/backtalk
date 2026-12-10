@@ -84,6 +84,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.ActorState;
 import com.google.android.accessibility.talkback.Feedback;
@@ -101,6 +102,7 @@ import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.eventprocessor.ProcessorPhoneticLetters;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.focusmanagement.AccessibilityFocusMonitor;
+import com.google.android.accessibility.talkback.focusmanagement.FocusFeedbackMapper;
 import com.google.android.accessibility.talkback.focusmanagement.NavigationTarget;
 import com.google.android.accessibility.talkback.focusmanagement.interpreter.ScreenStateMonitor;
 import com.google.android.accessibility.talkback.gesture.GestureShortcutMapping.TalkbackAction;
@@ -141,9 +143,11 @@ import com.google.android.accessibility.utils.output.SpeechController.SpeakOptio
 import com.google.android.accessibility.utils.output.SpeechControllerImpl;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -844,12 +848,41 @@ public class GestureController {
         gestureId,
         GestureShortcutMapping.getGestureString(service, gestureId),
         action);
+    if (stopsSpeechFirst(FocusFeedbackMapper.touchStopsSpeech(), action, actionsThatKeepSpeech())) {
+      pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+    }
     String fallbackAction = action;
     if (!turnsScriptsOff(action)
         && Scripts.onGesture(gestureId, () -> performAction(fallbackAction, eventId))) {
       return;
     }
     performAction(action, eventId);
+  }
+
+  /**
+   * Whether a gesture stops speech before its command runs. When touching the screen stops speech,
+   * the touch has done so already. When it doesn't, nothing else would stop a notification, a
+   * window name or other speech that new speech can't interrupt, and what the command says would
+   * wait for it to finish. Gestures with no command, and the ones that change the volume of what
+   * is being said, leave speech alone.
+   */
+  @VisibleForTesting
+  static boolean stopsSpeechFirst(
+      boolean touchStopsSpeech, @Nullable String action, Set<String> actionsThatKeepSpeech) {
+    return !touchStopsSpeech
+        && action != null
+        && !action.isEmpty()
+        && !actionsThatKeepSpeech.contains(action);
+  }
+
+  private Set<String> actionsThatKeepSpeech() {
+    return ImmutableSet.of(
+        service.getString(R.string.shortcut_value_unassigned),
+        service.getString(R.string.shortcut_value_unsupported),
+        service.getString(R.string.shortcut_value_increase_volume),
+        service.getString(R.string.shortcut_value_decrease_volume),
+        service.getString(R.string.shortcut_value_increase_media_volume),
+        service.getString(R.string.shortcut_value_decrease_media_volume));
   }
 
   public void setCaptureGestureIdToAnnouncements(

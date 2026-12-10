@@ -28,6 +28,8 @@ When you make a change that users will notice, add a line for it to the top sect
 - With Stop speech when touching the screen off, moving your finger over another part of the item you're on, such as the empty part of a row, no longer cuts off its speech.
 - Two new gesture actions, Increase media volume and Decrease media volume, change the media volume without selecting its reading control first.
 - Direct click is now also a gesture action and an item you can add to the Backtalk menu, to touch the focused item like a finger once without turning the setting on.
+- A link that starts or ends in the middle of a word no longer makes Backtalk say the word in two pieces.
+- With Stop speech when touching the screen off, a gesture now stops a notification, window name or other announcement before doing its command, so a swipe's item isn't held back until the announcement ends. Volume gestures leave speech alone.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.

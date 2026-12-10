@@ -253,7 +253,7 @@ The **High** preset uses **After the letter, delayed** and the **Low** preset us
 
 ### Speech when you touch the screen
 
-With **Controls** > **Touch and activation** > **Stop speech when touching the screen** on, which is the default, touching the screen stops speech, even notifications and messages that new speech doesn't cut off. Activating an item, with a double tap, the activation key or a braille display, stops it too, so that what the item says when activated, such as a switch's new state, is said at once rather than after the rest of the item. Turn the switch off to keep speech going until touch moves focus to another item.
+With **Controls** > **Touch and activation** > **Stop speech when touching the screen** on, which is the default, touching the screen stops speech, even notifications and messages that new speech doesn't cut off. Activating an item, with a double tap, the activation key or a braille display, stops it too, so that what the item says when activated, such as a switch's new state, is said at once rather than after the rest of the item. Turn the switch off to keep speech going until touch moves focus to another item. A gesture that does a command, such as a swipe to the next item, stops speech as well, so its result isn't held back by a notification still being read. Gestures that change the volume don't.
 
 ### Sounds while speech is off
 
