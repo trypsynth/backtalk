@@ -460,6 +460,9 @@ public class FailoverTextToSpeech {
    */
   private WakeLock speechWakeLock;
 
+  /** Keeps the screen on while speaking on phones that ignore the wake lock outside Backtalk. */
+  private ScreenOnWindow screenOnWindow;
+
   private final AudioManager audioManager;
   private final TelephonyManager telephonyManager;
 
@@ -525,6 +528,7 @@ public class FailoverTextToSpeech {
 
     // connect to system services
     initWakeLock(context);
+    screenOnWindow = new ScreenOnWindow(context);
     audioManager = (AudioManager) this.context.getSystemService(Context.AUDIO_SERVICE);
     lastAudioMode = audioManager.getMode();
     telephonyManager = (TelephonyManager) this.context.getSystemService(Context.TELEPHONY_SERVICE);
@@ -732,6 +736,9 @@ public class FailoverTextToSpeech {
     if (speechWakeLock != null && !speechWakeLock.isHeld()) {
       speechWakeLock.acquire(10 * 60 * 1000L /*10 minutes*/);
     }
+    if (screenOnWindow != null) {
+      screenOnWindow.keepScreenOn(true);
+    }
 
     Exception failureException = null;
     try {
@@ -885,6 +892,9 @@ public class FailoverTextToSpeech {
     }
     release(wakeLock);
     release(speechWakeLock);
+    if (screenOnWindow != null) {
+      screenOnWindow.keepScreenOn(false);
+    }
   }
 
   private static void release(@Nullable WakeLock lock) {
@@ -955,6 +965,9 @@ public class FailoverTextToSpeech {
     // The player outlives this engine, so speech it holds or waits for must not block the next.
     releaseLowLatencyAudio();
     allowDeviceSleep();
+    if (screenOnWindow != null) {
+      screenOnWindow.shutdown();
+    }
     context.unregisterReceiver(mediaStateMonitor);
     unregisterGoogleTtsFixCallbacks();
     mHandler.removeCallbacksAndMessages(null);
