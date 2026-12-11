@@ -465,7 +465,7 @@ To touch an item this way just once, without turning the setting on, assign the 
 
 ### Wrap around
 
-When you swipe past the last item on the screen, TalkBack stops once and then goes back to the first item. To stop at the end instead, turn off **Controls** > **Navigation** > **Wrap around**. Each swipe past the end then plays the end sound. This also applies to moving by heading, link, or control in apps, and to moving with a keyboard. Web pages can still wrap by themselves.
+When you swipe past the last item on the screen, TalkBack stops once and then goes back to the first item. To stop at the end instead, turn off **Controls** > **Navigation** > **Wrap around**. Each swipe past the end then plays the end sound. It also says the item you're on again. This also applies to moving by heading, link, or control in apps, and to moving with a keyboard. Web pages can still wrap by themselves.
 
 **Wrap around** is also a reading control, so you can turn it on or off with a swipe up or down. It's on by default.
 
@@ -482,6 +482,12 @@ To let Android recognize gestures again, turn off **Advanced settings** > **Deve
 While another accessibility service that explores by touch is on, such as another screen reader or a screen reader's helper service, Backtalk leaves gestures to Android, as if this setting were off. Android has one gesture mode that all services share, so when both services handle touches, double tap and double-tap and hold can stop working. When the other service turns off, Backtalk recognizes gestures itself again. If the other service takes the shared gesture mode back to Android as it turns off, Backtalk notices on your next swipe or double tap and recognizes gestures itself again, so the rotor works again without restarting Backtalk.
 
 ## Navigation
+
+### Classic swipe layout
+
+Older TalkBack versions chose the reading control with swipes up and down and moved by it with swipes left and right. To get that layout, in **Customize gestures** assign swipe up and down to **Previous reading control** and **Next reading control**, and swipe left and right to **Move reading control up or backward** and **Move reading control down or forward**. With **Default navigation** selected, swiping left or right moves between items.
+
+While no gesture is assigned to **Previous item** or **Next item**, Backtalk keeps the reading control you chose. It doesn't select **Actions** or a slider's control by itself, which would leave no swipe that moves to another item. You can still choose them yourself.
 
 ### Preserve the selected web reading control
 

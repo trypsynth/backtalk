@@ -1324,8 +1324,10 @@ public class SelectorController implements UserInputEventListener {
       return;
     }
     Optional<ContextualSetting> contextualMenu =
-        getMatchedContextualSettingForActivation(
-            context, AccessibilityNodeInfoCompat.wrap(nodeInfo), hiddenSettings);
+        movesBetweenItemsByReadingControl()
+            ? Optional.empty()
+            : getMatchedContextualSettingForActivation(
+                context, AccessibilityNodeInfoCompat.wrap(nodeInfo), hiddenSettings);
     if (contextualMenu.isPresent()) {
       // If a matched contextual setting is available, switch to that setting automatically.
       Setting newSetting = contextualMenu.get().getSetting();
@@ -1357,6 +1359,33 @@ public class SelectorController implements UserInputEventListener {
       // item if the cached setting is also unavailable.
       restoreSetting();
     }
+  }
+
+  /**
+   * Whether the user's gestures move between items only through the selected reading control: none
+   * goes to the next or previous item, and some move by the reading control. That is the layout of
+   * older TalkBack versions, where one pair of swipes chooses the control and the other moves by
+   * it. Selecting Actions or a slider's control for the user would then leave them no gesture that
+   * moves to another item, so the control they chose is kept.
+   */
+  private boolean movesBetweenItemsByReadingControl() {
+    return keepsChosenControl(
+        gestureMapping.getGestureFromActionKey(context.getString(R.string.shortcut_value_next))
+            != null,
+        gestureMapping.getGestureFromActionKey(context.getString(R.string.shortcut_value_previous))
+            != null,
+        gestureMapping.getGestureFromActionKey(
+                context.getString(R.string.shortcut_value_selected_setting_next_action))
+            != null,
+        gestureMapping.getGestureFromActionKey(
+                context.getString(R.string.shortcut_value_selected_setting_previous_action))
+            != null);
+  }
+
+  @VisibleForTesting
+  static boolean keepsChosenControl(
+      boolean nextItem, boolean previousItem, boolean controlForward, boolean controlBackward) {
+    return !nextItem && !previousItem && controlForward && controlBackward;
   }
 
   @VisibleForTesting

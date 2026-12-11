@@ -30,6 +30,8 @@ When you make a change that users will notice, add a line for it to the top sect
 - Direct click is now also a gesture action and an item you can add to the Backtalk menu, to touch the focused item like a finger once without turning the setting on.
 - A link that starts or ends in the middle of a word no longer makes Backtalk say the word in two pieces.
 - With Stop speech when touching the screen off, a gesture now stops a notification, window name or other announcement before doing its command, so a swipe's item isn't held back until the announcement ends. Volume gestures leave speech alone.
+- With Wrap around off, swiping past the first or last item says the item you're on again, along with the end sound.
+- The classic swipe layout works: with swipes left and right assigned to move by the reading control and no gesture assigned to Previous item or Next item, Backtalk keeps the reading control you chose and no longer switches to Actions by itself.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.
