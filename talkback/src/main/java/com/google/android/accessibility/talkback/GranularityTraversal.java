@@ -455,7 +455,16 @@ public final class GranularityTraversal {
       return nodeText;
     }
 
-    return node.getContentDescription();
+    @Nullable CharSequence description = node.getContentDescription();
+    // Backtalk: an item that an app draws itself, such as a message in a chat, can have text, no
+    // description and no way of its own to move through the text. Backtalk moves through its text
+    // then. Text views say which units they move by, and are left to the framework.
+    if (TextUtils.isEmpty(description)
+        && !TextUtils.isEmpty(nodeText)
+        && node.getMovementGranularities() == 0) {
+      return nodeText;
+    }
+    return description;
   }
 
   private int getCursorPosition(AccessibilityNodeInfoCompat node) {
