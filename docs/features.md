@@ -788,21 +788,53 @@ Backtalk only uses a display from an app once you allow it, after a warning that
 
 ## Image and screen descriptions
 
-### Gemini API key
+Describe image and Describe screen are in the Backtalk menu. To use them, turn on Detailed image descriptions in Backtalk settings > Automatic descriptions. Then choose where the descriptions come from: Google's Gemini, or a model that runs on your phone.
 
-Google's source release doesn't include working Gemini support, so without an API key, **Describe image** only reads text in images and **Describe screen** doesn't work. Backtalk adds **Automatic descriptions** > **Gemini API key**, where you can add your own key, **Gemini model**, where you can switch to another model when Google retires or overloads one, and its own Describe screen with follow-up questions. For more information, see [Image descriptions with Gemini](README.md#image-descriptions-with-gemini).
+### Descriptions from Gemini
 
-### On-device AI
+Without a Gemini API key, Describe image only reads text in images, and Describe screen doesn't work. To add a key:
 
-Backtalk can describe images and screens with a model that runs on your phone, so nothing is sent to Google or anyone else. For more information, see [On-device AI](README.md#on-device-ai).
+1.  Go to Backtalk settings > Automatic descriptions > Gemini API key.
+2.  Select Get a key. Google AI Studio opens, where you can create a key.
+3.  Paste the key into the field, and select Save.
+
+The key works at once. To remove it, clear the field and save.
+
+If Google retires a model or a model is too busy, select another one in Automatic descriptions > Gemini model.
+
+After a description of the screen, you can ask more questions about it.
+
+Images and screenshots that you describe are sent to Google. On the free tier, Google can use them to improve its products.
+
+### Descriptions from a model on your phone
+
+Backtalk can describe images and screens with a model that runs on your phone. Nothing is sent to Google or anyone else.
+
+1.  Go to Backtalk settings > Automatic descriptions > On-device AI.
+2.  Select a model. The list only shows models that your phone has enough memory for.
+3.  Select Download model. The model downloads once. If the connection drops, the download continues from where it stopped.
+4.  Turn on Use on-device AI.
+
+To go back to Gemini, turn off Use on-device AI.
+
+Here's what to expect:
+
+*   Gemma 4 E2B is 2.6 GB and needs a phone with about 6 GB of memory. Gemma 4 E4B is 3.7 GB, gives better answers, and needs about 8 GB.
+*   The other models in the list are marked experimental. Nobody on the Backtalk project has tried them, and some may not work well.
+*   An answer takes several seconds and uses battery.
+*   If there isn't enough free memory for the model, Backtalk says so.
+*   If answers fail or the phone slows down, try another model, or turn Use the GPU on or off.
+*   On-device AI needs a 64-bit ARM phone.
+
+If you already have a model file, select "Use a model file from storage" and pick the `.litertlm` file.
 
 ### Text in images without Google Play services
 
-TalkBack reads text in images with the ML Kit that runs inside Google Play services. On phones without Play services, such as GrapheneOS without sandboxed Google Play, **Describe image** can't read any text. For those phones, install `backtalk-nogms.apk` from the [dev release](https://github.com/trypsynth/backtalk/releases/tag/dev) instead of `backtalk.apk`. It includes the text recognition model, so it reads text with or without Play services, and it only updates to builds of its own kind. The model is built for all three processor types, so this APK is about 30 MB larger. Both are the same app, so you can install one over the other. TalkBack also sends ML Kit's usage log to Google, and Backtalk doesn't.
+On a phone without Google Play services, `backtalk.apk` can't read text in images. Install `backtalk-nogms.apk` instead. It carries its own model to read text, so it's about 30 MB larger. The two files are the same app, so you can install one over the other.
 
-### Clear error messages
+### Errors you can understand
 
-When Gemini can't describe something, TalkBack says "Something went wrong". Backtalk says what failed: the key wasn't accepted, the usage limit was reached, Gemini is busy, Gemini took too long, or there's no internet connection. For other errors, Backtalk says the error code and the first sentence of Google's message, in English. Describe screen speaks its errors instead of showing them in a toast.
+When a description fails, Backtalk says why: the key wasn't accepted, the usage limit was reached, Gemini is busy, Gemini took too long, or there's no internet connection.
 
 ## Scripts
 
