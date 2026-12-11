@@ -142,6 +142,11 @@ class ScriptManager(
     }
   }
 
+  override fun rewriteScreenOnSpeech(locked: Boolean, speech: CharSequence): CharSequence? {
+    val info = jsonObject("locked" to locked)
+    return speechHooks.rewrite("screenOn", speech.toString()) { info }
+  }
+
   override fun filterSpeech(speech: CharSequence): CharSequence? {
     if (!activation.inBacktalk) feedback.lastSpoken = speech.toString()
     return rewriteSpeech(speech)

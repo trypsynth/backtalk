@@ -256,6 +256,7 @@ Each of these takes a function and returns a function that removes it again.
 | `onSpeech` | Before Backtalk says anything. | The text. |
 | `onNotification` | Before Backtalk speaks a notification or toast. | `{ package, toast, title, text, category }`, and the text. |
 | `onAnnouncement` | Before Backtalk speaks an app's announcement. | `{ package, text }`, and the text. |
+| `onScreenOn` | Before Backtalk speaks as the screen turns on. Needs build 587 and the `screenOff` permission. | `{ locked }`, and the text, which is empty when Backtalk would say nothing. |
 | `onAppEnter`, `onAppLeave` | When the app in front changes, or the script loads or unloads. | `{ package, activity, window }`. |
 | `onWindowChange` | When a window opens or changes. | `{ package, activity, window }`. |
 | `onTextChange` | When text in an edit field changes. | `{ package, node, text, before, from, added, removed, password }`. |
@@ -265,7 +266,7 @@ Each of these takes a function and returns a function that removes it again.
 | `onButton` | When the user presses a button setting. | The key. |
 | `onActions` | When Backtalk builds the Actions menu for an item. | The item. Return a list of `{ title, run }`; `run` is called with the item. |
 
-The first four can change what's said. Return:
+The first five can change what's said. Return:
 
 *   Text, or `{ speak: text }`, to say that instead.
 *   `{ before: text, after: text }` to add to what's said.
@@ -273,6 +274,25 @@ The first four can change what's said. Return:
 *   Nothing, to leave it alone.
 
 Changing speech needs the `speech` permission. Backtalk waits 30 milliseconds for these hooks, then speaks without them, so keep them fast and don't `await` in them. Speech hooks take priority over queued background work, and all listeners share that deadline, including queue time. A hook cannot interrupt JavaScript already running. If the script is in the middle of something that takes longer, such as a command, Backtalk doesn't wait at all.
+
+`onScreenOn` lets a script decide what you hear when the screen turns on. Backtalk's own choices are in **Verbosity** > **Screen on and off**; the hook gets the text those produce and can add to it, replace it or silence it. This says the battery level only when it's low, and how many notifications came in while the screen was off:
+
+```js
+let missed = 0;
+backtalk.onNotification((info) => {
+  if (!info.toast) missed++;
+});
+backtalk.onScreenOn((info, text) => {
+  const parts = [];
+  const battery = backtalk.device.battery();
+  if (battery.level <= 20 && !battery.charging) parts.push(`Battery ${battery.level} percent`);
+  if (missed) parts.push(`${missed} new notifications`);
+  missed = 0;
+  return parts.length ? { after: parts.join('. ') } : undefined;
+});
+```
+
+That script needs the `speech`, `notifications` and `screenOff` permissions. A script without `screenOff` is unloaded while the screen is off, so it isn't there when the screen turns on.
 
 ### Commands
 
