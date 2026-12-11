@@ -680,8 +680,6 @@
   <string name="title_pref_swipe_hold_timeout">Czas przytrzymania po przesunięciu</string>
   <string name="value_swipe_hold_timeout_75ms">0,075 sekundy</string>
   <string name="value_swipe_hold_timeout_125ms">0,125 sekundy</string>
-  <string name="title_pref_swipe_before_lift">Przechodź do elementu przed puszczeniem palca</string>
-  <string name="summary_pref_swipe_before_lift">Przechodź do następnego lub poprzedniego elementu już na początku przesunięcia palcem, zamiast po jego puszczeniu. Jeśli przesunięcie stanie się częścią innego gestu, np. w prawo, a potem w dół, możesz przez chwilę usłyszeć następny element, zanim Backtalk wróci do poprzedniego.</string>
   <string name="title_pref_touch_stops_speech">Przerywaj mowę po dotknięciu ekranu</string>
   <string name="title_pref_selector_links_controls_web_only">Linki i kontrolki tylko w treściach internetowych</string>
   <string name="summary_selector_links_controls_web_only">Ogranicz ustawienia „Linki” i „Kontrolki” do treści internetowych</string>

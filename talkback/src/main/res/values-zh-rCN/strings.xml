@@ -2138,10 +2138,6 @@
 
     <!-- Reduce delays: summary of the low-latency audio switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_low_latency_audio">通过手机最快的音频通路播放 Backtalk 的声音和语音，让你更快听到。如果语音或声音出现断裂或异常，请关闭此选项。</string>
-    <!-- Reduce delays: switch that moves to the next item as soon as a swipe starts. [CHAR LIMIT=50] -->
-    <string name="title_pref_swipe_before_lift">抬起手指前移动焦点</string>
-    <!-- Reduce delays: summary of the switch that moves to the next item as soon as a swipe starts. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_swipe_before_lift">在手指开始滑动时，而非抬起时，即移动到下一项或上一项。如果滑动动作转变为先右再下之类的其他手势，在 Backtalk 回到原项之前，你可能会短暂听到下一项。</string>
 
     <!-- Label for the default focus delay, 0.2 seconds. [CHAR LIMIT=NONE]-->
     <string name="value_focus_delay_200ms_default">0.2 秒（默认）</string>

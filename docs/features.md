@@ -32,14 +32,6 @@ With it on, a two-finger tap stops speech in the middle of a word, and the next 
 
 If speech or sounds break up, turn off Low-latency audio.
 
-### Move before you lift your finger
-
-Usually, Backtalk moves to the next item when your finger lifts at the end of a swipe. With "Move before you lift your finger" on, Backtalk moves as soon as your finger clearly starts a swipe.
-
-If the swipe becomes a different gesture, such as right then down, Backtalk moves back and does that gesture. You can hear the start of the next item when this happens.
-
-This setting is off by default. It needs Android 13 or later, and Handle gestures in Backtalk turned on.
-
 ### Speak items before they scroll into view
 
 When a swipe moves to an item that's only partly on the screen, the list scrolls to show it. Backtalk waits for that scroll before it speaks. With "Speak items before they scroll into view" on, Backtalk speaks at once.
@@ -393,7 +385,7 @@ Backtalk recognizes gestures itself. Android doesn't do it for Backtalk, as it d
 *   The rotor.
 *   Swipe and hold.
 *   The quadruple-tap with three fingers.
-*   Move before you lift your finger, Time between one-finger taps, and Direct click.
+*   Time between one-finger taps and Direct click.
 
 All of these need Android 13 or later.
 
