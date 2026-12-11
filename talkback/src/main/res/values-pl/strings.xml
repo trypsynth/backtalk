@@ -35,7 +35,7 @@
   <string name="summary_pref_speech_rate">Szybkość czytania tekstu</string>
   <string name="title_pref_speak_screenoff">Odczytuj powiadomienia przy wyłączonym ekranie</string>
   <string name="title_pref_verbose_scroll_announcement">Zawsze odczytuj liczbę elementów z listy</string>
-  <string name="summary_pref_verbose_scroll_announcement">Odczytuj liczbę elementów niezależnie od metody przewijania</string>
+  <string name="summary_pref_verbose_scroll_announcement">Po każdym przewinięciu informuj, które elementy są widoczne</string>
   <string name="title_pref_cover_proximity_sensor">Zakryj czujnik zbliżeniowy, by zatrzymać wypowiedź</string>
   <string name="title_pref_phonetic_letters">Odczytuj litery z przykładami</string>
   <string name="summary_pref_phonetic_letters">Podczas wybierania przycisków klawiatury ekranowej lub przechodzenia po poszczególnych znakach usłyszysz każdą literę wraz z przykładem, np. „h – Henryk”.</string>
@@ -72,7 +72,7 @@
   <string name="reset_button_in_reset_gesture_settings_confirm_dialog">Resetuj</string>
   <string name="gestures_announce_reset_gesture_settings">To ustawienie gestu zostało zresetowane.</string>
   <string name="pref_speak_roles_title">Odczytuj typ elementu</string>
-  <string name="pref_speak_roles_summary">W przypadku zaznaczonych elementów</string>
+  <string name="pref_speak_roles_summary">Np. przycisk lub pole wyboru</string>
   <string name="title_pref_speak_element_ids">Odczytuj identyfikatory elementów</string>
   <string name="summary_pref_speak_element_ids">W przypadku przycisków bez etykiet</string>
   <string name="pref_speak_system_window_titles_title">Wypowiadaj nazwy okien</string>
@@ -419,7 +419,7 @@ Wybranie opóźnienia poniżej 0,3 sekundy spowoduje zmianę sposobu aktywowani
   <string name="shortcut_title_special_features">Inne</string>
   <string name="shortcut_unassigned">Kliknij, by przypisać</string>
   <string name="shortcut_not_customizable">%1$s, nie można dostosować</string>
-  <string name="shortcut_disabled_due_to_vibration_watch">Niedostępne, gdy zegarek wibracyjny jest włączony</string>
+  <string name="shortcut_disabled_due_to_vibration_watch">Niedostępne, gdy funkcja „Zegarek z wibracją” jest włączona</string>
   <string name="shortcut_next">Następny element</string>
   <string name="shortcut_previous">Poprzedni element</string>
   <string name="shortcut_scroll_forward">Przewiń do przodu</string>
@@ -445,10 +445,10 @@ Wybranie opóźnienia poniżej 0,3 sekundy spowoduje zmianę sposobu aktywowani
   <string name="shortcut_read_from_current">Czytaj od zaznaczonego elementu</string>
   <string name="shortcut_print_node_tree">Wydrukuj drzewo węzłów</string>
   <string name="shortcut_print_performance_stats">Drukuj statystyki wydajności</string>
-  <string name="shortcut_first_in_screen">Zaznacz pierwszy element na ekranie</string>
+  <string name="shortcut_first_in_screen">Przejdź do pierwszego elementu na ekranie</string>
   <string name="shortcut_summary">Podsumuj układ ekranu</string>
   <string name="shortcut_voice_commands">Użyj polecenia głosowego</string>
-  <string name="shortcut_last_in_screen">Zaznacz ostatni element na ekranie</string>
+  <string name="shortcut_last_in_screen">Przejdź do ostatniego elementu na ekranie</string>
   <string name="shortcut_enable_dimming">Ukrywanie ekranu</string>
   <string name="shortcut_disable_dimming">Pokaż ekran</string>
   <string name="shortcut_perform_click_action">Aktywuj</string>
