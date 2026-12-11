@@ -87,8 +87,10 @@ On a TV, notifications often don't show, so use Check for updates. A watch downl
 
 *   [What Backtalk adds](docs/features.md) describes each feature and where its setting is.
 *   [Writing Backtalk scripts](docs/scripting.md) is the guide to scripts. Ready-made scripts are in [backtalk-scripts](https://github.com/trypsynth/backtalk-scripts).
+*   [Sound themes](themes.md) is the guide to installing and making sound themes.
 *   [Building Backtalk](docs/building.md) is for people who want to build the app themselves.
-*   [Speech API](docs/speech-api.md) and [Braille display API](docs/braille-display-api.md) are for developers of other apps.
+*   [Android accessibility quirks](docs/android-quirks.md) is for people who work on the code.
+*   [Speech API](docs/speech-api.md), [Braille display API](docs/braille-display-api.md) and [Direct touch for developers](docs/direct-touch-api.md) are for developers of other apps.
 
 ## Contributing
 
