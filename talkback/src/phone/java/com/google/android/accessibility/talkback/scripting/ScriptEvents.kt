@@ -26,6 +26,7 @@ import org.json.JSONObject
 class ScriptEventDelivery(
   private val handler: Handler,
   private val loaded: () -> Collection<ScriptRuntime>,
+  private val appName: (String?) -> String? = { null },
 ) {
   @Volatile private var hooks: Set<String> = emptySet()
   private val queued = AtomicInteger()
@@ -62,6 +63,10 @@ class ScriptEventDelivery(
       AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED if "textChange" in hooks -> {
         val copy = copyOf(event)
         handler.post { deliverText(copy) }
+      }
+      AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED if "notificationPosted" in hooks -> {
+        val data = event.notificationJson(appName(event.packageName?.toString()))
+        handler.post { deliverNotification(data) }
       }
       AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED if "contentChange" in hooks -> {
         val copy = copyOf(event)
@@ -101,6 +106,16 @@ class ScriptEventDelivery(
         "password" to event.isPassword,
       )
     }
+
+  /** Tells scripts of a notification or toast, whether or not Backtalk speaks it. */
+  private fun deliverNotification(data: JSONObject) {
+    loaded()
+      .filter {
+        "notificationPosted" in it.hooks &&
+          it.allowed(ScriptPermission.NOTIFICATIONS, "onNotificationPosted")
+      }
+      .forEach { it.dispatch("notificationPosted", data) }
+  }
 
   private fun queueContent(event: AccessibilityEvent) {
     val packageName = event.packageName?.toString() ?: return
@@ -148,18 +163,19 @@ class ScriptEventDelivery(
   private companion object {
     const val CONTENT_DELAY_MS = 200L
     const val MAX_QUEUED = 100
-    val HOOKS = setOf("event", "textChange", "contentChange")
+    val HOOKS = setOf("event", "textChange", "contentChange", "notificationPosted")
   }
 }
 
 fun AccessibilityEvent.scriptText(): String? =
   text.filterNotNull().joinToString(" ").ifEmpty { null }
 
-fun AccessibilityEvent.notificationJson(): JSONObject {
+fun AccessibilityEvent.notificationJson(app: String? = null): JSONObject {
   val notification = parcelableData as? Notification
   val extras = notification?.extras
   return jsonObject(
     "package" to packageName?.toString(),
+    "app" to app,
     "toast" to (notification == null),
     "title" to extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
     "text" to (extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString() ?: scriptText()),

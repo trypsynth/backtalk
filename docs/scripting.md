@@ -112,7 +112,7 @@ A script can only use what its manifest asks for. The user sees the list before 
 | `network` | `fetch`. |
 | `clipboard` | `backtalk.clipboard`. |
 | `system` | `backtalk.system` and `backtalk.resume`. |
-| `notifications` | The `onNotification` hook. |
+| `notifications` | The `onNotification` and `onNotificationPosted` hooks. |
 | `events` | The `onEvent` hook, which sees every accessibility event in every app. |
 | `dialogs` | `backtalk.ui`. |
 | `screenOff` | Staying loaded while the screen is off. Without it, a script is unloaded when the screen turns off and loaded again when it turns on, so it misses what happens in between, such as a call that starts to ring. It mostly suits scripts for all apps, since the lock screen is in front while the screen is off. Timers don't wake the phone: they wait while it sleeps. An older build refuses a script that asks for this, so set `minBuild`. Needs build 554. |
@@ -254,7 +254,8 @@ Each of these takes a function and returns a function that removes it again.
 |---|---|---|
 | `onFocus` | Before Backtalk speaks a focused item. | The item, and the text Backtalk will say. |
 | `onSpeech` | Before Backtalk says anything. | The text. |
-| `onNotification` | Before Backtalk speaks a notification or toast. | `{ package, toast, title, text, category }`, and the text. |
+| `onNotification` | Before Backtalk speaks a notification or toast. | `{ package, app, toast, title, text, category }`, and the text. `app` is the app's name, from build 588. |
+| `onNotificationPosted` | When an app posts a notification or shows a toast, whether or not Backtalk speaks it. It can't change speech. Needs build 588. | `{ package, app, toast, title, text, category }`. |
 | `onAnnouncement` | Before Backtalk speaks an app's announcement. | `{ package, text }`, and the text. |
 | `onScreenOn` | Before Backtalk speaks as the screen turns on. Needs build 587 and the `screenOff` permission. | `{ locked }`, and the text, which is empty when Backtalk would say nothing. |
 | `onAppEnter`, `onAppLeave` | When the app in front changes, or the script loads or unloads. | `{ package, activity, window }`. |
@@ -266,7 +267,7 @@ Each of these takes a function and returns a function that removes it again.
 | `onButton` | When the user presses a button setting. | The key. |
 | `onActions` | When Backtalk builds the Actions menu for an item. | The item. Return a list of `{ title, run }`; `run` is called with the item. |
 
-The first five can change what's said. Return:
+`onFocus`, `onSpeech`, `onNotification`, `onAnnouncement` and `onScreenOn` can change what's said. Return:
 
 *   Text, or `{ speak: text }`, to say that instead.
 *   `{ before: text, after: text }` to add to what's said.
@@ -279,8 +280,8 @@ Changing speech needs the `speech` permission. Backtalk waits 30 milliseconds fo
 
 ```js
 let missed = 0;
-backtalk.onNotification((info) => {
-  if (!info.toast) missed++;
+backtalk.onNotificationPosted((info) => {
+  if (!info.toast && !backtalk.device.screenOn()) missed++;
 });
 backtalk.onScreenOn((info, text) => {
   const parts = [];
@@ -425,6 +426,7 @@ Each form item has a `type`, an `id`, and usually a `label`:
 *   `backtalk.system.openApp(packageName)`.
 *   `backtalk.system.openUrl(url)` opens an `https` address in the app set for it, usually the browser, and returns a promise of whether it opened. Needs build 575.
 *   `backtalk.device.battery()` is `{ level, charging }`: the charge from 0 to 100, or `null` when Android doesn't say, and whether the battery is charging. It needs no permission. Needs build 575.
+*   `backtalk.device.screenOn()` is whether the screen is on. It needs no permission. Needs build 588.
 *   `backtalk.resume()` resumes a paused Backtalk. It needs the `system` permission.
 *   `fetch(url, { method, headers, body, timeout })` works like the web's, for `https` addresses only. `method` is `GET`, `POST`, `PUT`, `DELETE`, `HEAD` or `OPTIONS`. A `body` that isn't text is sent as JSON. The response has `status`, `statusText`, `ok`, `url`, `headers`, `text()` and `json()`. A request body can be 1 MB and a response 5 MB, the timeout is at most 60 seconds, and a script can have 8 requests going at once.
 

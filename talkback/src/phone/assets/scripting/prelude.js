@@ -167,6 +167,7 @@
       'notification',
       'announcement',
       'screenOn',
+      'notificationPosted',
       'windowChange',
       'appEnter',
       'appLeave',
@@ -360,6 +361,7 @@
     textChange: withNode('textChange'),
     contentChange: withNode('contentChange'),
     event: plain('event'),
+    notificationPosted: plain('notificationPosted'),
     windowChange: plain('windowChange'),
     appEnter: plain('appEnter'),
     appLeave: plain('appLeave'),
@@ -708,6 +710,7 @@
     system: Object.freeze(system),
     device: Object.freeze({
       battery: () => call('device.battery'),
+      screenOn: () => call('device.screenOn'),
     }),
     ui,
   });

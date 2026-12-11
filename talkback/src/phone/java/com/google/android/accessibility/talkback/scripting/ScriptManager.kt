@@ -46,7 +46,8 @@ class ScriptManager(
   private val speechHooks = ScriptSpeechHooks(scriptHandler) {
     !closed && speechStateVersion == appliedSpeechStateVersion
   }
-  private val events = ScriptEventDelivery(scriptHandler) { loaded.values }
+  private val events =
+    ScriptEventDelivery(scriptHandler, { loaded.values }, { feedback.appName(it) })
   private val actions = ScriptItemActions(scriptHandler, feedback, ::activeRoot)
   private val navigator = ScriptNavigator(this)
   private val errors = ErrorCounter()
@@ -129,7 +130,7 @@ class ScriptManager(
     val packageName = event.packageName?.toString()
     return when (event.eventType) {
       AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED -> {
-        val notification = event.notificationJson()
+        val notification = event.notificationJson(feedback.appName(packageName))
         speechHooks.rewrite("notification", speech.toString()) { notification }
       }
       AccessibilityEvent.TYPE_ANNOUNCEMENT -> {

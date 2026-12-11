@@ -34,6 +34,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - The classic swipe layout works: with swipes left and right assigned to move by the reading control and no gesture assigned to Previous item or Next item, Backtalk keeps the reading control you chose and no longer switches to Actions by itself.
 - Moving by character, word or paragraph works on items an app draws itself that have text but no description, such as messages in Telegram.
 - Scripts can decide what Backtalk says when the screen turns on, with `onScreenOn`: for example the battery level only when it's low, or how many notifications arrived while the screen was off.
+- Scripts can hear of every notification with `onNotificationPosted`, including ones Backtalk doesn't speak, get the app's name with a notification, and ask whether the screen is on with `backtalk.device.screenOn()`.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
 - Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.
