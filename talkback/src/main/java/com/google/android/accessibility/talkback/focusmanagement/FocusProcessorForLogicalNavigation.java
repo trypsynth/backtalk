@@ -1483,6 +1483,7 @@ public class FocusProcessorForLogicalNavigation {
 
     // No target found.
     announceNativeElement(logicalDirection, navigationAction.targetType, eventId);
+    repeatItemAtEdge(pivot, navigationAction, eventId);
     return false;
   }
 
@@ -1860,6 +1861,7 @@ public class FocusProcessorForLogicalNavigation {
                 windowTraversal, isScreenRtl, currentWindow, searchDirection, windowFilter))) {
       reachEdge = true;
       announceNativeElement(logicalDirection, navigationAction.targetType, eventId);
+      repeatItemAtEdge(pivot, navigationAction, eventId);
       LogUtils.v(TAG, "Reach edge before searchTargetInNextOrPreviousWindow in:" + currentWindow);
       return NavigationResult.create(NavigationResult.Type.REACH_EDGE);
     }
@@ -2402,6 +2404,40 @@ public class FocusProcessorForLogicalNavigation {
                     .setForceMuteFeedback(linkIndex >= 0)
                     .build())
             .setForceRefocus(true));
+  }
+
+  /**
+   * Backtalk: says the focused item again when a swipe past the first or last item stops there
+   * because Wrap around is off. Each such swipe would otherwise only play the end sound, so
+   * nothing told the user which item they are on. Moving by heading, link or another kind of item
+   * says that there are no more of them instead.
+   */
+  private void repeatItemAtEdge(
+      @Nullable AccessibilityNodeInfoCompat pivot,
+      NavigationAction navigationAction,
+      EventId eventId) {
+    if (!repeatsItemAtEdge(
+        wrapAround,
+        // Only the user's own moves ask to wrap; reading aloud doesn't, and just ends.
+        navigationAction.shouldWrap
+            && navigationAction.targetType == NavigationTarget.TARGET_DEFAULT,
+        pivot != null && pivot.isAccessibilityFocused())) {
+      return;
+    }
+    pipeline.returnFeedback(
+        eventId,
+        Feedback.focus(
+                pivot,
+                FocusActionInfo.builder()
+                    .setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION)
+                    .setNavigationAction(navigationAction)
+                    .build())
+            .setForceRefocus(true));
+  }
+
+  @VisibleForTesting
+  static boolean repeatsItemAtEdge(boolean wrapAround, boolean byItem, boolean itemHasFocus) {
+    return !wrapAround && byItem && itemHasFocus;
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
