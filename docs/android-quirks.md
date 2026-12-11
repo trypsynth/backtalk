@@ -1,6 +1,6 @@
 # Android accessibility quirks
 
-This page is for people who work on Backtalk's code. It lists things that Android, phone makers and apps do that a screen reader must work around, and what Backtalk does about each one. Read it before you change the code in one of these areas, so that you don't remove a workaround that's there for a reason.
+This page is for people who work on Backtalk's code. It lists things that Android, phone makers, and apps do that a screen reader must work around, and what Backtalk does about each one. Read it before you change the code in one of these areas, so that you don't remove a workaround that's there for a reason.
 
 For what Backtalk does for the people who use it, see [What Backtalk adds](features.md).
 
@@ -12,7 +12,7 @@ When you add a workaround, add it here. Say what the platform does, and what Bac
 
 When a screen reader sets accessibility focus, the app confirms it later with an event. The event can come tens of milliseconds after the request. Backtalk speaks the item as soon as it sets focus, and doesn't wait for the event.
 
-Backtalk still waits for the event in these cases: focus moves to another window, the screen changes, continuous reading is on, or the item is a keyboard key, slider, progress bar, pager page or web content.
+Backtalk still waits for the event in these cases: focus moves to another window, the screen changes, continuous reading is on, or the item is a keyboard key, slider, progress bar, pager page, or web content.
 
 ### A click is reported before the new state
 
@@ -68,7 +68,7 @@ Some controls only react to a real touch. They work out what to do from where th
 
 ### Invisible characters inside words
 
-Apps and web pages put characters that show nothing inside words, such as a soft hyphen. Some speech engines, such as eSpeak and RHVoice, treat them as the end of a word. Backtalk removes soft hyphens, word joiners and zero-width no-break spaces before it sends text to the engine.
+Apps and web pages put characters that show nothing inside words, such as a soft hyphen. Some speech engines, such as eSpeak and RHVoice, treat them as the end of a word. Backtalk removes soft hyphens, word joiners, and zero-width no-break spaces before it sends text to the engine.
 
 ### A link that starts or ends inside a word
 
@@ -140,7 +140,7 @@ On some phones, such as Samsung's, a request to change the accessibility volume 
 
 ### Each audio output has its own volumes
 
-Each output, such as the speaker or a pair of headphones, has its own media, call, notification and accessibility volumes. When audio moves to another output, Android reports a volume change that nobody made. Some headphones also report the same level twice. Backtalk only says a volume change of this kind when a volume key made it.
+Each output, such as the speaker or a pair of headphones, has its own media, call, notification, and accessibility volumes. When audio moves to another output, Android reports a volume change that nobody made. Some headphones also report the same level twice. Backtalk only says a volume change of this kind when a volume key made it.
 
 ### Other apps' sounds use the accessibility volume
 

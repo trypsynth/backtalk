@@ -72,7 +72,7 @@ The folder can also be inside one folder of the ZIP file, as when GitHub makes a
 repository. So a GitHub repository with `theme.json` and the sounds at the top is a theme too, and
 its link installs it.
 
-Files called `LICENSE`, `LICENCE`, `COPYING`, `README`, `NOTICE`, `AUTHORS` or `CREDITS`, with
+Files called `LICENSE`, `LICENCE`, `COPYING`, `README`, `NOTICE`, `AUTHORS`, or `CREDITS`, with
 `.txt`, `.md` or no extension, are kept with the theme, and saved with it when someone shares it
 again. Put the license of your sounds there. Backtalk leaves out any other files.
 
@@ -115,14 +115,14 @@ Every field is optional.
 | `license` | The license of the sounds, such as `GPL-2.0` or `CC0-1.0`. Include its text in the theme too. |
 | `website` | Where to find out more, or get updates. |
 | `settings.control_sounds` | `true` or `false`: whether control sounds and vibrations are on with this theme. Without it, they are on when the theme has a control sound or a control vibration. |
-| `settings.3d_audio` | `"headphones"`, `"always"` or `"never"`: when control sounds play in 3D. Without it, `"headphones"`. |
+| `settings.3d_audio` | `"headphones"`, `"always"`, or `"never"`: when control sounds play in 3D. Without it, `"headphones"`. |
 | `sounds` | Settings for sounds by event name, such as `"gesture_begin": "none"` to play no sound for an event. |
 | `vibrations` | The theme's own vibrations, by the name of the sound they play with. See below. |
 
 ### Sounds
 
 Name each sound file after one of these, with the extension of its format. WAV, OGG, MP3, FLAC,
-M4A, AAC, Opus and MIDI all work, up to 5 MB each and 50 MB for the whole theme. A file Android can't
+M4A, AAC, Opus, and MIDI all work, up to 5 MB each and 50 MB for the whole theme. A file Android can't
 play is left out when the theme is installed, and Backtalk says so.
 
 | Name | Plays for |
@@ -218,7 +218,7 @@ sound its own vibration by the name of the sound, as in the table above. It then
 vibration everywhere it plays: with the sound, and wherever Backtalk plays the same vibration
 without the sound, such as the click vibration of the circle menu and the focus vibration of
 selection. `radial_menu` replaces the vibrations of all eight circle menu notes. The braille display
-sounds (`display_connected`, `display_disconnected`, `double_beep`, `turn_on`, `turn_off` and
+sounds (`display_connected`, `display_disconnected`, `double_beep`, `turn_on`, `turn_off`, and
 `calibration_done`) have no vibration, so they can't have one in a theme either.
 
 These vibrations have no sound, and a theme replaces them by these names:
@@ -227,7 +227,7 @@ These vibrations have no sound, and a theme replaces them by these names:
 | --- | --- |
 | `announcement` | An app's announcement |
 | `braille_keyboard_character` | Typing a character on the braille keyboard |
-| `braille_keyboard_space` | Space, delete, moving the cursor or changing the reading unit on the braille keyboard |
+| `braille_keyboard_space` | Space, delete, moving the cursor, or changing the reading unit on the braille keyboard |
 | `braille_keyboard_new_line` | A new line or deleting a word on the braille keyboard |
 | `braille_keyboard_hold` | Holding the fingers down on the braille keyboard |
 | `braille_keyboard_gesture` | Other gestures on the braille keyboard |
@@ -253,7 +253,7 @@ of its own. A control vibration:
     links on web pages, which share the switch of the link vibration.
 
 Keep control vibrations short and easy to tell apart, because controls are focused often. Build
-them from the same taps, clicks, rises and falls, and give each kind its own rhythm, since some
+them from the same taps, clicks, rises, and falls, and give each kind its own rhythm, since some
 phones can only play the `pattern` form. For example:
 
 ```json
@@ -280,16 +280,16 @@ vibration. Phones play the best form they can.
 
 | Form | What it is |
 | --- | --- |
-| `pattern` | Off and on times in milliseconds, starting with off: `[0, 20, 40, 20]` waits 0 ms, vibrates 20 ms, waits 40 ms and vibrates 20 ms. Every vibrator can play this. |
+| `pattern` | Off and on times in milliseconds, starting with off: `[0, 20, 40, 20]` waits 0 ms, vibrates 20 ms, waits 40 ms, and vibrates 20 ms. Every vibrator can play this. |
 | `strength` | Steps of `[milliseconds, strength]`, with strength from 0 (off) to 255 (strongest): `[[20, 255], [40, 0], [20, 100]]`. For vibrators that can vary their strength. |
 | `effects` | Steps of `["effect", strength, delay in ms]`, with strength from 0 to 255: `[["click", 255, 0], ["tick", 150, 40]]`. Crisp effects for phones with a good vibration motor. |
 
 A vibration needs `pattern` or `strength`, because every phone can play those. Without `pattern`,
 the steps of `strength` with any strength make the pattern.
 
-The effects are `click`, `tick`, `low_tick`, `thud`, `spin`, `quick_rise`, `slow_rise` and
+The effects are `click`, `tick`, `low_tick`, `thud`, `spin`, `quick_rise`, `slow_rise`, and
 `quick_fall`. A phone that lacks one effect of a vibration plays the `strength` or `pattern` form
-instead, and many phones lack `thud` and `spin`, so `click`, `tick`, `quick_rise`, `slow_rise` and
+instead, and many phones lack `thud` and `spin`, so `click`, `tick`, `quick_rise`, `slow_rise`, and
 `quick_fall` are the safest.
 
 Times can be up to 5000 ms, and each form up to 64 steps. A vibration that is not well formed is

@@ -13,7 +13,7 @@ A script is one of these:
 
 To install a script, go to Scripts in Backtalk settings and select Import script. Backtalk lists what the script asks to do before it installs it. Importing a file with the id of a script that's already installed updates that script and keeps its data and settings; Backtalk always asks first, and says so if the author changed.
 
-To find scripts, select Script sources on the Scripts screen. The list starts with the [backtalk-scripts](https://github.com/trypsynth/backtalk-scripts) repository. To add another, select Add source. A source is the address of a repository, or of a branch or folder in one, on GitHub, GitLab, Codeberg, Gitea (gitea.com) or Bitbucket:
+To find scripts, select Script sources on the Scripts screen. The list starts with the [backtalk-scripts](https://github.com/trypsynth/backtalk-scripts) repository. To add another, select Add source. A source is the address of a repository, or of a branch or folder in one, on GitHub, GitLab, Codeberg, Gitea (gitea.com), or Bitbucket:
 
 *   `github.com/owner/repository` or `github.com/owner/repository/tree/main/scripts`
 *   `gitlab.com/group/repository` or `gitlab.com/group/subgroup/repository/-/tree/main/scripts`
@@ -25,7 +25,7 @@ To update a script, open its page from the Scripts screen and select Check for u
 
 Only public repositories on these services work. The source's `.js` and `.zip` files are listed. Choosing one downloads it and shows the same install dialog as Import script. Remove source on a source's screen removes it from the list; scripts already installed from it stay installed.
 
-Scripts run in [QuickJS](https://github.com/quickjs-ng/quickjs), so you can use modern JavaScript, including modules, classes, `async` and `await`. A script can't reach Android directly. It has no file system, no `require`, and no Java classes; everything goes through the `backtalk` object described below.
+Scripts run in [QuickJS](https://github.com/quickjs-ng/quickjs), so you can use modern JavaScript, including modules, classes, `async`, and `await`. A script can't reach Android directly. It has no file system, no `require`, and no Java classes; everything goes through the `backtalk` object described below.
 
 ## A first script
 
@@ -46,11 +46,11 @@ backtalk.onAppEnter(() => backtalk.speak('Hello from a script'));
 
 ## The manifest
 
-`main.js` must contain `export const manifest = { ... }`. Backtalk reads it without running the rest of the script, so it can only hold plain values: no variables, function calls or template strings with expressions.
+`main.js` must contain `export const manifest = { ... }`. Backtalk reads it without running the rest of the script, so it can only hold plain values: no variables, function calls, or template strings with expressions.
 
 | Field | Meaning |
 |---|---|
-| `id` | Required. Lowercase letters, digits, dots, dashes and underscores, starting with a letter or digit, up to 64 characters. A script with the same id replaces the installed one. |
+| `id` | Required. Lowercase letters, digits, dots, dashes, and underscores, starting with a letter or digit, up to 64 characters. A script with the same id replaces the installed one. |
 | `name` | Required. Shown in the Scripts list, and at the start of the title of every dialog the script shows. |
 | `author` | Required. |
 | `minBuild` | The oldest Backtalk build the script works with, such as `345`. See [Older Backtalk builds](#older-backtalk-builds). |
@@ -61,7 +61,7 @@ backtalk.onAppEnter(() => backtalk.speak('Hello from a script'));
 | `permissions` | A list of the [permissions](#permissions) the script needs. |
 | `settings` | [Settings](#settings) the user can change on the script's page. |
 | `rules` | [Rules](#rules) that change items without running any code. |
-| `commands` | [Commands](#commands) the user can run with a gesture, keys, the Backtalk menu or reading controls. |
+| `commands` | [Commands](#commands) the user can run with a gesture, keys, the Backtalk menu, or reading controls. |
 | `navigation` | [Reading controls](#navigation) that move between items of a kind. |
 
 ### Older Backtalk builds
@@ -73,7 +73,7 @@ Set `minBuild` to the newest build your script needs. On an older build, Backtal
 An older build that finds a field it doesn't know leaves out what holds it, and says so before installing:
 
 *   An unknown field of a rule or navigation item is ignored. If the rule then changes nothing, the whole rule is left out.
-*   A [query](#queries) with an unknown field leaves out the whole rule, action or navigation item it's in, since ignoring the field would match more items.
+*   A [query](#queries) with an unknown field leaves out the whole rule, action, or navigation item it's in, since ignoring the field would match more items.
 
 Builds before 394 used script API versions instead, and need `minApiVersion` and `testedApiVersion` in the manifest: `minApiVersion: 1, testedApiVersion: 4` works with all of them. Newer builds ignore both.
 
@@ -96,7 +96,7 @@ A script with `apps` is loaded when one of its apps comes to the front and unloa
 
 A script without `apps` runs in every app and is loaded as long as it's turned on.
 
-Scripts never change Backtalk's own screens. Rules, speech changes, gestures, keys, menu items and reading controls from scripts don't apply there, and a script can't name Backtalk in `apps`. While a Backtalk screen is in front, calls that need the `screen`, `actions`, `system` or `dialogs` permission throw an error, `backtalk.speak` doesn't interrupt, and scripts get no events from Backtalk itself. This is so that Apps > Scripts always works, whatever a script does.
+Scripts never change Backtalk's own screens. Rules, speech changes, gestures, keys, menu items, and reading controls from scripts don't apply there, and a script can't name Backtalk in `apps`. While a Backtalk screen is in front, calls that need the `screen`, `actions`, `system`, or `dialogs` permission throw an error, `backtalk.speak` doesn't interrupt, and scripts get no events from Backtalk itself. This is so that Apps > Scripts always works, whatever a script does.
 
 Scripts are also unloaded while the screen is off, while Backtalk is paused, and while "Turn off all scripts" is on. Timers and requests end when a script is unloaded.
 
@@ -106,8 +106,8 @@ A script can only use what its manifest asks for. The user sees the list before 
 
 | Permission | What it allows |
 |---|---|
-| `screen` | Reading the screen: `backtalk.screen`, the items given to hooks, commands and actions, and the `onFocus`, `onAnnouncement`, `onTextChange` and `onContentChange` hooks. A script for all apps also needs it to learn which app is in front: `backtalk.app`, `onAppEnter`, `onAppLeave` and `onWindowChange`. |
-| `actions` | Clicking, scrolling, typing and moving focus: `node.click()`, `node.perform()`, `node.focus()`, `node.setText()`, and rule actions other than `speak`. |
+| `screen` | Reading the screen: `backtalk.screen`, the items given to hooks, commands, and actions, and the `onFocus`, `onAnnouncement`, `onTextChange`, and `onContentChange` hooks. A script for all apps also needs it to learn which app is in front: `backtalk.app`, `onAppEnter`, `onAppLeave`, and `onWindowChange`. |
+| `actions` | Clicking, scrolling, typing, and moving focus: `node.click()`, `node.perform()`, `node.focus()`, `node.setText()`, and rule actions other than `speak`. |
 | `speech` | Speaking with `backtalk.speak`, rules that change an item, `backtalk.rules`, changing what a hook was given to say, and the `onSpeech` hook. |
 | `passwords` | The text of password fields. Without it, that text is left out. |
 | `input` | Commands, `backtalk.bind`, `navigation`, the `onActions` hook, and actions in rules. |
@@ -119,7 +119,7 @@ A script can only use what its manifest asks for. The user sees the list before 
 | `dialogs` | `backtalk.ui`. |
 | `screenOff` | Staying loaded while the screen is off. Without it, a script is unloaded when the screen turns off and loaded again when it turns on, so it misses what happens in between, such as a call that starts to ring. It mostly suits scripts for all apps, since the lock screen is in front while the screen is off. Timers don't wake the phone: they wait while it sleeps. An older build refuses a script that asks for this, so set `minBuild`. Needs build 554. |
 
-Backtalk marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events` and `dialogs` as ones to allow only for trusted scripts.
+Backtalk marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, and `dialogs` as ones to allow only for trusted scripts.
 
 ## Rules
 
@@ -145,9 +145,9 @@ A rule can set any of these:
 | Field | Effect |
 |---|---|
 | `label` | The item's name, used where the app gave none or a poor one. |
-| `speak` | Everything Backtalk says for the item, in place of its name, role and state. |
+| `speak` | Everything Backtalk says for the item, in place of its name, role, and state. |
 | `hide` | `true` hides the item: swiping skips it. `'all'` hides what's inside it too. A hidden item is still there, so a script can click it. |
-| `silence` | `true` stops Backtalk speaking the item's changes, selections and announcements, such as a progress bar's updates. `'all'` silences what's inside it too, such as the seek bar in a grouped row. Focusing the item still speaks it. Needs build 345. |
+| `silence` | `true` stops Backtalk speaking the item's changes, selections, and announcements, such as a progress bar's updates. `'all'` silences what's inside it too, such as the seek bar in a grouped row. Focusing the item still speaks it. Needs build 345. |
 | `role` | The item's role, such as `'button'`. An unknown role is an error that lists the roles. |
 | `state` | The item's state, such as `'Selected'`. |
 | `hint` | The usage hint. |
@@ -162,7 +162,7 @@ A rule can set any of these:
 
 When several rules match an item, the first one that sets a field wins for that field. Rules from scripts for the app come before rules from scripts for all apps, and `backtalk.rules.add` comes before the manifest.
 
-To find an item's id, class and role, assign Inspect focused item to a gesture, or turn it on in the Backtalk menu settings. Copy screen tree copies every item on screen as JSON. To get the same JSON on a computer, with the phone connected over adb, run:
+To find an item's id, class, and role, assign Inspect focused item to a gesture, or turn it on in the Backtalk menu settings. Copy screen tree copies every item on screen as JSON. To get the same JSON on a computer, with the phone connected over adb, run:
 
 ```
 adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService screen-tree > tree.json
@@ -192,7 +192,7 @@ adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.t
 }
 ```
 
-Each action has a `title` and one of `click`, `longClick`, `focus`, `scrollForward`, `scrollBackward` or `speak`. All but `speak` take the item to act on, as an id or a query, and need the `actions` permission. `speak` takes text, or `{ textOf: item }`, which needs `screen`. Actions in rules need the `input` permission.
+Each action has a `title` and one of `click`, `longClick`, `focus`, `scrollForward`, `scrollBackward`, or `speak`. All but `speak` take the item to act on, as an id or a query, and need the `actions` permission. `speak` takes text, or `{ textOf: item }`, which needs `screen`. Actions in rules need the `input` permission.
 
 An action can go on with up to 5 more steps in `then`, each a verb and its item without a title:
 
@@ -224,11 +224,11 @@ A query finds items. It's an id as text, or an object with any of these; an item
 | `has` | A query that one of the items inside it must match, up to 6 levels down and 60 items. `{ parentId: 'results', has: { textContains: 'Subscribe to' } }` matches a row in a list that holds a Subscribe button. `has` can't hold `has` or `inside`. Needs build 301. |
 | `longClickable`, `checkable`, `checked`, `selected`, `enabled`, `focusable`, `editable`, `scrollable`, `heading` | `true` or `false`, as `clickable`. `{ className: 'CheckBox', checked: false }` matches check boxes that aren't checked. Needs build 552. |
 | `index` | The item's place among the items in its parent, from 0. A negative number counts from the end, so `-1` is the last. For items with no id and no text of their own to match. It breaks when the app adds or moves an item, so use it only when nothing else tells the item apart, and with other fields: `{ className: 'ImageView', parentId: 'toolbar', index: 0 }`. Needs build 552. |
-| `not` | A query that the item itself must not match. `{ className: 'View', textStartsWith: '@', not: { textContains: ' - ' } }` matches a channel's handle, and not a video whose title starts with "@". `not` can't hold `not`, `inside` or `has`, and can't be in one. Needs build 547. |
+| `not` | A query that the item itself must not match. `{ className: 'View', textStartsWith: '@', not: { textContains: ' - ' } }` matches a channel's handle, and not a video whose title starts with "@". `not` can't hold `not`, `inside`, or `has`, and can't be in one. Needs build 547. |
 
 ## Items
 
-Hooks, commands and `backtalk.screen` give you items. An item is a snapshot: its fields don't change when the screen does. Call `refresh()` for a new one.
+Hooks, commands, and `backtalk.screen` give you items. An item is a snapshot: its fields don't change when the screen does. Call `refresh()` for a new one.
 
 Fields: `text`, `contentDescription`, `hint`, `stateDescription`, `id`, `className`, `role`, `packageName`, `windowId`, `bounds` (`left`, `top`, `right`, `bottom`), `childCount`, `selectionStart`, `selectionEnd`, `checkable`, `checked`, `clickable`, `longClickable`, `focusable`, `focused`, `accessibilityFocused`, `selected`, `enabled`, `editable`, `password`, `scrollable`, `visible`, `heading`, and `actions`, a list of `{ id, label }`.
 
@@ -269,7 +269,7 @@ Each of these takes a function and returns a function that removes it again.
 | `onButton` | When the user presses a button setting. | The key. |
 | `onActions` | When Backtalk builds the Actions menu for an item. | The item. Return a list of `{ title, run }`; `run` is called with the item. |
 
-`onFocus`, `onSpeech`, `onNotification`, `onAnnouncement` and `onScreenOn` can change what's said. Return:
+`onFocus`, `onSpeech`, `onNotification`, `onAnnouncement`, and `onScreenOn` can change what's said. Return:
 
 *   Text, or `{ speak: text }`, to say that instead.
 *   `{ before: text, after: text }` to add to what's said.
@@ -278,7 +278,7 @@ Each of these takes a function and returns a function that removes it again.
 
 Changing speech needs the `speech` permission. Backtalk waits 30 milliseconds for these hooks, then speaks without them, so keep them fast and don't `await` in them. Speech hooks take priority over queued background work, and all listeners share that deadline, including queue time. A hook cannot interrupt JavaScript already running. If the script is in the middle of something that takes longer, such as a command, Backtalk doesn't wait at all.
 
-`onScreenOn` lets a script decide what you hear when the screen turns on. Backtalk's own choices are in Verbosity > Screen on and off; the hook gets the text those produce and can add to it, replace it or silence it. This says the battery level only when it's low, and how many notifications came in while the screen was off:
+`onScreenOn` lets a script decide what you hear when the screen turns on. Backtalk's own choices are in Verbosity > Screen on and off; the hook gets the text those produce and can add to it, replace it, or silence it. This says the battery level only when it's low, and how many notifications came in while the screen was off:
 
 ```js
 let missed = 0;
@@ -295,7 +295,7 @@ backtalk.onScreenOn((info, text) => {
 });
 ```
 
-That script needs the `speech`, `notifications` and `screenOff` permissions. A script without `screenOff` is unloaded while the screen is off, so it isn't there when the screen turns on.
+That script needs the `speech`, `notifications`, and `screenOff` permissions. A script without `screenOff` is unloaded while the screen is off, so it isn't there when the screen turns on.
 
 ### Commands
 
@@ -310,7 +310,7 @@ commands: [
 ```
 
 *   `gesture` is a gesture name or a list of them. The names are in [Gestures](#gestures).
-*   `keys` is keys or a list. Keys start with `backtalk`, Backtalk's modifier key, then any of `shift`, `ctrl`, `alt` and `meta`, then a key: `'backtalk+shift+n'`. A second key can follow a comma: `'backtalk+t, s'`.
+*   `keys` is keys or a list. Keys start with `backtalk`, Backtalk's modifier key, then any of `shift`, `ctrl`, `alt`, and `meta`, then a key: `'backtalk+shift+n'`. A second key can follow a comma: `'backtalk+t, s'`.
 *   `menu: true` adds the command to the Backtalk menu.
 *   `control: true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`.
 *   `voice` is a voice phrase or a list of phrases that trigger the command when spoken.
@@ -319,7 +319,7 @@ Commands need the `input` permission. The user can turn each gesture, key, and v
 
 ```js
 backtalk.onCommand('unread', (event) => {
-  // event.id, event.via ('gesture', 'keys', 'menu', 'control' or 'voice'), event.direction, event.command, event.remainder, event.node
+  // event.id, event.via ('gesture', 'keys', 'menu', 'control', or 'voice'), event.direction, event.command, event.remainder, event.node
 });
 ```
 
@@ -355,7 +355,7 @@ navigation: [{ title: 'Unread messages', match: { className: 'UnreadRow' } }],
 
 Each entry becomes a reading control that moves to the next or previous item matching `id` or `match`. It needs the `input` permission.
 
-### Speech, sound and vibration
+### Speech, sound, and vibration
 
 *   `backtalk.speak(text, { interrupt, rate, pitch, language })`. `rate` and `pitch` are from 0.25 to 4, where 1 is the user's own setting. `language` is a tag such as `'de'`.
 *   `backtalk.stopSpeech()` stops what Backtalk is saying and what it has waiting. Needs the `speech` permission and build 574.
@@ -375,7 +375,7 @@ Sounds and vibration follow the user's Sound feedback and Vibration feedback set
 *   `backtalk.screen.root()` is the top item of the active window.
 *   `backtalk.screen.find(query)` and `backtalk.screen.findAll(query, limit = 50)` search the active window. A search looks at up to 3,000 items, returns up to 200, and stops when the script runs out of [time](#limits).
 *   `backtalk.screen.waitFor(query, { timeout = 3000 })` returns a promise of the first matching item in the active window, looking again every 150 milliseconds until it appears. It gives `null` when the time is up, which is at most 10 seconds. Use it after a press that opens something: `await button.click(); const field = await backtalk.screen.waitFor({ editable: true });`. Needs build 573.
-*   `backtalk.app` is `{ package, activity, window, meta }` for the app in front. `activity` is `null` until Backtalk has seen the app change window. `meta` holds the meta-data in the app's manifest that has a true or false, number or text value, such as `backtalk.app.meta['com.example.flag']`. Needs build 315.
+*   `backtalk.app` is `{ package, activity, window, meta }` for the app in front. `activity` is `null` until Backtalk has seen the app change window. `meta` holds the meta-data in the app's manifest that has a true or false, number, or text value, such as `backtalk.app.meta['com.example.flag']`. Needs build 315.
 
 ### Rules from code
 
@@ -421,7 +421,7 @@ Each form item has a `type`, an `id`, and usually a `label`:
 
 `onChange` is called with the new value and the form, and `onClick` with the form. The form has `get(id)`, `values`, `set(id, { value, label, items, enabled, visible })`, `close()`, and `closed`, a promise of the final values.
 
-### Clipboard, system and network
+### Clipboard, system, and network
 
 *   `backtalk.clipboard.get()` and `backtalk.clipboard.set(text)`.
 *   `backtalk.system.back()`, `home()`, `recents()`, `notifications()`, `quickSettings()`, `powerDialog()`, `lockScreen()`, `takeScreenshot()` and `allApps()`.
@@ -430,7 +430,7 @@ Each form item has a `type`, an `id`, and usually a `label`:
 *   `backtalk.device.battery()` is `{ level, charging }`: the charge from 0 to 100, or `null` when Android doesn't say, and whether the battery is charging. It needs no permission. Needs build 575.
 *   `backtalk.device.screenOn()` is whether the screen is on. It needs no permission. Needs build 588.
 *   `backtalk.resume()` resumes a paused Backtalk. It needs the `system` permission.
-*   `fetch(url, { method, headers, body, timeout })` works like the web's, for `https` addresses only. `method` is `GET`, `POST`, `PUT`, `DELETE`, `HEAD` or `OPTIONS`. A `body` that isn't text is sent as JSON. The response has `status`, `statusText`, `ok`, `url`, `headers`, `text()` and `json()`. A request body can be 1 MB and a response 5 MB, the timeout is at most 60 seconds, and a script can have 8 requests going at once.
+*   `fetch(url, { method, headers, body, timeout })` works like the web's, for `https` addresses only. `method` is `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, or `OPTIONS`. A `body` that isn't text is sent as JSON. The response has `status`, `statusText`, `ok`, `url`, `headers`, `text()` and `json()`. A request body can be 1 MB and a response 5 MB, the timeout is at most 60 seconds, and a script can have 8 requests going at once.
 
 ### Translations
 
@@ -443,7 +443,7 @@ Put a file for each language in the zip's `locales` folder, named by language ta
 }
 ```
 
-Backtalk translates the manifest's names, titles, labels and hints with it. In code:
+Backtalk translates the manifest's names, titles, labels, and hints with it. In code:
 
 *   `backtalk._(text, params)` translates text and fills in `{name}` placeholders.
 *   `backtalk.ngettext(singular, plural, count, params)` picks the plural form for the language.
@@ -454,12 +454,12 @@ Backtalk translates the manifest's names, titles, labels and hints with it. In c
 *   `backtalk.build` is the build number of this Backtalk. See [Older Backtalk builds](#older-backtalk-builds).
 *   `backtalk.apiVersion` is always 4, the last script API version before build numbers replaced them.
 *   `backtalk.manifest` is the script's manifest.
-*   `console.log`, `info`, `debug`, `warn` and `error` write to the script's Log. They reach Android's log only at the level set in Backtalk's developer settings.
-*   `setTimeout`, `setInterval`, `clearTimeout` and `clearInterval` work as on the web. A script can have 100 timers at once.
+*   `console.log`, `info`, `debug`, `warn`, and `error` write to the script's Log. They reach Android's log only at the level set in Backtalk's developer settings.
+*   `setTimeout`, `setInterval`, `clearTimeout`, and `clearInterval` work as on the web. A script can have 100 timers at once.
 
 ## Gestures
 
-`swipeUp`, `swipeDown`, `swipeLeft`, `swipeRight`, `swipeUpThenDown`, `swipeDownThenUp`, `swipeLeftThenRight`, `swipeRightThenLeft`, `swipeUpThenLeft`, `swipeUpThenRight`, `swipeDownThenLeft`, `swipeDownThenRight`, `swipeLeftThenUp`, `swipeLeftThenDown`, `swipeRightThenUp`, `swipeRightThenDown`, `doubleTap`, `doubleTapAndHold`, `twoFingerTap`, `twoFingerDoubleTap`, `twoFingerTripleTap`, `twoFingerDoubleTapAndHold`, `twoFingerTripleTapAndHold`, `twoFingerSwipeUp`, `twoFingerSwipeDown`, `twoFingerSwipeLeft`, `twoFingerSwipeRight`, `threeFingerTap`, `threeFingerDoubleTap`, `threeFingerTripleTap`, `threeFingerQuadrupleTap`, `threeFingerTapAndHold`, `threeFingerDoubleTapAndHold`, `threeFingerTripleTapAndHold`, `threeFingerSwipeUp`, `threeFingerSwipeDown`, `threeFingerSwipeLeft`, `threeFingerSwipeRight`, `fourFingerTap`, `fourFingerDoubleTap`, `fourFingerTripleTap`, `fourFingerDoubleTapAndHold`, `fourFingerSwipeUp`, `fourFingerSwipeDown`, `fourFingerSwipeLeft`, `fourFingerSwipeRight`, `fingerprintSwipeUp`, `fingerprintSwipeDown`, `fingerprintSwipeLeft` and `fingerprintSwipeRight`.
+`swipeUp`, `swipeDown`, `swipeLeft`, `swipeRight`, `swipeUpThenDown`, `swipeDownThenUp`, `swipeLeftThenRight`, `swipeRightThenLeft`, `swipeUpThenLeft`, `swipeUpThenRight`, `swipeDownThenLeft`, `swipeDownThenRight`, `swipeLeftThenUp`, `swipeLeftThenDown`, `swipeRightThenUp`, `swipeRightThenDown`, `doubleTap`, `doubleTapAndHold`, `twoFingerTap`, `twoFingerDoubleTap`, `twoFingerTripleTap`, `twoFingerDoubleTapAndHold`, `twoFingerTripleTapAndHold`, `twoFingerSwipeUp`, `twoFingerSwipeDown`, `twoFingerSwipeLeft`, `twoFingerSwipeRight`, `threeFingerTap`, `threeFingerDoubleTap`, `threeFingerTripleTap`, `threeFingerQuadrupleTap`, `threeFingerTapAndHold`, `threeFingerDoubleTapAndHold`, `threeFingerTripleTapAndHold`, `threeFingerSwipeUp`, `threeFingerSwipeDown`, `threeFingerSwipeLeft`, `threeFingerSwipeRight`, `fourFingerTap`, `fourFingerDoubleTap`, `fourFingerTripleTap`, `fourFingerDoubleTapAndHold`, `fourFingerSwipeUp`, `fourFingerSwipeDown`, `fourFingerSwipeLeft`, `fourFingerSwipeRight`, `fingerprintSwipeUp`, `fingerprintSwipeDown`, `fingerprintSwipeLeft`, and `fingerprintSwipeRight`.
 
 ## Limits
 

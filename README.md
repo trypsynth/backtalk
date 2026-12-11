@@ -4,11 +4,11 @@ Backtalk is a screen reader for Android. It's built from [Google's TalkBack](htt
 
 ## Why Backtalk
 
-Backtalk is TalkBack, but better. If you know TalkBack, you already know Backtalk. The gestures, menus and settings are the same, and anything that teaches TalkBack also teaches Backtalk.
+Backtalk is TalkBack, but better. If you know TalkBack, you already know Backtalk. The gestures, menus, and settings are the same, and anything that teaches TalkBack also teaches Backtalk.
 
 Here's what you get on top:
 
-*   Speed. Backtalk speaks sooner after each swipe, tap and screen change.
+*   Speed. Backtalk speaks sooner after each swipe, tap, and screen change.
 *   Control. You can change more of what Backtalk says, which sounds it plays, and what each gesture does.
 *   Fixes. Problems in TalkBack are fixed here without the wait for Google's next release.
 *   Scripts. Small programs can change how Backtalk works in an app, so an app that's hard to use doesn't have to stay that way.
@@ -100,6 +100,6 @@ Before you open a pull request, read [Contributing to Backtalk](CONTRIBUTING.md)
 
 The emoji names are from the [Unicode CLDR](https://cldr.unicode.org/) and the Unicode emoji data, copyright Unicode, Inc., used under the Unicode License v3. The license is in `utils/src/main/assets/emoji_names/LICENSE`.
 
-Scripts run in [QuickJS-NG](https://github.com/quickjs-ng/quickjs), copyright Fabrice Bellard, Charlie Gordon, Ben Noordhuis and Saúl Ibarra Corretgé, used under the MIT License. The license is in `scripting/quickjs/src/main/assets/quickjs/LICENSE`.
+Scripts run in [QuickJS-NG](https://github.com/quickjs-ng/quickjs), copyright Fabrice Bellard, Charlie Gordon, Ben Noordhuis, and Saúl Ibarra Corretgé, used under the MIT License. The license is in `scripting/quickjs/src/main/assets/quickjs/LICENSE`.
 
 3D audio uses the MIT Media Lab KEMAR measurements, by Bill Gardner and Keith Martin.

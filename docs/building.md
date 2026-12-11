@@ -66,4 +66,4 @@ Debug builds have tools to find lag:
 
 ## Read the screen from a computer
 
-Backtalk answers `adb shell dumpsys activity service` commands, so that you can load a script, read its log and read the screen without touching the phone. [Writing Backtalk scripts](scripting.md) describes them.
+Backtalk answers `adb shell dumpsys activity service` commands, so that you can load a script, read its log, and read the screen without touching the phone. [Writing Backtalk scripts](scripting.md) describes them.

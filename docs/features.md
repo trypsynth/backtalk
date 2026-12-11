@@ -83,12 +83,12 @@ This setting is off by default, because some engines pause longer between senten
 Backtalk has its own Text-to-speech screen. On it, you can:
 
 *   Select a speech engine for Backtalk that's different from Android's default engine.
-*   Set the speech volume, rate and pitch with sliders.
+*   Set the speech volume, rate, and pitch with sliders.
 *   Open Android's own speech settings.
 
 ### Voice profiles
 
-A voice profile is a set of speech settings that you can switch to at once. A profile holds a speech engine, language, voice, volume, rate and pitch. For example, one profile can read long text slowly while your usual voice stays fast.
+A voice profile is a set of speech settings that you can switch to at once. A profile holds a speech engine, language, voice, volume, rate, and pitch. For example, one profile can read long text slowly while your usual voice stays fast.
 
 To add a profile, go to Text-to-speech > Voice profiles, and select Add voice profile.
 
@@ -96,7 +96,7 @@ To switch profiles, do one of these:
 
 *   Add the Voice profile reading control in Reading controls, then swipe up or down.
 *   Add the Voice profile item to the Backtalk menu.
-*   Assign the Choose voice profile, Previous voice profile or Next voice profile action to a gesture or keyboard shortcut.
+*   Assign the Choose voice profile, Previous voice profile, or Next voice profile action to a gesture or keyboard shortcut.
 *   Select "Voice profile in use" on the Voice profiles screen.
 
 To change the order of the profiles, use the Move up and Move down actions on a profile. Each profile also has Rename and Delete actions.
@@ -153,7 +153,7 @@ The same setting is in the on-screen keyboard settings.
 
 ### Order of item details
 
-Verbosity > Order of item details sets the order in which Backtalk says an item's name, type and state. You can put the three in any order. To move one, use its Move up and Move down actions, or double-tap and hold it, then drag.
+Verbosity > Order of item details sets the order in which Backtalk says an item's name, type, and state. You can put the three in any order. To move one, use its Move up and Move down actions, or double-tap and hold it, then drag.
 
 The order applies to every control, so with the default order a button is "Upload, button" everywhere.
 
@@ -226,7 +226,7 @@ Sound and vibration > Audio output device sets where Backtalk's speech and sound
 
 *   System default follows Android.
 *   Phone speaker plays on the phone's speaker, even when Bluetooth headphones are connected.
-*   You can also select a connected Bluetooth, wired, USB or hearing aid device by name.
+*   You can also select a connected Bluetooth, wired, USB, or hearing aid device by name.
 
 Backtalk keeps your choice when devices connect and disconnect. During a phone call, Android decides where audio plays.
 
@@ -236,7 +236,7 @@ To switch quickly, add Audio output device in Reading controls.
 
 You can control music and other audio without leaving the app you're in.
 
-*   Add Media controls in Reading controls. Swipe up or down to select Previous track, Rewind, Play/pause, Fast forward, Next track or Stop. Double-tap to do it.
+*   Add Media controls in Reading controls. Swipe up or down to select Previous track, Rewind, Play/pause, Fast forward, Next track, or Stop. Double-tap to do it.
 *   Add Media volume in Reading controls to change the media volume with a swipe up or down.
 *   Assign these actions to gestures: Play or pause media, Previous track, Next track, Rewind, Fast forward, Stop media, Increase media volume, and Decrease media volume.
 
@@ -330,15 +330,15 @@ Swipe and hold isn't available on watches.
 
 You can assign a gesture to move straight to the next or previous one of these, without a change of reading control:
 
-*   Character, word, line or paragraph.
-*   Heading, link or control.
+*   Character, word, line, or paragraph.
+*   Heading, link, or control.
 *   On web pages: landmark, button, checkbox, radio button, edit field, combo box, graphic, list, list item, table, visited link, unvisited link, or a heading of a given level.
 
-When you select an action for a gesture, these are under Navigate by text, Navigate by element and Navigate by heading level.
+When you select an action for a gesture, these are under Navigate by text, Navigate by element, and Navigate by heading level.
 
 ### Speak status
 
-Triple-tap with two fingers to hear what the status bar shows: the time, the battery, the Wi-Fi network and the mobile network. Backtalk also says the ringer, Do Not Disturb and airplane mode when they aren't in their usual state.
+Triple-tap with two fingers to hear what the status bar shows: the time, the battery, the Wi-Fi network, and the mobile network. Backtalk also says the ringer, Do Not Disturb, and airplane mode when they aren't in their usual state.
 
 To set what's said and in what order, go to Status readout.
 
@@ -373,7 +373,7 @@ While no gesture is assigned to Previous item or Next item, Backtalk keeps the r
 Backtalk can activate the item under your finger when you lift your finger. In Touch and activation > Lift to activate, select one of these:
 
 *   Disabled is the default.
-*   Only on navigation bar uses it for the Back, Home and Overview buttons. A single tap presses the button, and Backtalk says which one. To stop Backtalk from saying it, turn off Touch and activation > Speak navigation bar buttons.
+*   Only on navigation bar uses it for the Back, Home, and Overview buttons. A single tap presses the button, and Backtalk says which one. To stop Backtalk from saying it, turn off Touch and activation > Speak navigation bar buttons.
 *   Entire screen uses it everywhere.
 
 Lift to activate is also a reading control.
@@ -500,12 +500,12 @@ The first time, Backtalk asks for the phone and contacts permissions.
 *   Say "open" and the name of an app to start it.
 *   Say "open settings" for Android's settings, or "open Backtalk settings" for Backtalk's.
 *   Say "turn on Do Not Disturb" or "turn off DND".
-*   Say "volume up", "volume down", "mute" or "unmute".
-*   Say "battery" to hear the battery level, or "status" to hear the time, network and battery.
+*   Say "volume up", "volume down", "mute", or "unmute".
+*   Say "battery" to hear the battery level, or "status" to hear the time, network, and battery.
 
 ### Find an item on the screen
 
-Say "find", "focus", "search for" or "locate", and then a name. For example, say "find play button". Backtalk moves focus to the item.
+Say "find", "focus", "search for", or "locate", and then a name. For example, say "find play button". Backtalk moves focus to the item.
 
 ### Your own commands
 
@@ -549,7 +549,7 @@ Backtalk doesn't stop speech when something covers the proximity sensor. To turn
 
 ## Pause Backtalk
 
-When you pause Backtalk, its speech, sounds, vibrations and gestures all stop. The phone works as if no screen reader is on. Backtalk stays ready, so it resumes at once.
+When you pause Backtalk, its speech, sounds, vibrations, and gestures all stop. The phone works as if no screen reader is on. Backtalk stays ready, so it resumes at once.
 
 To pause, do one of these:
 
@@ -635,16 +635,16 @@ This works in Gboard. In other keyboards, every key types when you lift.
 These settings are in Braille keyboard:
 
 *   Keyboard echo sets what's spoken as you type in braille: None, Characters, Words, or Characters and words. It's separate from the echo setting of the on-screen keyboard.
-*   Typing sounds plays a click for each character, and sounds for space, delete and return.
+*   Typing sounds plays a click for each character, and sounds for space, delete, and return.
 *   Swap top and bottom dots makes dot 1 trade places with dot 3, and dot 4 with dot 6. Swap left and right dots is the setting that TalkBack calls Reverse dots. You can turn on both.
 *   Tablet held up faces away is for tablets. Turn it off if you type with the tablet's screen toward you.
 
 Backtalk also changes these:
 
 *   The dots stay under your fingers whichever way you hold the phone, with auto-rotate on or off. The keyboard says where the charging port is when that changes, such as "Tabletop mode, charging port on the left".
-*   To lock the dots the way they are, hold dots 4, 5 and 6, and swipe up. Do the same again to unlock them.
+*   To lock the dots the way they are, hold dots 4, 5, and 6, and swipe up. Do the same again to unlock them.
 *   The first page of the tutorial has a Skip tutorial button.
-*   Commands that move by character, word or line always act on the text field.
+*   Commands that move by character, word, or line always act on the text field.
 *   When you delete in an empty field, a soft vibration tells you that there was nothing to delete.
 
 ### Braille displays
@@ -709,7 +709,7 @@ A script is a small program that changes how Backtalk works, in one app or in ev
 A script can do things like these:
 
 *   Give names to buttons that have none, hide clutter, and change what Backtalk says for an item.
-*   Add gestures, keyboard shortcuts, Backtalk menu items and reading controls.
+*   Add gestures, keyboard shortcuts, Backtalk menu items, and reading controls.
 *   Speak, play sounds, and react to notifications and screen changes.
 
 ### Install a script
@@ -755,7 +755,7 @@ Backtalk settings are arranged differently from TalkBack's:
 *   Backtalk menu and Reading controls are on the main screen.
 *   Touch and activation, and Navigation, hold settings that TalkBack keeps in Advanced settings.
 *   Many settings have clearer names.
-*   Links to Google's store pages, help pages and policies are gone, because they don't apply to Backtalk.
+*   Links to Google's store pages, help pages, and policies are gone, because they don't apply to Backtalk.
 *   The settings follow the system dark mode.
 *   When you select an action for a gesture, the actions are in groups that you can expand, such as Basic navigation and System actions.
 *   A slider's title isn't a separate item when you swipe through settings.
@@ -768,7 +768,7 @@ Settings for features that need a touchscreen or a phone are hidden on a TV. Pau
 
 ## Wear OS watches
 
-Watches show the same Backtalk settings as phones. That includes Text-to-speech, Verbosity, Individual sounds and vibrations, the rotor, the reading controls and the circle menu. Settings for features that watches don't support are hidden, such as the braille keyboard, voice commands, scripts and direct touch.
+Watches show the same Backtalk settings as phones. That includes Text-to-speech, Verbosity, Individual sounds and vibrations, the rotor, the reading controls, and the circle menu. Settings for features that watches don't support are hidden, such as the braille keyboard, voice commands, scripts, and direct touch.
 
 ### Gestures on watches
 

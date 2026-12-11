@@ -1,6 +1,6 @@
 # Speaking through Backtalk from another app
 
-An app can ask Backtalk to say text in the user's own Backtalk voice, with their speech engine, rate, pitch and volume. This suits games, automation apps such as Tasker, and remote-access tools that want to talk to a blind user without a speech engine of their own.
+An app can ask Backtalk to say text in the user's own Backtalk voice, with their speech engine, rate, pitch, and volume. This suits games, automation apps such as Tasker, and remote-access tools that want to talk to a blind user without a speech engine of their own.
 
 ## What the user controls
 
