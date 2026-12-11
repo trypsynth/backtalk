@@ -12,13 +12,13 @@ Backtalk is a fork of [Google's TalkBack](https://github.com/google/talkback), t
 
 ## Why Backtalk
 
-Backtalk is for people who want TalkBack, but faster. If you know TalkBack, you already know Backtalk: gestures, menus and settings work as they do in TalkBack, apart from a few changed defaults listed in [Differences from TalkBack](differences.md), and anything that teaches TalkBack still applies.
+Backtalk is for people who want TalkBack, but faster. If you know TalkBack, you already know Backtalk: gestures, menus and settings work as they do in TalkBack, apart from a few changed defaults listed in [Differences from TalkBack](docs/features.md), and anything that teaches TalkBack still applies.
 
 When your screen reader breaks, you can't use your phone, so Backtalk changes carefully. Every pull request is read and reviewed by hand and has to be tested on a device, and new behaviour is off by default, so an update doesn't change how your phone works unless you choose it. Backtalk also stays close to Google's code, so that each new TalkBack release can be merged and Backtalk keeps up with new versions of Android.
 
 ## Differences from TalkBack
 
-Backtalk speaks sooner after each swipe and screen change, and can play its sounds and speech through a low-latency audio path. It adds a two-finger rotor, a circle menu, Pause Backtalk, direct touch for audio games, sound themes with control sounds in 3D, a vibration for every sound, a status gesture, and braille keyboard dots that follow how you hold the device. It also changes some defaults and fixes problems in TalkBack. For the full list, see [Differences from TalkBack](differences.md).
+Backtalk speaks sooner after each swipe and screen change, and can play its sounds and speech through a low-latency audio path. It adds a two-finger rotor, a circle menu, Pause Backtalk, direct touch for audio games, sound themes with control sounds in 3D, a vibration for every sound, a status gesture, and braille keyboard dots that follow how you hold the device. It also changes some defaults and fixes problems in TalkBack. For the full list, see [Differences from TalkBack](docs/features.md).
 
 ## Third-party data
 

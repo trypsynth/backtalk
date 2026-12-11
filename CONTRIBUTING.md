@@ -41,7 +41,7 @@ Pull requests whose authors can't explain them are closed.
 
 *   Keep changes to Google's files small. Most of the code comes from TalkBack. Put Backtalk's own code in files of its own where you can, and keep edits to Google's files to what's needed, so that later TalkBack updates merge cleanly.
 *   New behaviour is off by default, behind a switch, unless it fixes something that is clearly broken. Users shouldn't find that Backtalk works differently after an update without having chosen it.
-*   Describe Backtalk's own behaviour in [differences.md](differences.md), in plain words a user can follow.
+*   Describe Backtalk's own behaviour in [docs/features.md](docs/features.md), in plain words a user can follow.
 *   Add tests for logic that can be tested without a device.
 *   Keep work off the main thread, such as reading the screen's views, network requests and file access, wherever it doesn't have to be there. The main thread handles every gesture and every utterance.
 *   Respect the minimum Android version. Backtalk runs from Android 8 (API 26). Check the version before calling newer APIs.

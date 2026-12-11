@@ -1,6 +1,6 @@
 # Differences from TalkBack
 
-Backtalk is built from Google's TalkBack source releases. This document describes how Backtalk differs from TalkBack: features that TalkBack doesn't have, defaults that Backtalk changes, and problems in TalkBack that Backtalk fixes. To learn how to install Backtalk, see the [README](README.md).
+Backtalk is built from Google's TalkBack source releases. This document describes how Backtalk differs from TalkBack: features that TalkBack doesn't have, defaults that Backtalk changes, and problems in TalkBack that Backtalk fixes. To learn how to install Backtalk, see the [README](../README.md).
 
 Each section names the settings involved as they appear in Backtalk. Unless a section says otherwise, each setting is in Backtalk settings.
 
