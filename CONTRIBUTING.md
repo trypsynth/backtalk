@@ -4,7 +4,7 @@ Thanks for wanting to help. Backtalk is maintained by one person in their spare 
 
 ## What Backtalk takes
 
-Backtalk is meant to be TalkBack, but faster, with a few things put back that TalkBack lost. It's close to where it should be, so most of what goes in is:
+Backtalk is meant to be TalkBack, but better: faster, with more that you can change, and with a few things put back that TalkBack lost. It's close to where it should be, so most of what goes in is:
 
 *   Fixes, including for problems TalkBack has too.
 *   Changes that make Backtalk faster or more responsive, measured on a device.
@@ -40,12 +40,25 @@ Pull requests whose authors can't explain them are closed.
 ## Code
 
 *   Keep changes to Google's files small. Most of the code comes from TalkBack. Put Backtalk's own code in files of its own where you can, and keep edits to Google's files to what's needed, so that later TalkBack updates merge cleanly.
-*   New behaviour is off by default, behind a switch, unless it fixes something that is clearly broken. Users shouldn't find that Backtalk works differently after an update without having chosen it.
-*   Describe Backtalk's own behaviour in [docs/features.md](docs/features.md), in plain words a user can follow.
+*   Don't surprise people who update. A fix, or a change that makes Backtalk faster, can be on for everyone. A change to what a gesture does, or to what Backtalk says, goes behind a setting that is off by default.
+*   Describe a new feature or setting in [docs/features.md](docs/features.md). See [Documentation](#documentation).
 *   Add tests for logic that can be tested without a device.
 *   Keep work off the main thread, such as reading the screen's views, network requests and file access, wherever it doesn't have to be there. The main thread handles every gesture and every utterance.
 *   Respect the minimum Android version. Backtalk runs from Android 8 (API 26). Check the version before calling newer APIs.
 *   Before you push, run `./gradlew testPhoneDebugUnitTest :lintPhoneDebug :lintWearDebug`, and make sure all of it passes.
+
+## Documentation
+
+The documents are written for people who use Backtalk with a screen reader or a braille display, and many of them read English as a second language. Keep to these rules:
+
+*   Use short sentences with one idea in each. Put one instruction in each sentence.
+*   Use the active voice and the present tense. Write "Backtalk says the time", not "the time will be said".
+*   Use one word for one thing, and use it each time. For example, write "select", and don't change to "choose" or "pick".
+*   Use contractions such as "don't" and "it's".
+*   Don't use bold or italics. A screen reader doesn't read them, and they make braille harder to read.
+*   Write the name of a setting exactly as the app shows it, and give its path, such as Verbosity > Screen on and off. Put a name in quotation marks only when it reads like a sentence.
+*   In [docs/features.md](docs/features.md), say what a feature does for the person and where its setting is. Leave out how the code works, test timings, and comparisons with TalkBack that the reader doesn't need.
+*   If a change works around a problem in Android or in an app, describe the problem in [docs/android-quirks.md](docs/android-quirks.md).
 
 ## Strings and translations
 

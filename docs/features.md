@@ -340,7 +340,7 @@ When you select an action for a gesture, these are under Navigate by text, Navig
 
 Triple-tap with two fingers to hear what the status bar shows: the time, the battery, the Wi-Fi network and the mobile network. Backtalk also says the ringer, Do Not Disturb and airplane mode when they aren't in their usual state.
 
-To choose what's said and in what order, go to Status readout.
+To set what's said and in what order, go to Status readout.
 
 To hear the name of the Wi-Fi network, allow location access when Backtalk asks.
 
@@ -583,9 +583,9 @@ This needs Android 12 or later.
 
 ## Direct touch
 
-Audio games need your touches directly, but a screen reader takes taps and swipes before the game gets them. With direct touch, Backtalk passes your touches straight to the games that you choose. You don't need to pause Backtalk, and you don't need another app such as NVGT Bridge.
+Audio games need your touches directly, but a screen reader takes taps and swipes before the game gets them. With direct touch, Backtalk passes your touches straight to the games that you select. You don't need to pause Backtalk, and you don't need another app such as NVGT Bridge.
 
-### Choose your games
+### Select your games
 
 1.  Go to Direct touch in Backtalk settings.
 2.  Turn on each game in the Apps list.
@@ -654,7 +654,7 @@ Backtalk also changes these:
 
 ## Image and screen descriptions
 
-Describe image and Describe screen are in the Backtalk menu. To use them, turn on Automatic descriptions > Detailed image descriptions. Then choose where the descriptions come from: Google's Gemini, or a model that runs on your phone.
+Describe image and Describe screen are in the Backtalk menu. To use them, turn on Automatic descriptions > Detailed image descriptions. Then select where the descriptions come from: Google's Gemini, or a model that runs on your phone.
 
 ### Descriptions from Gemini
 
@@ -726,7 +726,7 @@ Before a script installs, Backtalk lists what the script asks to do. Each of tho
 ### Stay in control
 
 *   Each script has a page with a switch to turn it on or off, its settings, and Remove.
-*   Turn off all scripts stops every script at once. You can also assign the "Turn all scripts on or off" action to a gesture. Scripts can't take that gesture over.
+*   "Turn off all scripts" stops every script at once. You can also assign the "Turn all scripts on or off" action to a gesture. Scripts can't take that gesture over.
 *   Scripts never change Backtalk's own screens, so the Scripts screen always works.
 
 Scripts run on phones and tablets only.
@@ -743,7 +743,7 @@ Two actions help you find the names of things on the screen. Inspect focused ite
 
 Other apps can ask Backtalk to say text in your Backtalk voice. For example, a game or an automation app can speak this way.
 
-To allow this, turn on Let other apps speak in Backtalk settings. It's off by default. The first time that an app asks, a notification asks you to allow it. Nothing from the app is said until you select Allow.
+To allow this, turn on "Let other apps speak" in Backtalk settings. It's off by default. The first time that an app asks, a notification asks you to allow it. Nothing from the app is said until you select Allow.
 
 Developers, see [Speaking through Backtalk from another app](speech-api.md).
 

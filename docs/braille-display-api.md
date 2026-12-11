@@ -8,7 +8,7 @@ A display can read everything Backtalk shows, which can be anything on the scree
 
 - When Backtalk finds an app that can be a display and the user hasn't answered for it yet, it asks with a notification, which opens the warning.
 - An app can also open the warning itself (see below).
-- **Displays from other apps** in Backtalk's braille display settings lists every app that can be a display, and the user can allow or stop allowing each one there. Allowing one there shows the warning too.
+- Displays from other apps in Backtalk's braille display settings lists every app that can be a display, and the user can allow or stop allowing each one there. Allowing one there shows the warning too.
 
 While a display from an app is in use, Backtalk shows a notification that says which app it is. Backtalk doesn't limit what an allowed display sends or how quickly.
 

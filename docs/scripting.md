@@ -11,9 +11,9 @@ A script is one of these:
 *   A `.js` file, up to 1 MB.
 *   A `.zip` file with a `main.js` in it, plus anything `main.js` uses: other JavaScript modules, sounds, and translations. The zip can be up to 5 MB, up to 5 MB unpacked, and hold up to 200 files.
 
-To install a script, go to **Apps** > **Scripts** in Backtalk settings and choose **Import script**. Backtalk lists what the script asks to do before it installs it. Importing a file with the id of a script that's already installed updates that script and keeps its data and settings; Backtalk always asks first, and says so if the author changed.
+To install a script, go to Scripts in Backtalk settings and select Import script. Backtalk lists what the script asks to do before it installs it. Importing a file with the id of a script that's already installed updates that script and keeps its data and settings; Backtalk always asks first, and says so if the author changed.
 
-To find scripts, choose **Script sources** on the Scripts screen. The list starts with the [backtalk-scripts](https://github.com/trypsynth/backtalk-scripts) repository. To add another, choose **Add source**. A source is the address of a repository, or of a branch or folder in one, on GitHub, GitLab, Codeberg, Gitea (gitea.com) or Bitbucket: To update a script, open its page from the Scripts screen and choose **Check for update**: Backtalk looks for the script in the source it came from, and then in your other sources for a file named after the script's id, and asks before installing a version that differs from yours.
+To find scripts, select Script sources on the Scripts screen. The list starts with the [backtalk-scripts](https://github.com/trypsynth/backtalk-scripts) repository. To add another, select Add source. A source is the address of a repository, or of a branch or folder in one, on GitHub, GitLab, Codeberg, Gitea (gitea.com) or Bitbucket:
 
 *   `github.com/owner/repository` or `github.com/owner/repository/tree/main/scripts`
 *   `gitlab.com/group/repository` or `gitlab.com/group/subgroup/repository/-/tree/main/scripts`
@@ -21,7 +21,9 @@ To find scripts, choose **Script sources** on the Scripts screen. The list start
 *   `gitea.com/owner/repository`, written as for Codeberg
 *   `bitbucket.org/workspace/repository` or `bitbucket.org/workspace/repository/src/main/scripts`
 
-Only public repositories on these services work. The source's `.js` and `.zip` files are listed. Choosing one downloads it and shows the same install dialog as **Import script**. **Remove source** on a source's screen removes it from the list; scripts already installed from it stay installed.
+To update a script, open its page from the Scripts screen and select Check for update. Backtalk looks for the script in the source it came from. Then it looks in your other sources for a file named after the script's id. It asks before it installs a version that differs from yours.
+
+Only public repositories on these services work. The source's `.js` and `.zip` files are listed. Choosing one downloads it and shows the same install dialog as Import script. Remove source on a source's screen removes it from the list; scripts already installed from it stay installed.
 
 Scripts run in [QuickJS](https://github.com/quickjs-ng/quickjs), so you can use modern JavaScript, including modules, classes, `async` and `await`. A script can't reach Android directly. It has no file system, no `require`, and no Java classes; everything goes through the `backtalk` object described below.
 
@@ -40,7 +42,7 @@ export const manifest = {
 backtalk.onAppEnter(() => backtalk.speak('Hello from a script'));
 ```
 
-[examples/example-plugin.js](scripting/examples/example-plugin.js) is a longer one. To try it, save it to your phone and choose **Import script** on the Scripts screen.
+[examples/example-plugin.js](scripting/examples/example-plugin.js) is a longer one. To try it, save it to your phone and select Import script on the Scripts screen.
 
 ## The manifest
 
@@ -94,9 +96,9 @@ A script with `apps` is loaded when one of its apps comes to the front and unloa
 
 A script without `apps` runs in every app and is loaded as long as it's turned on.
 
-Scripts never change Backtalk's own screens. Rules, speech changes, gestures, keys, menu items and reading controls from scripts don't apply there, and a script can't name Backtalk in `apps`. While a Backtalk screen is in front, calls that need the `screen`, `actions`, `system` or `dialogs` permission throw an error, `backtalk.speak` doesn't interrupt, and scripts get no events from Backtalk itself. This is so that **Apps** > **Scripts** always works, whatever a script does.
+Scripts never change Backtalk's own screens. Rules, speech changes, gestures, keys, menu items and reading controls from scripts don't apply there, and a script can't name Backtalk in `apps`. While a Backtalk screen is in front, calls that need the `screen`, `actions`, `system` or `dialogs` permission throw an error, `backtalk.speak` doesn't interrupt, and scripts get no events from Backtalk itself. This is so that Apps > Scripts always works, whatever a script does.
 
-Scripts are also unloaded while the screen is off, while Backtalk is paused, and while **Turn off all scripts** is on. Timers and requests end when a script is unloaded.
+Scripts are also unloaded while the screen is off, while Backtalk is paused, and while "Turn off all scripts" is on. Timers and requests end when a script is unloaded.
 
 ### Permissions
 
@@ -155,12 +157,12 @@ A rule can set any of these:
 | `actions` | Items to add to the item's Actions menu. See below. |
 | `buttonActions` | `true` adds each button inside the item to its Actions menu, by the button's name. `'siblings'` adds the buttons inside the item's parent, for an app that puts a row's buttons next to it: use it only where that parent holds one item and its buttons, since every button in the parent is added. Up to 8 buttons that can be pressed and have a name; choosing one presses it. Pair it with a `hide` rule for the buttons to move them from the swipe order into the menu without code. Needs the `actions` and `input` permissions, and build 552. |
 | `activate` | A [query](#queries) for the item inside it that a double-tap presses, such as the part of a grouped post that opens it. Needs build 301. |
-| `liftToActivate` | `true` activates the item when the finger lifts from it after touching it, as **Lift to activate** does, whatever that setting is. Needs build 395. |
+| `liftToActivate` | `true` activates the item when the finger lifts from it after touching it, as Lift to activate does, whatever that setting is. Needs build 395. |
 | `longPressAfter` | For an item with `liftToActivate`, a number of milliseconds from 100 to 10,000. Holding the finger on the item for that time long-presses it, and lifting the finger then does nothing more. Items that can't be long-pressed are left alone. Needs build 395. |
 
 When several rules match an item, the first one that sets a field wins for that field. Rules from scripts for the app come before rules from scripts for all apps, and `backtalk.rules.add` comes before the manifest.
 
-To find an item's id, class and role, assign **Inspect focused item** to a gesture, or turn it on in the **Backtalk menu** settings. **Copy screen tree** copies every item on screen as JSON. To get the same JSON on a computer, with the phone connected over adb, run:
+To find an item's id, class and role, assign Inspect focused item to a gesture, or turn it on in the Backtalk menu settings. Copy screen tree copies every item on screen as JSON. To get the same JSON on a computer, with the phone connected over adb, run:
 
 ```
 adb shell dumpsys activity service fyi.quin.backtalk/com.google.android.marvin.talkback.TalkBackService screen-tree > tree.json
@@ -276,7 +278,7 @@ Each of these takes a function and returns a function that removes it again.
 
 Changing speech needs the `speech` permission. Backtalk waits 30 milliseconds for these hooks, then speaks without them, so keep them fast and don't `await` in them. Speech hooks take priority over queued background work, and all listeners share that deadline, including queue time. A hook cannot interrupt JavaScript already running. If the script is in the middle of something that takes longer, such as a command, Backtalk doesn't wait at all.
 
-`onScreenOn` lets a script decide what you hear when the screen turns on. Backtalk's own choices are in **Verbosity** > **Screen on and off**; the hook gets the text those produce and can add to it, replace it or silence it. This says the battery level only when it's low, and how many notifications came in while the screen was off:
+`onScreenOn` lets a script decide what you hear when the screen turns on. Backtalk's own choices are in Verbosity > Screen on and off; the hook gets the text those produce and can add to it, replace it or silence it. This says the battery level only when it's low, and how many notifications came in while the screen was off:
 
 ```js
 let missed = 0;
@@ -313,7 +315,7 @@ commands: [
 *   `control: true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`.
 *   `voice` is a voice phrase or a list of phrases that trigger the command when spoken.
 
-Commands need the `input` permission. The user can turn each gesture, key, and voice trigger off on the script's page, or assign others. While a script runs, its gestures, keys, and exact or wildcard voice commands come before Backtalk's built-in actions (except call commands and the gesture assigned to **Turn all scripts on or off**); fuzzy voice matches run if Backtalk's built-in commands find nothing.
+Commands need the `input` permission. The user can turn each gesture, key, and voice trigger off on the script's page, or assign others. While a script runs, its gestures, keys, and exact or wildcard voice commands come before Backtalk's built-in actions (except call commands and the gesture assigned to "Turn all scripts on or off"); fuzzy voice matches run if Backtalk's built-in commands find nothing.
 
 ```js
 backtalk.onCommand('unread', (event) => {
@@ -364,7 +366,7 @@ Each entry becomes a reading control that moves to the next or previous item mat
 *   `backtalk.playAudio(samples, { sampleRate, volume })` plays samples from -1 to 1, up to 10 seconds.
 *   `backtalk.vibrate(pattern)` vibrates for a number of milliseconds, or a list of up to 20 that alternates vibration and pause, up to 5 seconds.
 
-Sounds and vibration follow the user's **Sound feedback** and **Vibration feedback** settings. A script can play 4 sounds at once; more are skipped.
+Sounds and vibration follow the user's Sound feedback and Vibration feedback settings. A script can play 4 sounds at once; more are skipped.
 
 ### Screen
 
@@ -381,7 +383,7 @@ Sounds and vibration follow the user's **Sound feedback** and **Vibration feedba
 
 ### Storage
 
-`backtalk.storage` keeps data between loads: `get(key, fallback)`, `set(key, value)`, `remove(key)`, `keys()` and `clear()`. Values are anything JSON can hold. A script can store about 512,000 characters. The user can clear it with **Clear stored data**.
+`backtalk.storage` keeps data between loads: `get(key, fallback)`, `set(key, value)`, `remove(key)`, `keys()` and `clear()`. Values are anything JSON can hold. A script can store about 512,000 characters. The user can clear it with Clear stored data.
 
 ### Settings
 
@@ -452,7 +454,7 @@ Backtalk translates the manifest's names, titles, labels and hints with it. In c
 *   `backtalk.build` is the build number of this Backtalk. See [Older Backtalk builds](#older-backtalk-builds).
 *   `backtalk.apiVersion` is always 4, the last script API version before build numbers replaced them.
 *   `backtalk.manifest` is the script's manifest.
-*   `console.log`, `info`, `debug`, `warn` and `error` write to the script's **Log**. They reach Android's log only at the level set in Backtalk's developer settings.
+*   `console.log`, `info`, `debug`, `warn` and `error` write to the script's Log. They reach Android's log only at the level set in Backtalk's developer settings.
 *   `setTimeout`, `setInterval`, `clearTimeout` and `clearInterval` work as on the web. A script can have 100 timers at once.
 
 ## Gestures
@@ -467,7 +469,7 @@ Backtalk translates the manifest's names, titles, labels and hints with it. In c
 
 ## If a script goes wrong
 
-*   The script's page has its **Log**, with what it wrote and every error.
-*   **Turn off all scripts** on the Scripts screen stops every script without changing which ones are on.
-*   **Turn all scripts on or off** does the same from a gesture. Assign it in gesture settings before trying a script you don't trust yet. Scripts can't take over the gesture it's assigned to.
+*   The script's page has its Log, with what it wrote and every error.
+*   "Turn off all scripts" on the Scripts screen stops every script without changing which ones are on.
+*   "Turn all scripts on or off" does the same from a gesture. Assign it in gesture settings before trying a script you don't trust yet. Scripts can't take over the gesture it's assigned to.
 *   Scripts change nothing in Backtalk's own settings, so you can always get to the Scripts screen.
