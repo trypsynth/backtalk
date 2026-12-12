@@ -4,6 +4,10 @@ The notes for each stable release, newest first. Backtalk shows them when it off
 
 When you make a change that users will notice, add a line for it to the top section, which is the next release. Write it for someone who uses Backtalk and doesn't read code: say what they can now do, or what no longer goes wrong. Each note is one line that starts with `- `, and Backtalk shows it as plain text, so leave out Markdown. A section's heading is `## ` and the version.
 
+## 0.3.0
+
+- Scripts can ask whether an incoming call rings with `backtalk.device.isRinging()`, for example to keep quiet while a locked phone rings.
+
 ## 0.2.0
 
 - Polish now covers the new settings, script updates, and voice-command messages, with clearer focus labels and shorter speech on/off confirmations.

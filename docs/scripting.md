@@ -429,6 +429,7 @@ Each form item has a `type`, an `id`, and usually a `label`:
 *   `backtalk.system.openUrl(url)` opens an `https` address in the app set for it, usually the browser, and returns a promise of whether it opened. Needs build 575.
 *   `backtalk.device.battery()` is `{ level, charging }`: the charge from 0 to 100, or `null` when Android doesn't say, and whether the battery is charging. It needs no permission. Needs build 575.
 *   `backtalk.device.screenOn()` is whether the screen is on. It needs no permission. Needs build 588.
+*   `backtalk.device.isRinging()` is whether an incoming call rings now. It's `false` once the call is answered or declined. You can use it in hooks such as `onScreenOn` and `onSpeech`. It needs no script permission. If Backtalk doesn't have Android's phone permission, it can be `false` for a call that rings silently. Needs build 600.
 *   `backtalk.resume()` resumes a paused Backtalk. It needs the `system` permission.
 *   `fetch(url, { method, headers, body, timeout })` works like the web's, for `https` addresses only. `method` is `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, or `OPTIONS`. A `body` that isn't text is sent as JSON. The response has `status`, `statusText`, `ok`, `url`, `headers`, `text()` and `json()`. A request body can be 1 MB and a response 5 MB, the timeout is at most 60 seconds, and a script can have 8 requests going at once.
 

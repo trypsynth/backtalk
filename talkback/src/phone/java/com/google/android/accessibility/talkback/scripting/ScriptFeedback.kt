@@ -16,11 +16,13 @@
 
 package com.google.android.accessibility.talkback.scripting
 
+import android.Manifest
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.net.Uri
@@ -30,9 +32,11 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.telephony.TelephonyManager
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.LocaleSpan
+import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
@@ -210,6 +214,34 @@ class ScriptFeedback(
 
   /** Whether the screen is on. */
   fun screenOn(): Boolean = service.getSystemService(PowerManager::class.java)?.isInteractive != false
+
+  /**
+   * Whether an incoming call rings now. This asks Android rather than CallStateMonitor, whose
+   * broadcast can come after the screen has turned on for the call. The call state needs the phone
+   * permission. The audio mode doesn't, but Android may leave it alone for a call that rings
+   * silently.
+   */
+  fun isRinging(): Boolean =
+    service.getSystemService(AudioManager::class.java)?.mode == AudioManager.MODE_RINGTONE ||
+      isCallStateRinging()
+
+  @Suppress("DEPRECATION") // Its replacement is for one SIM, and this is for any call.
+  private fun isCallStateRinging(): Boolean {
+    if (
+      ContextCompat.checkSelfPermission(service, Manifest.permission.READ_PHONE_STATE) !=
+        PackageManager.PERMISSION_GRANTED
+    ) {
+      return false
+    }
+    return try {
+      service.getSystemService(TelephonyManager::class.java)?.callState ==
+        TelephonyManager.CALL_STATE_RINGING
+    } catch (e: RuntimeException) {
+      // A device without telephony can throw rather than say that nothing rings.
+      LogUtils.w(TAG, "Could not read the call state: %s", e)
+      false
+    }
+  }
 
   /** The name the user knows the app of {@code packageName} by, or null if it can't be found. */
   fun appName(packageName: String?): String? =

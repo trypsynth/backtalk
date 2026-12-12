@@ -711,6 +711,7 @@
     device: Object.freeze({
       battery: () => call('device.battery'),
       screenOn: () => call('device.screenOn'),
+      isRinging: () => call('device.isRinging'),
     }),
     ui,
   });

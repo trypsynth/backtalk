@@ -347,6 +347,7 @@ class ScriptRuntime(
     }
     on("device.battery") { manager.feedback.battery() }
     on("device.screenOn") { manager.feedback.screenOn() }
+    on("device.isRinging") { manager.feedback.isRinging() }
     on("ui.choose", DIALOGS) { args ->
       val options = args.optJSONArray("options").options()
       apiCheck(options.size in 1..MAX_OPTIONS) { "choose takes 1 to $MAX_OPTIONS options" }
