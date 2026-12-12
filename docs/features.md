@@ -306,7 +306,7 @@ Watches have their own defaults. See [Wear OS watches](#wear-os-watches).
 
 Turn two fingers on the screen like a dial to select a reading control. Turn clockwise for the next one, and counterclockwise for the previous one. Then swipe up or down to use it.
 
-Keep turning to move further. If you often go past the reading control that you want, select a larger step in Rotor turn per step in Gestures.
+Keep turning to move further. If you often go past the reading control that you want, select a larger step in Rotor turn per step in Gestures. A smaller step needs less finger movement, which helps when you assign the rotation gestures to something with many steps, such as the media volume.
 
 ### Swipe and hold
 

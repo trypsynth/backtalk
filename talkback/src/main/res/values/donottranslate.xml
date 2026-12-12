@@ -1055,6 +1055,8 @@
     <string name="pref_rotor_step_degrees_key" translatable="false">pref_rotor_step_degrees</string>
   <!-- Rotor turn per step entries -->
     <string-array name="pref_rotor_step_degrees_entries">
+      <item>@string/value_rotor_step_5</item>
+      <item>@string/value_rotor_step_10</item>
       <item>@string/value_rotor_step_15</item>
       <item>@string/value_rotor_step_20</item>
       <item>@string/value_rotor_step_30</item>
@@ -1063,6 +1065,8 @@
     </string-array>
   <!-- Rotor turn per step values, in degrees -->
     <string-array name="pref_rotor_step_degrees_values">
+      <item>5</item>
+      <item>10</item>
       <item>15</item>
       <item>20</item>
       <item>30</item>
