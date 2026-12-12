@@ -7,6 +7,7 @@ When you make a change that users will notice, add a line for it to the top sect
 ## 0.2.0
 
 - The "Move before you lift your finger" setting is gone. A swipe moves to the next item when your finger lifts, as before.
+- Polish now covers the new settings, script updates, and voice-command messages, with clearer focus labels and shorter speech on/off confirmations.
 - Speak numbers as digits, in Verbosity, reads numbers one digit at a time, which helps with codes and account numbers.
 - A gesture can do something else in one app. Choose Set gestures for the app in the Backtalk menu while you're in it, or see Gestures for apps in settings.
 - Actions that some apps offer for an item were missing from the Actions menu and the Actions reading control. They're there now.

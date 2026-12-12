@@ -57,9 +57,9 @@
   <string name="title_pref_category_feedback">Informacje zwrotne</string>
   <string name="title_pref_category_typing_and_braille">Pisanie i brajl</string>
   <string name="title_pref_category_more">Więcej</string>
-  <string name="title_pref_reserve_vibration_watch_gestures">Zarezerwuj gesty dla zegara wibracyjnego</string>
-  <string name="summary_pref_reserve_vibration_watch_gestures">Backtalk nie obsługuje pojedynczego ani dwukrotnego kliknięcia dwoma palcami, aby mogła ich używać funkcja „Zegar wibracyjny” firmy Samsung. Włącz ją w ustawieniach ułatwień dostępu zegarka.</string>
-  <string name="shortcut_reserved_for_vibration_watch">Zarezerwowany dla zegara wibracyjnego w ustawieniach zaawansowanych</string>
+  <string name="title_pref_reserve_vibration_watch_gestures">Zarezerwuj gesty dla funkcji „Zegarek z wibracją”</string>
+  <string name="summary_pref_reserve_vibration_watch_gestures">Backtalk nie obsługuje pojedynczego ani dwukrotnego kliknięcia dwoma palcami, aby mogła ich używać funkcja „Zegarek z wibracją” firmy Samsung. Włącz ją w ustawieniach ułatwień dostępu zegarka.</string>
+  <string name="shortcut_reserved_for_vibration_watch">Zarezerwowane dla funkcji „Zegarek z wibracją” w ustawieniach zaawansowanych</string>
   <string name="title_pref_speakerphone_away_from_ear">Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha</string>
   <string name="summary_pref_speakerphone_away_from_ear">Podczas rozmowy włącza tryb głośnomówiący po odsunięciu telefonu od ucha i wyłącza go po ponownym przyłożeniu.</string>
   <string name="summary_pref_speakerphone_needs_permission">Wymaga uprawnienia, którego Android nie przyznaje czytnikom ekranu. Aby je przyznać, wykonaj poniższe polecenie za pomocą adb lub Shizuku, a następnie wróć do tego ekranu: %1$s</string>
@@ -487,7 +487,7 @@
   <string name="sound_theme_install_title">Zainstalować temat <xliff:g id="theme" example="Unspoken">%1$s</xliff:g>?</string>
   <string name="sound_theme_install_and_use">Zainstaluj i użyj</string>
   <string name="sound_theme_install">Zainstaluj</string>
-  <string name="sound_theme_install_replaces">Zastąpi to zainstalowany temat o tej samej nazwie.</string>
+  <string name="sound_theme_install_replaces">Nowy temat zastąpi zainstalowany o tej samej nazwie.</string>
   <string name="sound_theme_install_skipped">Pominięto:\n<xliff:g id="files" example="beep.wav: there is no sound called beep">%1$s</xliff:g></string>
   <string name="sound_theme_installed">Zainstalowano temat <xliff:g id="theme" example="Unspoken">%1$s</xliff:g>.</string>
   <string name="sound_theme_installed_in_use">Zainstalowano temat <xliff:g id="theme" example="Unspoken">%1$s</xliff:g>. Jest teraz używany.</string>
@@ -751,4 +751,47 @@
   <string name="voice_commands_call_no_call">Nie ma połączenia do zakończenia</string>
   <string name="voice_commands_call_needs_newer_android">Kończenie połączeń głosem wymaga Androida 9 lub nowszego</string>
   <string name="voice_commands_call_failed">Nie udało się obsłużyć połączenia</string>
+
+  <string name="title_screen_announcements_lock_screen">Na ekranie blokady</string>
+  <string name="title_pref_lock_screen_fingerprint_location">Położenie czytnika linii papilarnych</string>
+  <string name="summary_pref_lock_screen_fingerprint_location">Odczytuj powtarzane przez telefon komunikaty o położeniu czytnika linii papilarnych, np. „Czytnik linii papilarnych znajduje się pośrodku dolnej części ekranu”.</string>
+  <string name="summary_direct_click_once">Aktywuj element z fokusem przez symulowane dotknięcie palcem. Przydatne przy przyciskach, które nie reagują na dwukrotne kliknięcie.</string>
+  <string name="shortcut_increase_media_volume">Zwiększ głośność multimediów</string>
+  <string name="shortcut_decrease_media_volume">Zmniejsz głośność multimediów</string>
+  <string name="summary_sentences">Czytanie po jednym zdaniu.</string>
+  <string name="title_pref_volume_keys_move_cursor">Przesuwaj kursor przyciskami głośności</string>
+  <string name="summary_pref_volume_keys_move_cursor">Podczas edycji tekstu przycisk zwiększania głośności przesuwa kursor o znak wstecz, a zmniejszania — o znak do przodu. Nie zmienia to poziomu głośności.</string>
+  <string name="title_pref_speak_numbers_as_digits">Odczytuj liczby cyfra po cyfrze</string>
+  <string name="summary_pref_speak_numbers_as_digits">Odczytuj osobno każdą cyfrę, także zera na początku. Liczby, po których bezpośrednio występuje litera, pozostaw bez zmian.</string>
+  <string name="script_check_update">Sprawdź aktualizacje</string>
+  <string name="script_check_update_summary">Wersja <xliff:g id="version" example="1.5.2">%1$s</xliff:g></string>
+  <string name="script_update_checking">Sprawdzanie aktualizacji</string>
+  <string name="script_up_to_date">Skrypt <xliff:g id="name" example="YouTube video actions">%1$s</xliff:g> w wersji <xliff:g id="version" example="1.5.2">%2$s</xliff:g> jest aktualny</string>
+  <string name="script_update_not_found">Żadne z dodanych źródeł skryptów nie zawiera skryptu <xliff:g id="name" example="YouTube video actions">%1$s</xliff:g>. Dodaj jego źródło w sekcji „Źródła skryptów” lub zaimportuj nową wersję z pliku.</string>
+  <string name="script_permission_screen_off">Działanie przy wyłączonym ekranie</string>
+  <string name="title_pref_development_builds">Kompilacje rozwojowe</string>
+  <string name="summary_pref_development_builds">Korzystaj z kompilacji zawierających najnowsze zmiany, zanim trafią one do wydania stabilnego</string>
+  <string name="title_pref_whats_new">Nowości</string>
+  <string name="whats_new_dialog_title">Nowości w Backtalku <xliff:g id="version" example="0.2.0">%1$s</xliff:g></string>
+  <string name="update_download_failed">Nie udało się pobrać aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+  <string name="update_install_blocked">Urządzenie zablokowało aktualizację. Sprawdź Google Play Protect i ustawienia zabezpieczeń urządzenia.</string>
+  <string name="update_install_conflict">Nie można zainstalować aktualizacji na tej kopii Backtalka. Jeśli została skompilowana samodzielnie lub pobrana spoza GitHuba, odinstaluj ją, a następnie zainstaluj Backtalk z GitHuba.</string>
+  <string name="update_install_no_storage">Za mało wolnego miejsca, aby zainstalować aktualizację</string>
+  <string name="update_install_incompatible">Ta aktualizacja nie jest zgodna z tym urządzeniem</string>
+  <string name="voice_commands_help_dnd">Turn on Do Not Disturb</string>
+  <string name="voice_commands_help_dnd_description">Włącza lub wyłącza tryb „Nie przeszkadzać”. Przy pierwszym użyciu Backtalk poprosi o dostęp do sterowania tym trybem.</string>
+  <string name="voice_commands_backtalk_settings">Ustawienia Backtalka</string>
+  <string name="voice_commands_backtalk_setting">Ustawienie Backtalka</string>
+  <string name="voice_commands_open_backtalk_settings">Otwórz ustawienia Backtalka</string>
+  <string name="voice_commands_dnd_on">Tryb „Nie przeszkadzać” włączony</string>
+  <string name="voice_commands_dnd_off">Tryb „Nie przeszkadzać” wyłączony</string>
+  <string name="voice_commands_dnd_permission_required">Aby użyć tego polecenia głosowego, zezwól Backtalkowi na sterowanie trybem „Nie przeszkadzać”.</string>
+  <string name="voice_commands_opening_settings">Otwieranie ustawień systemowych</string>
+  <string name="voice_commands_opening_backtalk_settings">Otwieranie ustawień Backtalka</string>
+  <string name="voice_commands_volume_set">Głośność multimediów: %1$d%%</string>
+  <string name="voice_commands_muted">Multimedia wyciszone</string>
+  <string name="voice_commands_unmuted">Wyłączono wyciszenie multimediów</string>
+  <string name="voice_commands_found">Znaleziono %1$s</string>
+  <string name="voice_commands_element_not_found">Nie znaleziono na ekranie: %1$s</string>
+  <string name="script_binding_voice">Polecenie głosowe: „%1$s”</string>
 </resources>
