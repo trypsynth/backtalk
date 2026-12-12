@@ -49,8 +49,7 @@ Under Settings of the theme in use:
     preview it, or go back to Backtalk's sound.
 
 Each theme remembers its own Control sounds and vibrations and 3D audio settings, so
-switching themes switches them too. A theme starts with the settings in its `theme.json`. "Still
-say the kind of control", in Sound and vibration, is the same for every theme.
+switching themes switches them too. A theme starts with the settings in its `theme.json`.
 
 To replace a few sounds without installing anything, use Sounds with the Backtalk theme in use.
 To share your sounds, select the theme, and then select "Save as a theme file".

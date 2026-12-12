@@ -6,7 +6,6 @@ When you make a change that users will notice, add a line for it to the top sect
 
 ## 0.2.0
 
-- The "Move before you lift your finger" setting is gone. A swipe moves to the next item when your finger lifts, as before.
 - Polish now covers the new settings, script updates, and voice-command messages, with clearer focus labels and shorter speech on/off confirmations.
 - Speak numbers as digits, in Verbosity, reads numbers one digit at a time, which helps with codes and account numbers.
 - A gesture can do something else in one app. Choose Set gestures for the app in the Backtalk menu while you're in it, or see Gestures for apps in settings.
@@ -21,6 +20,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - In some apps, an item you touched was cut off and read again from the start while your finger rested on it. It's now read once.
 - Taps with two or more fingers run as your fingers lift when no gesture with more taps is assigned, without the short wait.
 - Typing echo by word reads a hyphenated word such as "well-known" whole, and no longer reads the first part of "don't" when you type the apostrophe.
+- The "Move before you lift your finger" setting is gone. A swipe moves to the next item when your finger lifts, as before.
 - Removed the experimental Verbosity switch Match volume announcements to speech on Bluetooth.
 - Removed Still say the kind of control from Sound and vibration. A control sound replaces the word, and each sound has its own switch.
 - With lift to activate on the navigation bar, Backtalk always says the button a tap pressed. The switch for it is gone.

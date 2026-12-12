@@ -365,7 +365,7 @@ While no gesture is assigned to Previous item or Next item, Backtalk keeps the r
 Backtalk can activate the item under your finger when you lift your finger. In Touch and activation > Lift to activate, select one of these:
 
 *   Disabled is the default.
-*   Only on navigation bar uses it for the Back, Home, and Overview buttons. A single tap presses the button, and Backtalk says which one. To stop Backtalk from saying it, turn off Touch and activation > Speak navigation bar buttons.
+*   Only on navigation bar uses it for the Back, Home, and Overview buttons. A single tap presses the button, and Backtalk says which one.
 *   Entire screen uses it everywhere.
 
 Lift to activate is also a reading control.
