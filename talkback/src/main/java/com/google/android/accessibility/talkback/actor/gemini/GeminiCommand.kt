@@ -64,4 +64,15 @@ sealed interface GeminiCommand {
     val chatHistory: List<ChatHistoryItem>?,
     val listener: GeminiResponseCallback<OverviewResponse>,
   ) : GeminiCommand
+
+  /**
+   * AI agent phase 1 (read-only): answer [query] from the text of the screen around
+   * [focusedNode], optionally calling the safe focus_node tool. No screenshot is taken or sent.
+   * The listener receives the final answer text to speak.
+   */
+  data class AgentQuery(
+    val focusedNode: AccessibilityNodeInfoCompat,
+    val query: String,
+    val listener: GeminiResponseCallback<String>,
+  ) : GeminiCommand
 }

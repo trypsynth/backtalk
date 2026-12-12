@@ -62,6 +62,7 @@ class ScreenTree private constructor(private val nodes: List<AccessibilityNodeIn
       id = id,
       className = node.className?.toString()?.substringAfterLast('.') ?: "View",
       rawLabel = (node.contentDescription ?: node.text)?.toString(),
+      password = node.isPassword,
       traits =
         listOfNotNull(
           "clickable".takeIf { node.isClickable },
@@ -92,7 +93,13 @@ class ScreenTree private constructor(private val nodes: List<AccessibilityNodeIn
       traits: List<String>,
       bounds: List<Int>,
       compact: Boolean,
+      password: Boolean = false,
     ): String? {
+      // Privacy (AI agent phase 1): a password field's label must never reach
+      // the model, even when the app exposes text for it.
+      if (password) {
+        return null
+      }
       val maxLabel = if (compact) COMPACT_MAX_LABEL_LENGTH else MAX_LABEL_LENGTH
       val label = rawLabel?.trim()?.take(maxLabel)
       val usefulTraits = if (compact) traits.filter { it != "scrollable" } else traits
@@ -118,7 +125,12 @@ class ScreenTree private constructor(private val nodes: List<AccessibilityNodeIn
         if (!AccessibilityNodeInfoUtils.isVisible(current)) {
           continue
         }
-        nodes.add(current)
+        // Privacy (AI agent phase 1): password nodes are not numbered and
+        // never serialized, so a model cannot refer to or read them. Their
+        // children are still traversed, in case of grouped fields.
+        if (!current.isPassword) {
+          nodes.add(current)
+        }
         for (index in 0 until current.childCount) {
           current.getChild(index)?.let { queue.addLast(it) }
         }

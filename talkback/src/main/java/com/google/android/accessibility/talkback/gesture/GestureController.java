@@ -643,6 +643,14 @@ public class GestureController {
                   service,
                   accessibilityFocusMonitor.getAccessibilityFocus(
                       /* useInputFocusIfEmpty= */ false)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_ask_ai_agent))) {
+      result =
+          pipeline.returnFeedback(
+              EVENT_ID_UNTRACKED,
+              GeminiCommandUtils.feedbackForAgent(
+                  service,
+                  accessibilityFocusMonitor.getAccessibilityFocus(
+                      /* useInputFocusIfEmpty= */ false)));
     } else if (action.equals(service.getString(R.string.shortcut_value_describe_image))) {
       result =
           pipeline.returnFeedback(

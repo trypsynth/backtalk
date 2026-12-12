@@ -3960,6 +3960,12 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
   <string name="survey_closed">Survey closed</string>
   <!-- For summarize view -->
   <string name="title_summarize_view">Describe screen</string>
+  <!-- Name of the phase 1 AI agent action that can be assigned to a gesture. [CHAR_LIMIT=60] -->
+  <string name="title_ask_ai_agent">Ask AI about this screen</string>
+  <!-- Spoken when the AI agent has no focused item to read. [CHAR_LIMIT=NONE] -->
+  <string name="agent_no_result">AI cannot read this screen</string>
+  <!-- Spoken when the AI agent request fails. [CHAR_LIMIT=NONE] -->
+  <string name="agent_error_generic">AI agent failed</string>
 
   <!-- For increase touch latency [CHAR_LIMIT=60]-->
   <string name="title_increase_touch_focus_latency">Increase focus delay</string>

@@ -241,6 +241,7 @@ class Actors {
     this.imageCaptioner = imageCaptioner;
     this.universalSearchActor = universalSearchActor;
     this.geminiActor = geminiActor;
+    this.geminiActor.setFocusActor(focuser);
     this.serviceFlagRequester = serviceFlagRequester;
     this.touchLatencyAdjustor = touchLatencyAdjustor;
     this.brailleDisplayActor = brailleDisplayActor;
@@ -850,6 +851,7 @@ class Actors {
                 imageCaptioner.geminiConfigDetailedImageDescriptionTrigger(imageCaption.target());
             case PERFORM_SCREEN_OVERVIEW ->
                 imageCaptioner.geminiScreenOverview(imageCaption.target());
+            case PERFORM_AGENT_QUERY -> imageCaptioner.agentQuery(imageCaption.target());
           };
     }
 
@@ -946,6 +948,7 @@ class Actors {
         case REQUEST_SCREEN_QNA ->
             geminiActor.requestImageQna(
                 Action.SCREEN_QNA, geminiRequest.text(), geminiRequest.imageBytes());
+        case REQUEST_AGENT -> geminiActor.requestAgent(geminiRequest);
         case DISMISS_BOTTOM_SHEET -> geminiActor.requestDismissDialog();
       }
     }

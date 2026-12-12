@@ -45,7 +45,9 @@ import android.os.Handler;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.output.FeedbackItem;
@@ -57,7 +59,9 @@ import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.PrimesController;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
+import com.google.android.accessibility.talkback.actor.FocusActor;
 import com.google.android.accessibility.talkback.actor.gemini.AiCoreEndpoint.AiFeatureDownloadCallback;
+import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiCommand.CommonRequest;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiCommand.ScreenOverview;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiCommand.ScreenQuery;
@@ -168,6 +172,15 @@ public class GeminiActor {
   private final Handler mainHandler;
   private final ProgressTonePlayer progressTonePlayer;
 
+  // Installed by Actors after construction; used only for the agent's read-only focus_node tool.
+  private @Nullable FocusActor focusActor;
+
+  private static final FocusActionInfo AGENT_FOCUS_ACTION_INFO =
+      new FocusActionInfo.Builder()
+          .setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION)
+          .setIsFromRefocusAction(false)
+          .build();
+
   private final BottomSheetResultOverlay bottomSheetResultOverlay;
 
   public final State state;
@@ -259,6 +272,30 @@ public class GeminiActor {
     this.aiCoreEndpoint.setAiFeatureDownloadCallback(aiFeatureDownloadCallback);
     state = new State();
     bottomSheetResultOverlay = new BottomSheetResultOverlay(service, chatMetrics);
+    if (geminiEndpoint instanceof GeminiRestEndpoint restEndpoint) {
+      restEndpoint.setAgentFocusHandler(this::focusNodeForAgent);
+    }
+  }
+
+  /** Installs the FocusActor the agent's focus_node tool moves focus through. */
+  public void setFocusActor(FocusActor focusActor) {
+    this.focusActor = focusActor;
+  }
+
+  /**
+   * Moves accessibility focus for the agent's focus_node tool. Read-only: this never clicks or
+   * activates the node. Falls back to a focus Feedback part before Actors installs a FocusActor.
+   */
+  private boolean focusNodeForAgent(AccessibilityNodeInfoCompat node) {
+    if (focusActor != null) {
+      return focusActor.setAccessibilityFocus(
+          node, /* forceRefocusIfAlreadyFocused= */ false, AGENT_FOCUS_ACTION_INFO, EVENT_ID_UNTRACKED);
+    }
+    if (pipeline != null) {
+      return pipeline.returnFeedback(
+          EVENT_ID_UNTRACKED, Feedback.focus(node, AGENT_FOCUS_ACTION_INFO).setForceRefocus(false));
+    }
+    return false;
   }
 
   public void setPipeline(Pipeline.FeedbackReturner pipeline) {
@@ -384,6 +421,96 @@ public class GeminiActor {
       progressTonePlayer.play(/* playTone= */ true, /* delayPlayTone= */ false);
     }
 
+  }
+
+  /**
+   * Requests a phase 1 AI-agent session: a read-only, text-only question about the screen, with
+   * the safe focus_node tool. The answer is spoken instead of shown in a dialog.
+   *
+   * @param request the request to be sent to Gemini.
+   */
+  public void requestAgent(GeminiRequest request) {
+    var requestId = request.requestId();
+    var focusedNode = request.focusedNode();
+    if (focusedNode == null) {
+      speak(context.getString(R.string.agent_no_result));
+      return;
+    }
+    if (requestIdMap.size() > REQUEST_ID_MAP_CAPACITY) {
+      LogUtils.w(TAG, "The requestIdMap reaches its max capacity.");
+      requestIdMap.clear();
+    }
+    requestIdMap.put(requestId, /* isServerSide= */ true);
+    analytics.onGeminiEvent(
+        TalkBackAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
+    startTime = SystemClock.uptimeMillis();
+    var responseListener =
+        new GeminiResponseCallback<String>() {
+          @Override
+          public void onResponse(FinishReason finishReason, String responseText) {
+            progressTonePlayer.stop();
+            requestIdMap.remove(requestId);
+            switch (finishReason) {
+              case STOP -> {
+                analytics.onGeminiEvent(
+                    TalkBackAnalytics.GEMINI_SUCCESS, /* serverSide= */ true,
+                    /* manualRequest= */ true);
+                speak(
+                    TextUtils.isEmpty(responseText)
+                        ? context.getString(R.string.agent_error_generic)
+                        : responseText);
+              }
+              case ERROR_RESPONSE -> {
+                analytics.onGeminiFailEvent(
+                    TalkBackAnalytics.GEMINI_FAIL_PROTOCOL_ERROR, /* serverSide= */ true);
+                speak(
+                    TextUtils.isEmpty(responseText)
+                        ? context.getString(R.string.agent_error_generic)
+                        : responseText);
+              }
+              default ->
+                  speak(
+                      TextUtils.isEmpty(responseText)
+                          ? context.getString(R.string.agent_error_generic)
+                          : responseText);
+            }
+          }
+
+          @Override
+          public void onError(ErrorReason errorReason) {
+            progressTonePlayer.stop();
+            requestIdMap.remove(requestId);
+            switch (errorReason) {
+              case NETWORK_ERROR -> {
+                analytics.onGeminiFailEvent(
+                    TalkBackAnalytics.GEMINI_FAIL_NETWORK_UNAVAILABLE, /* serverSide= */ true);
+                speak(context.getString(R.string.gemini_network_error));
+              }
+              case JOB_CANCELLED ->
+                  analytics.onGeminiFailEvent(
+                      TalkBackAnalytics.GEMINI_FAIL_USER_ABORT, /* serverSide= */ true);
+              case UNSUPPORTED, DISABLED -> {
+                analytics.onGeminiFailEvent(
+                    TalkBackAnalytics.GEMINI_FAIL_SERVICE_UNAVAILABLE, /* serverSide= */ true);
+                speak(context.getString(R.string.agent_error_generic));
+              }
+              default -> speak(context.getString(R.string.agent_error_generic));
+            }
+          }
+        };
+    var command =
+        new GeminiCommand.AgentQuery(
+            focusedNode, request.text() == null ? "" : request.text(), responseListener);
+    if (geminiEndpoint.createRequestGeminiCommand(command)) {
+      if (requestIdMap.size() > REQUEST_ID_MAP_CAPACITY) {
+        LogUtils.w(TAG, "The requestIdMap reaches its max capacity.");
+        requestIdMap.clear();
+      }
+      requestIdMap.put(requestId, /* isServerSide= */ true);
+      progressTonePlayer.stop();
+      aiCoreEndpoint.cancelCommand();
+      progressTonePlayer.play(/* playTone= */ true, /* delayPlayTone= */ false);
+    }
   }
 
   /**

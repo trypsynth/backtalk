@@ -962,6 +962,20 @@ public class ImageCaptioner extends Handler
     return true;
   }
 
+  /**
+   * Starts a phase 1 AI-agent session on the given node. Unlike screen overview this takes no
+   * screenshot: the agent reads only the accessibility tree and speaks its answer.
+   */
+  public boolean agentQuery(AccessibilityNodeInfoCompat node) {
+    if (node == null) {
+      returnFeedback(R.string.agent_no_result);
+      return false;
+    }
+    requestId++;
+    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.agentQuery(requestId, node));
+    return true;
+  }
+
   /** Performs image captioning on the given {@link AccessibilityNodeInfoCompat} by Gemini Nano. */
   public boolean captionWithOnDeviceGemini(AccessibilityNodeInfoCompat node) {
     if (!canTakeScreenshot()) {

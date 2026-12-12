@@ -678,6 +678,16 @@ public abstract class Feedback {
                 .build());
   }
 
+  /** Phase 1 AI agent: read-only question about the screen, with no screenshot. */
+  public static Part.Builder performAgentQuery(AccessibilityNodeInfoCompat node) {
+    return Part.builder()
+        .setImageCaption(
+            ImageCaption.builder()
+                .setAction(ImageCaption.Action.PERFORM_AGENT_QUERY)
+                .setTarget(node)
+                .build());
+  }
+
   public static Part.Builder responseImageCaptionResult(
       int requestId,
       String text,
@@ -849,6 +859,16 @@ public abstract class Feedback {
                 .setRequestId(requestId)
                 .setFocusedNode(focusedNode)
                 .setImageBytes(screenshot)
+                .build());
+  }
+
+  public static Part.Builder agentQuery(int requestId, AccessibilityNodeInfoCompat focusedNode) {
+    return Part.builder()
+        .setGeminiRequest(
+            GeminiRequest.builder()
+                .setAction(GeminiRequest.Action.REQUEST_AGENT)
+                .setRequestId(requestId)
+                .setFocusedNode(focusedNode)
                 .build());
   }
 
@@ -2263,6 +2283,7 @@ public abstract class Feedback {
       ON_DEVICE_DETAILED_DESCRIPTION_OPT_IN,
       CONFIG_DETAILED_IMAGE_DESCRIPTIONS_SETTINGS,
       PERFORM_SCREEN_OVERVIEW,
+      PERFORM_AGENT_QUERY,
     }
 
     public abstract ImageCaption.Action action();
@@ -2460,6 +2481,7 @@ public abstract class Feedback {
       REQUEST_SCREEN_OVERVIEW,
       REQUEST_IMAGE_QNA,
       REQUEST_SCREEN_QNA,
+      REQUEST_AGENT,
       DISMISS_BOTTOM_SHEET,
     }
 
