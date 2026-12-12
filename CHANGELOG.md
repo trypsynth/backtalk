@@ -1,12 +1,13 @@
 # What's new in Backtalk
 
-The notes for each stable release, newest first. Backtalk shows them when it offers an update, and in **What's new** in its settings.
+The notes for each stable release, newest first. Backtalk shows them when it offers an update, and in What's new in its settings.
 
 When you make a change that users will notice, add a line for it to the top section, which is the next release. Write it for someone who uses Backtalk and doesn't read code: say what they can now do, or what no longer goes wrong. Each note is one line that starts with `- `, and Backtalk shows it as plain text, so leave out Markdown. A section's heading is `## ` and the version.
 
 ## 0.2.0
 
-- Polish now covers the new settings, script updates and voice-command messages, with clearer focus labels and shorter speech on/off confirmations.
+- The "Move before you lift your finger" setting is gone. A swipe moves to the next item when your finger lifts, as before.
+- Polish now covers the new settings, script updates, and voice-command messages, with clearer focus labels and shorter speech on/off confirmations.
 - Speak numbers as digits, in Verbosity, reads numbers one digit at a time, which helps with codes and account numbers.
 - A gesture can do something else in one app. Choose Set gestures for the app in the Backtalk menu while you're in it, or see Gestures for apps in settings.
 - Actions that some apps offer for an item were missing from the Actions menu and the Actions reading control. They're there now.
@@ -30,22 +31,24 @@ When you make a change that users will notice, add a line for it to the top sect
 - Two new gesture actions, Increase media volume and Decrease media volume, change the media volume without selecting its reading control first.
 - Direct click is now also a gesture action and an item you can add to the Backtalk menu, to touch the focused item like a finger once without turning the setting on.
 - A link that starts or ends in the middle of a word no longer makes Backtalk say the word in two pieces.
-- With Stop speech when touching the screen off, a gesture now stops a notification, window name or other announcement before doing its command, so a swipe's item isn't held back until the announcement ends. Volume gestures leave speech alone.
+- With Stop speech when touching the screen off, a gesture now stops a notification, window name, or other announcement before doing its command, so a swipe's item isn't held back until the announcement ends. Volume gestures leave speech alone.
 - With Wrap around off, swiping past the first or last item says the item you're on again, along with the end sound.
 - The classic swipe layout works: with swipes left and right assigned to move by the reading control and no gesture assigned to Previous item or Next item, Backtalk keeps the reading control you chose and no longer switches to Actions by itself.
-- Moving by character, word or paragraph works on items an app draws itself that have text but no description, such as messages in Telegram.
+- Moving by character, word, or paragraph works on items an app draws itself that have text but no description, such as messages in Telegram.
+- Scripts can decide what Backtalk says when the screen turns on, with `onScreenOn`: for example the battery level only when it's low, or how many notifications arrived while the screen was off.
+- Scripts can hear of every notification with `onNotificationPosted`, including ones Backtalk doesn't speak, get the app's name with a notification, and ask whether the screen is on with `backtalk.device.screenOn()`.
 - The screen stays on while Backtalk is speaking, so long speech such as an answer an app announces isn't cut off when the screen times out.
 - Updates show these notes in place of a list of code changes, and What's new in settings shows them for the version you have.
-- Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled and so on, and match an item by its place in its parent.
+- Scripts: a query can match the start of an item's text, leave items out, ask whether an item is checked, selected, enabled, and so on, and match an item by its place in its parent.
 - Check for update on a script's page looks in your script sources for a newer version of that script.
 - Scripts: a rule can put an item's buttons in its Actions menu with buttonActions, without code.
 - Scripts: a script can ask to keep running while the screen is off, for example to act on a call as it starts to ring.
 - Scripts: screen.waitFor waits for an item to appear, and runCommand runs another of the script's commands.
-- Scripts: stopSpeech, isSpeaking and lastSpoken stop speech, tell whether Backtalk is speaking, and give the last text it said.
+- Scripts: stopSpeech, isSpeaking, and lastSpoken stop speech, tell whether Backtalk is speaking, and give the last text it said.
 - Scripts: screen.inputFocused gives the field with the cursor, system.openUrl opens a link, and device.battery gives the battery level.
 - Scripts: a query can match an item's text with a regular expression, textMatches.
 - Scripts: an action in a rule can go on with more steps in then, such as pressing a menu button and then an item in the menu, without code.
-- Scripts: a computer can read the screen as Backtalk sees it, load a script and read its log over adb, for writing scripts. See the scripting guide.
+- Scripts: a computer can read the screen as Backtalk sees it, load a script, and read its log over adb, for writing scripts. See the scripting guide.
 
 ## 0.1.0
 

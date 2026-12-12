@@ -169,6 +169,9 @@ class LazyScriptHost(
   override fun rewriteEventSpeech(event: AccessibilityEvent, speech: CharSequence): CharSequence? =
     manager?.rewriteEventSpeech(event, speech)
 
+  override fun rewriteScreenOnSpeech(locked: Boolean, speech: CharSequence): CharSequence? =
+    manager?.rewriteScreenOnSpeech(locked, speech)
+
   override fun filterSpeech(speech: CharSequence): CharSequence? = manager?.filterSpeech(speech)
 
   override fun rule(node: AccessibilityNodeInfoCompat, aspect: RuleAspect): NodeRule? =

@@ -1,14 +1,14 @@
 # Speaking through Backtalk from another app
 
-An app can ask Backtalk to say text in the user's own Backtalk voice, with their speech engine, rate, pitch and volume. This suits games, automation apps such as Tasker, and remote-access tools that want to talk to a blind user without a speech engine of their own.
+An app can ask Backtalk to say text in the user's own Backtalk voice, with their speech engine, rate, pitch, and volume. This suits games, automation apps such as Tasker, and remote-access tools that want to talk to a blind user without a speech engine of their own.
 
 ## What the user controls
 
 Nothing your app sends is said until the user allows it:
 
-1.  The user turns on **Apps** > **Let other apps speak** in Backtalk. It's off by default.
-2.  The first time your app asks to speak, Backtalk posts a notification that asks the user whether to allow it. Until they choose **Allow**, nothing your app sends is said, and requests aren't saved for later.
-3.  The user can allow or block your app at any time in **Apps** > **Let other apps speak**.
+1.  The user turns on "Let other apps speak" in Backtalk settings. It's off by default.
+2.  The first time your app asks to speak, Backtalk posts a notification that asks the user whether to allow it. Until they choose Allow, nothing your app sends is said, and requests aren't saved for later.
+3.  The user can allow or block your app at any time in "Let other apps speak".
 
 Even for an allowed app:
 

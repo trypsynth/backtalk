@@ -44,6 +44,7 @@ import com.google.android.accessibility.talkback.TalkBackService;
 import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
 import com.google.android.accessibility.talkback.contextmenu.ListMenuManager;
 import com.google.android.accessibility.talkback.controller.TelevisionNavigationController;
+import com.google.android.accessibility.talkback.scripting.Scripts;
 import com.google.android.accessibility.talkback.status.StatusReader;
 import com.google.android.accessibility.talkback.status.StatusItem;
 import com.google.android.accessibility.talkback.utils.DateTimeUtils;
@@ -55,6 +56,7 @@ import com.google.android.accessibility.utils.StringBuilderUtils;
 import com.google.android.accessibility.utils.broadcast.SameThreadBroadcastReceiver;
 import com.google.android.accessibility.utils.monitor.DisplayMonitor;
 import com.google.android.accessibility.utils.monitor.DisplayMonitor.DisplayStateChangedListener;
+import com.google.android.accessibility.utils.monitor.ScreenMonitor;
 import com.google.android.accessibility.utils.output.FailoverTextToSpeech;
 import com.google.android.accessibility.utils.output.FeedbackItem;
 import com.google.android.accessibility.utils.output.SpeechController;
@@ -426,6 +428,14 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         // Device is not ready, just speak screen on
         ttsText.append(service.getString(R.string.value_screen_on));
       }
+    }
+
+    // Backtalk: a script can change what is said, or say something when Backtalk says nothing.
+    @Nullable CharSequence fromScripts =
+        Scripts.screenOnSpeech(ScreenMonitor.isDeviceLocked(service), ttsText);
+    if (fromScripts != null) {
+      ttsText.clear();
+      ttsText.append(fromScripts);
     }
 
     if (ttsText.length() == 0) {

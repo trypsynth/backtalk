@@ -32,6 +32,12 @@ interface ScriptHost {
 
   fun filterSpeech(speech: CharSequence): CharSequence?
 
+  /**
+   * What to say as the screen turns on, in place of {@code speech}, which may be empty. Null leaves
+   * it as it is.
+   */
+  fun rewriteScreenOnSpeech(locked: Boolean, speech: CharSequence): CharSequence? = null
+
   fun rule(node: AccessibilityNodeInfoCompat, aspect: RuleAspect): NodeRule?
 
   fun isHidden(node: AccessibilityNodeInfoCompat): Boolean
@@ -169,6 +175,14 @@ object Scripts {
       else -> null
     }
   }
+
+  /**
+   * What scripts would have Backtalk say as the screen turns on, in place of {@code speech}, or
+   * null to leave it as it is.
+   */
+  @JvmStatic
+  fun screenOnSpeech(locked: Boolean, speech: CharSequence): CharSequence? =
+    host?.rewriteScreenOnSpeech(locked, speech)
 
   /**
    * Whether a script rule silences {@code node}, so that its changes, selections and announcements

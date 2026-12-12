@@ -166,6 +166,8 @@
       'speech',
       'notification',
       'announcement',
+      'screenOn',
+      'notificationPosted',
       'windowChange',
       'appEnter',
       'appLeave',
@@ -355,9 +357,11 @@
     speech: (data) => rewrite('speech', (text) => [text], data.text),
     notification: withInfo('notification'),
     announcement: withInfo('announcement'),
+    screenOn: withInfo('screenOn'),
     textChange: withNode('textChange'),
     contentChange: withNode('contentChange'),
     event: plain('event'),
+    notificationPosted: plain('notificationPosted'),
     windowChange: plain('windowChange'),
     appEnter: plain('appEnter'),
     appLeave: plain('appLeave'),
@@ -706,6 +710,7 @@
     system: Object.freeze(system),
     device: Object.freeze({
       battery: () => call('device.battery'),
+      screenOn: () => call('device.screenOn'),
     }),
     ui,
   });

@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -26,6 +27,7 @@ import android.net.Uri
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.text.SpannableString
@@ -205,6 +207,20 @@ class ScriptFeedback(
       "charging" to (manager?.isCharging == true),
     )
   }
+
+  /** Whether the screen is on. */
+  fun screenOn(): Boolean = service.getSystemService(PowerManager::class.java)?.isInteractive != false
+
+  /** The name the user knows the app of {@code packageName} by, or null if it can't be found. */
+  fun appName(packageName: String?): String? =
+    packageName?.let {
+      try {
+        val packages = service.packageManager
+        packages.getApplicationLabel(packages.getApplicationInfo(it, 0)).toString()
+      } catch (e: PackageManager.NameNotFoundException) {
+        null
+      }
+    }
 
   fun vibrate(pattern: LongArray) {
     if (paused || !preference(R.string.pref_vibration_key, R.bool.pref_vibration_default)) return

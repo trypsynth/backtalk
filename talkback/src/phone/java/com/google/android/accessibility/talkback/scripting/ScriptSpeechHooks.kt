@@ -93,6 +93,8 @@ class ScriptSpeechHooks(
         "speech" to ScriptPermission.SPEECH,
         "notification" to ScriptPermission.NOTIFICATIONS,
         "announcement" to ScriptPermission.SCREEN,
+        // A script without it is unloaded with the screen off, and not loaded again in time.
+        "screenOn" to ScriptPermission.SCREEN_OFF,
       )
   }
 }
