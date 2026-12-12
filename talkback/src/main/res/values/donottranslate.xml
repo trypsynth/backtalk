@@ -1332,6 +1332,7 @@
   <string name="shortcut_value_split_typing" translatable="false">SPLIT_TYPE</string>
   <string name="shortcut_value_toggle_braille_display" translatable="false">TOGGLE_BRAILLE_DISPLAY</string>
   <string name="shortcut_value_screen_overview" translatable="false">SCREEN_OVERVIEW</string>
+  <string name="shortcut_value_ask_ai_agent" translatable="false">ASK_AI_AGENT</string>
   <string name="shortcut_value_describe_image" translatable="false">DESCRIBE_IMAGE</string>
   <string name="shortcut_value_increase_touch_explore_latency" translatable="false">INCREASE_TOUCH_EXPLORE_LATENCY</string>
   <string name="shortcut_value_decrease_touch_explore_latency" translatable="false">DECREASE_TOUCH_EXPLORE_LATENCY</string>

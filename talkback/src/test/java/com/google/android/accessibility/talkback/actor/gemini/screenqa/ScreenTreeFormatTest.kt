@@ -44,6 +44,17 @@ class ScreenTreeFormatTest {
   }
 
   @Test
+  fun passwordNodesAreNeverSerialized() {
+    // Privacy (AI agent phase 1): even a labelled password field produces no line.
+    assertNull(
+      ScreenTree.formatLine(7, "EditText", "secret", listOf("editable"), bounds, compact = false, password = true))
+    assertNull(
+      ScreenTree.formatLine(7, "EditText", "secret", listOf("editable"), bounds, compact = true, password = true))
+    assertNull(
+      ScreenTree.formatLine(7, "EditText", null, listOf("editable"), bounds, compact = false, password = true))
+  }
+
+  @Test
   fun compactLinesHaveNoCoordinates() {
     assertEquals("7: Button \"Send\" (clickable)", line("Send", listOf("clickable"), compact = true))
   }

@@ -56,5 +56,17 @@ public final class GeminiCommandUtils {
     return GeminiFunctionUtils.getPreferredScreenOverviewFeedback(context, node);
   }
 
+  /**
+   * Phase 1 AI agent entry point, text-only. Assigning the "Ask AI" gesture is the user's explicit
+   * request to send this screen's text (password fields omitted) to their configured AI service.
+   */
+  public static Feedback.Part.Builder feedbackForAgent(
+      Context context, AccessibilityNodeInfoCompat node) {
+    if (node == null) {
+      return Feedback.speech(context.getString(R.string.agent_no_result), SPEAK_OPTIONS);
+    }
+    return Feedback.performAgentQuery(node);
+  }
+
   private GeminiCommandUtils() {}
 }

@@ -33,8 +33,10 @@ import com.google.android.accessibility.talkback.actor.gemini.GeminiCommand.Comm
 import com.google.android.accessibility.talkback.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback;
 import com.google.android.accessibility.talkback.actor.gemini.local.OnDeviceAiSettings;
 import com.google.android.accessibility.talkback.actor.gemini.screenqa.OverviewResponse;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import kotlin.jvm.functions.Function1;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -57,6 +59,11 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
   private final String safetyThresholdDangerousContent;
   private final String prefixPrompt;
   private final ScreenOverviewRequester screenOverviewRequester;
+  private final AgentRequester agentRequester;
+
+  // Moves accessibility focus for the agent's focus_node tool. GeminiActor installs the real
+  // handler, routed to TalkBack's FocusActor; until then the tool safely does nothing.
+  private Function1<AccessibilityNodeInfoCompat, Boolean> agentFocusHandler = node -> false;
 
   /**
    * @param builtInApiKey the key built into the app, used only while the user has not entered one
@@ -89,6 +96,14 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
               requestPerformer.performRequest(url(), apiKey(), postData, callback);
               return kotlin.Unit.INSTANCE;
             },
+            failure -> failure.userMessage(context));
+    agentRequester =
+        new AgentRequester(
+            (postData, callback) -> {
+              requestPerformer.performRequest(url(), apiKey(), postData, callback);
+              return kotlin.Unit.INSTANCE;
+            },
+            node -> agentFocusHandler.invoke(node),
             failure -> failure.userMessage(context));
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
   }
@@ -135,6 +150,8 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
       text = commonRequest.getText();
       imageByteArray = commonRequest.getScreenshot();
       geminiResponseListener = commonRequest.getListener();
+    } else if (command instanceof GeminiCommand.AgentQuery agentQuery) {
+      return requestAgent(agentQuery);
     } else if (command instanceof GeminiCommand.ScreenOverview
         || command instanceof GeminiCommand.ScreenQuery) {
       return requestScreenOverviewOrQuery(command);
@@ -236,6 +253,36 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
       }
     } catch (JSONException e) {
       LogUtils.e(TAG, "Error processing screen overview request: " + e.getMessage());
+      return false;
+    }
+    return true;
+  }
+
+  /** Installs the handler that moves focus for the agent's focus_node tool. */
+  public void setAgentFocusHandler(Function1<AccessibilityNodeInfoCompat, Boolean> handler) {
+    this.agentFocusHandler = handler;
+  }
+
+  private boolean requestAgent(GeminiCommand.AgentQuery command) {
+    GeminiResponseCallback<String> listener = command.getListener();
+    if (!isSupported()) {
+      listener.onError(ErrorReason.UNSUPPORTED);
+      return false;
+    }
+    if (!GeminiFunctionUtils.canReachModel(context)) {
+      listener.onError(ErrorReason.NETWORK_ERROR);
+      return false;
+    }
+    try {
+      JSONArray safetySettings =
+          DataFieldUtils.createSafetySettingsJson(
+              safetyThresholdHarassment,
+              safetyThresholdHateSpeech,
+              safetyThresholdSexuallyExplicit,
+              safetyThresholdDangerousContent);
+      agentRequester.request(command, safetySettings);
+    } catch (JSONException e) {
+      LogUtils.e(TAG, "Error processing agent request: " + e.getMessage());
       return false;
     }
     return true;

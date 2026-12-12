@@ -159,6 +159,23 @@ public class DataFieldUtils {
     return postData;
   }
 
+  /**
+   * Creates a JSON object for an agent request: caller-built contents (including any function
+   * call/response turns), safety settings, and tool declarations. Text-only by design: the phase
+   * 1 agent never sends a screenshot.
+   */
+  public static JSONObject createAgentPostDataJson(
+      JSONArray contents, JSONArray safetySettings, JSONArray functionDeclarations)
+      throws JSONException {
+    JSONObject postData = new JSONObject();
+    postData.put(CONTENTS, contents);
+    postData.put(SAFETY_SETTINGS, safetySettings);
+    postData.put(
+        "tools", new JSONArray().put(0, new JSONObject().put("functionDeclarations", functionDeclarations)));
+    postData.put(GENERATION_CONFIG, createGenerationConfig(/* temperature= */ 0.2));
+    return postData;
+  }
+
   private static JSONObject createGenerationConfig(double temperature) throws JSONException {
     return new JSONObject().put("temperature", temperature).put("topP", 0.85).put("topK", 1);
   }
@@ -171,8 +188,29 @@ public class DataFieldUtils {
       JSONObject scanObject = candidates.getJSONObject(0);
       resultBuilder.setFinishReason(scanObject.getString(FINISH_REASON));
       if (scanObject.has(CONTENT)) {
-        resultBuilder.setText(
-            scanObject.getJSONObject(CONTENT).getJSONArray(PARTS).getJSONObject(0).getString(TEXT));
+        // An agent response may carry a functionCall part instead of (or before)
+        // text, so read every part instead of assuming parts[0] is text.
+        JSONArray parts = scanObject.getJSONObject(CONTENT).getJSONArray(PARTS);
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < parts.length(); i++) {
+          JSONObject part = parts.getJSONObject(i);
+          if (part.has(TEXT)) {
+            text.append(part.getString(TEXT));
+          }
+          if (part.has("functionCall")) {
+            JSONObject functionCall = part.getJSONObject("functionCall");
+            resultBuilder.setFunctionName(functionCall.optString("name", null));
+            if (functionCall.has("args")) {
+              resultBuilder.setFunctionArgs(functionCall.getJSONObject("args").toString());
+            }
+            if (part.has("thoughtSignature")) {
+              resultBuilder.setThoughtSignature(part.getString("thoughtSignature"));
+            }
+          }
+        }
+        if (text.length() > 0) {
+          resultBuilder.setText(text.toString());
+        }
       }
       if (scanObject.has(SAFETY_RATINGS)) {
         parseSafetyReason(scanObject.getJSONArray(SAFETY_RATINGS), safetyReasons);
@@ -310,6 +348,18 @@ public class DataFieldUtils {
 
     abstract @Nullable String blockReason();
 
+    /** Name of the tool the model asked to call, for an agent request, or null for plain text. */
+    abstract @Nullable String functionName();
+
+    /** Arguments of {@link #functionName()} as a JSON object string, or null. */
+    abstract @Nullable String functionArgs();
+
+    /**
+     * Opaque signature the model attached to its function call part, when present. Agent callers
+     * must send it back unchanged on the next turn.
+     */
+    abstract @Nullable String thoughtSignature();
+
     abstract ImmutableList<Pair<String, String>> safetyRatings();
 
     static Builder builder() {
@@ -325,6 +375,12 @@ public class DataFieldUtils {
       abstract Builder setFinishReason(String value);
 
       abstract Builder setBlockReason(String value);
+
+      abstract Builder setFunctionName(String value);
+
+      abstract Builder setFunctionArgs(String value);
+
+      abstract Builder setThoughtSignature(String value);
 
       abstract Builder setSafetyRatings(ImmutableList<Pair<String, String>> value);
 
