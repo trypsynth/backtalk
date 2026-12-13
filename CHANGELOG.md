@@ -4,7 +4,7 @@ The notes for each stable release, newest first. Backtalk shows them when it off
 
 When you make a change that users will notice, add a line for it to the top section, which is the next release. Write it for someone who uses Backtalk and doesn't read code: say what they can now do, or what no longer goes wrong. Each note is one line that starts with `- `, and Backtalk shows it as plain text, so leave out Markdown. A section's heading is `## ` and the version.
 
-## 0.3.0
+## 0.2.1
 
 - Changing the volume no longer cuts off what Backtalk is reading. It says the new volume when it finishes.
 - Two new gesture actions: Change sound mode, which goes from ring to vibrate to silent, and Turn Do Not Disturb on or off. Assign them in the Gestures settings.
@@ -12,10 +12,10 @@ When you make a change that users will notice, add a line for it to the top sect
 - When a swipe scrolls a list up or down, Backtalk says the next item as soon as it's on the screen, instead of waiting for the list to stop. In many lists, that took over half a second. This needs Android 14 or later.
 - Swiping through Android's main settings page no longer skips items when the page scrolls, such as Storage and Battery when you swipe left. This also needs Android 14 or later.
 - A loading spinner, such as the one when you add a Google account, no longer makes Backtalk go silent until it restarts. It happened with Low-latency audio on.
-- Scripts can ask whether an incoming call rings with `backtalk.device.isRinging()`, for example to keep quiet while a locked phone rings.
-- Scripts can also ask whether speech goes to headphones with `backtalk.device.headphones()`, whether the phone is locked with `locked()`, and whether it rings, vibrates, or is silent with `soundMode()`.
-- Scripts can touch an item as a finger would with `item.tap()`, for buttons that ignore a normal click. This needs Android 13 or later.
-- Scripts can put their actions before the app's own in the Actions menu, search every window on the screen with `backtalk.screen.windows()`, look only for items that are visible, and scroll an item into view or press the keyboard's Enter or Send key.
+- Scripts can ask whether an incoming call rings with backtalk.device.isRinging(), for example to keep quiet while a locked phone rings.
+- Scripts can also ask whether speech goes to headphones with backtalk.device.headphones(), whether the phone is locked with locked(), and whether it rings, vibrates, or is silent with soundMode().
+- Scripts can touch an item as a finger would with item.tap(), for buttons that ignore a normal click. This needs Android 13 or later.
+- Scripts can put their actions before the app's own in the Actions menu, search every window on the screen with backtalk.screen.windows(), look only for items that are visible, and scroll an item into view or press the keyboard's Enter or Send key.
 - Rotor turn per step has two smaller steps, 5 and 10 degrees, for example to change the volume quickly with a two-finger turn.
 - Still say the kind of control is back in Sound and vibration. Turn it on to hear a control's sound and the word for it, such as button. If you had it on before, it's on again.
 - The list of items that Describe screen sends to Gemini no longer has the text of password fields, which some apps don't hide with dots. The picture of the screen still shows what's on it.
