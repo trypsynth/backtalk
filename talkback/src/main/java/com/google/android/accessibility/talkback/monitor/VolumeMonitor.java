@@ -399,7 +399,7 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
   }
 
   /** Whether the user wants the new volume said after they change it. */
-  boolean speakVolumeChanges() {
+  public boolean speakVolumeChanges() {
     return SharedPreferencesUtils.getBooleanPref(
         SharedPreferencesUtils.getSharedPreferences(context),
         context.getResources(),

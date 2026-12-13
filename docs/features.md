@@ -164,7 +164,7 @@ When you press a volume key, Backtalk says the new volume at once. If it's readi
 
 Backtalk doesn't say the volume when you connect or disconnect headphones.
 
-To stop hearing volume changes, turn off Verbosity > Speak volume changes.
+To stop hearing volume changes, turn off Verbosity > Speak volume changes. This also applies when you change the volume with a gesture, a reading control, or a keyboard shortcut. Backtalk still tells you when those reach the minimum or maximum volume.
 
 ### Speech when you touch the screen
 

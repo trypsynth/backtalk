@@ -1127,7 +1127,10 @@ public class GestureController {
               value < prevValue
                   ? Item.ITEM_ACCESSIBILITY_VOLUME_DECREASE
                   : Item.ITEM_ACCESSIBILITY_VOLUME_INCREASE;
-          announceChangedAccessibilityVolume(lastChangeAccessibilityEventId, volumeText, item);
+          if (volumeMonitor.speakVolumeChanges()) {
+            speakAccessibilityVolume(lastChangeAccessibilityEventId, volumeText);
+          }
+          showAccessibilityVolume(lastChangeAccessibilityEventId, volumeText, item);
 
           handler.post(() -> volumeMonitor.removeVolumeChangedListener(a11yVolumeChangedListener));
         }
@@ -1151,7 +1154,10 @@ public class GestureController {
           decrease
               ? Item.ITEM_ACCESSIBILITY_VOLUME_MINIMUM
               : Item.ITEM_ACCESSIBILITY_VOLUME_MAXIMUM;
-      announceChangedAccessibilityVolume(eventId, volumeText, item);
+      // Backtalk: said even with Speak volume changes off, since nothing else tells that the volume
+      // didn't change.
+      speakAccessibilityVolume(eventId, volumeText);
+      showAccessibilityVolume(eventId, volumeText, item);
     }
   }
 
@@ -1163,8 +1169,7 @@ public class GestureController {
     volumeMonitor.addVolumeChangedListener(a11yVolumeChangedListener);
   }
 
-  private void announceChangedAccessibilityVolume(
-      EventId eventId, String volumeText, TalkBackUI.Item item) {
+  private void speakAccessibilityVolume(EventId eventId, String volumeText) {
     pipeline.returnFeedback(
         eventId,
         Feedback.speech(
@@ -1175,7 +1180,10 @@ public class GestureController {
                     FeedbackItem.FLAG_NO_HISTORY
                         | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
                         | FeedbackItem.FLAG_SKIP_DUPLICATE)));
+  }
 
+  private void showAccessibilityVolume(
+      EventId eventId, String volumeText, TalkBackUI.Item item) {
     pipeline.returnFeedback(
         eventId,
         Feedback.talkBackUI(

@@ -27,7 +27,7 @@
 
     <!-- Volume changes. -->
     <string name="title_pref_speak_volume_changes">Oznamovat změny hlasitosti</string>
-    <string name="summary_pref_speak_volume_changes">Po stisknutí tlačítek hlasitosti říkat novou úroveň hlasitosti</string>
+    <string name="summary_pref_speak_volume_changes">Při změně hlasitosti říkat její novou úroveň</string>
 
     <!-- Screen announcements. -->
     <string name="title_pref_screen_announcements">Zapnutí a vypnutí obrazovky</string>

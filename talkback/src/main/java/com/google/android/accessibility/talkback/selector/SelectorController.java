@@ -2606,8 +2606,12 @@ public class SelectorController implements UserInputEventListener {
                       ? volumeChangeTemplate(listenedVolumeStream, true)
                       : volumeChangeTemplate(listenedVolumeStream, false),
                   percent);
-          announceSetting(
-              lastChangeVolumeEventId, displayText, getAdjustSelectedSettingGestures());
+          // Backtalk: the minimum and maximum, in changeVolume, are always said, since nothing else
+          // tells that the volume didn't change.
+          if (volumeMonitor.speakVolumeChanges()) {
+            announceSetting(
+                lastChangeVolumeEventId, displayText, getAdjustSelectedSettingGestures());
+          }
           if (listenedVolumeStream == AudioManager.STREAM_MUSIC) {
             showQuickMenuActionOverlay(lastChangeVolumeEventId, displayText);
           } else {

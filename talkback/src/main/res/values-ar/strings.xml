@@ -169,7 +169,7 @@
   <string name="title_pref_speak_element_ids">قول معرّفات العناصر</string>
   <string name="summary_pref_speak_element_ids">للأزرار التي لم يتم تصنيفها</string>
   <string name="title_pref_speak_volume_changes">نطق تغييرات مستوى الصوت</string>
-  <string name="summary_pref_speak_volume_changes">قول مستوى الصوت الجديد بعد الضغط على مفاتيح مستوى الصوت</string>
+  <string name="summary_pref_speak_volume_changes">قول مستوى الصوت الجديد عند تغييره</string>
   <string name="title_pref_speak_notifications">نطق الإشعارات</string>
   <string name="summary_pref_speak_notifications">قراءة الإشعارات الجديدة بصوتٍ عالٍ عند وصولها. تتم قراءة المكالمات الواردة دائمًا.</string>
   <string name="pref_speak_system_window_titles_title">قول أسماء النوافذ</string>
