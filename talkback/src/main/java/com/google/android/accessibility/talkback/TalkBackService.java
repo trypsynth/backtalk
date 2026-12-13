@@ -146,6 +146,7 @@ import com.google.android.accessibility.talkback.actor.voicecommands.VoiceComman
 import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandProcessor;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics.PeriodicDataProvider;
 import com.google.android.accessibility.talkback.audio.AudioDeviceRouter;
+import com.google.android.accessibility.talkback.audio.RingingVolumeKeeper;
 import com.google.android.accessibility.talkback.braille.BrailleHelper;
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleCommonImpl;
 import com.google.android.accessibility.talkback.braille.TalkBackForBrailleDisplayImpl;
@@ -802,6 +803,10 @@ public class TalkBackService extends AccessibilityServiceCompat
   private DirectTouchController directTouchController;
   private PauseController pauseController;
   private AudioDeviceRouter audioDeviceRouter;
+
+  /** Backtalk: keeps speech at its own volume while the phone rings, from Android 12. */
+  private @Nullable RingingVolumeKeeper ringingVolumeKeeper;
+
   private @Nullable ScriptHost scriptHost;
   private InputMethodMonitor inputMethodMonitor;
   private DisplayMonitor displayMonitor;
@@ -1031,6 +1036,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       audioDeviceRouter.shutdown();
       audioDeviceRouter = null;
     }
+    stopRingingVolumeKeeper();
 
     if (focuser != null) {
       focuser.shutdown();
@@ -1847,6 +1853,13 @@ public class TalkBackService extends AccessibilityServiceCompat
     return ringerModeAndScreenMonitor;
   }
 
+  private void stopRingingVolumeKeeper() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && ringingVolumeKeeper != null) {
+      ringingVolumeKeeper.stop();
+      ringingVolumeKeeper = null;
+    }
+  }
+
   @VisibleForTesting
   public GlobalVariables getGlobalVariables() {
     return globalVariables;
@@ -2228,6 +2241,10 @@ public class TalkBackService extends AccessibilityServiceCompat
     feedbackController.setSoundHaptics(SoundVibrations.patternIds(this));
     audioDeviceRouter = new AudioDeviceRouter(this);
     audioDeviceRouter.startMonitoring();
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      ringingVolumeKeeper = new RingingVolumeKeeper(this);
+      ringingVolumeKeeper.start();
+    }
     speechController =
         new SpeechControllerImpl(
             this,
@@ -3439,6 +3456,7 @@ public class TalkBackService extends AccessibilityServiceCompat
       audioDeviceRouter.shutdown();
       audioDeviceRouter = null;
     }
+    stopRingingVolumeKeeper();
     if (keyComboManager != null) {
       keyComboManager.shutdown();
     }

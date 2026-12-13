@@ -105,6 +105,8 @@ The Speech engine reading control switches between your installed speech engines
 
 Backtalk plays speech and sounds at the accessibility volume. To use the media volume instead, turn off Text-to-speech > Use accessibility volume.
 
+Android makes accessibility speech much louder while the phone rings. On Android 12 and later, Backtalk keeps its speech at the volume that you set.
+
 ### Language and dialect changes
 
 When text is marked as another language, Backtalk switches the voice to that language. Two settings in Text-to-speech control this:

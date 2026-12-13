@@ -9,6 +9,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - The rotor now works in the braille keyboard. Turn two fingers to select a reading control, and then swipe up or down to use it.
 - You can change the order of the reading controls, including those that scripts add. Go to Reading controls > Order of reading controls. Restore default order is at the end of the list.
 - Turning off Speak volume changes in Verbosity now also works for gestures, reading controls, and keyboard shortcuts that change the volume, not just the volume keys. You still hear when the volume is at its minimum or maximum.
+- Backtalk no longer gets much louder while the phone rings. Its speech stays at the volume that you set. This needs Android 12 or later.
 
 ## 0.2.1
 
