@@ -37,11 +37,13 @@ import android.util.SparseIntArray;
 import com.google.android.accessibility.utils.Performance.EventId;
 import com.google.android.accessibility.utils.R;
 import com.google.android.libraries.accessibility.utils.log.LogUtils;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executor;
@@ -602,21 +604,22 @@ public class FeedbackController {
   }
 
   private static boolean headphonesPlaySounds(AudioManager audioManager) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-      for (AudioDeviceInfo device :
-          audioManager.getAudioDevicesForAttributes(sFeedbackAttributes)) {
-        if (isHeadphone(device)) {
-          return true;
-        }
-      }
-      return false;
-    }
-    for (AudioDeviceInfo device : audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
+    for (AudioDeviceInfo device : possibleOutputs(audioManager)) {
       if (isHeadphone(device)) {
         return true;
       }
     }
     return false;
+  }
+
+  /**
+   * Returns the outputs that Backtalk's audio goes to now on Android 13 and later. Before that,
+   * Android only tells what is connected, so this returns every output.
+   */
+  public static List<AudioDeviceInfo> possibleOutputs(AudioManager audioManager) {
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        ? audioManager.getAudioDevicesForAttributes(sFeedbackAttributes)
+        : Arrays.asList(audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS));
   }
 
   private static boolean isHeadphone(AudioDeviceInfo device) {

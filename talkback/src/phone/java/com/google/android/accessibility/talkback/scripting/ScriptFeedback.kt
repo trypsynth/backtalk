@@ -41,10 +41,12 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.actor.SoundModes
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
 import com.google.android.accessibility.talkback.speechcontrol.ExternalSpeech
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.SharedPreferencesUtils
+import com.google.android.accessibility.utils.monitor.ScreenMonitor
 import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
 import com.google.android.accessibility.utils.output.SpeechController.QUEUE_MODE_QUEUE
 import com.google.android.libraries.accessibility.utils.log.LogUtils
@@ -214,6 +216,25 @@ class ScriptFeedback(
 
   /** Whether the screen is on. */
   fun screenOn(): Boolean = service.getSystemService(PowerManager::class.java)?.isInteractive != false
+
+  /** Whether the phone is locked, so that the lock screen is in front or comes up next. */
+  fun locked(): Boolean = ScreenMonitor.isDeviceLocked(service)
+
+  /** Whether Backtalk's speech plays on headphones or hearing aids. */
+  fun headphones(): Boolean = HeadphoneOutput.isInUse(service)
+
+  /** The ringer's mode, and whether Do Not Disturb is on. */
+  fun soundMode(): JSONObject =
+    JSONObject()
+      .put(
+        "mode",
+        when (SoundModes.ringerMode(service)) {
+          AudioManager.RINGER_MODE_VIBRATE -> "vibrate"
+          AudioManager.RINGER_MODE_SILENT -> "silent"
+          else -> "ring"
+        },
+      )
+      .put("doNotDisturb", SoundModes.isDoNotDisturbOn(service))
 
   /**
    * Whether an incoming call rings now. This asks Android rather than CallStateMonitor, whose

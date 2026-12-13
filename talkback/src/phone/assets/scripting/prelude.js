@@ -712,6 +712,9 @@
       battery: () => call('device.battery'),
       screenOn: () => call('device.screenOn'),
       isRinging: () => call('device.isRinging'),
+      locked: () => call('device.locked'),
+      headphones: () => call('device.headphones'),
+      soundMode: () => call('device.soundMode'),
     }),
     ui,
   });

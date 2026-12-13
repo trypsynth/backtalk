@@ -84,14 +84,8 @@ object SoundModes {
     )
     if (!on && isDoNotDisturbOn(context)) {
       // From Android 15, the above only ends the Do Not Disturb that Backtalk itself turned on.
-      // Setting the ringer ends the user's own too, so set it to the mode it already has. While Do
-      // Not Disturb is on, AudioManager reports silent, but the setting has the real mode.
-      val mode =
-        Settings.Global.getInt(
-          context.contentResolver,
-          Settings.Global.MODE_RINGER,
-          AudioManager.RINGER_MODE_NORMAL,
-        )
+      // Setting the ringer ends the user's own too, so set it to the mode it already has.
+      val mode = ringerMode(context)
       context.getSystemService(AudioManager::class.java).ringerMode = mode
     }
     return context.getString(
@@ -103,7 +97,20 @@ object SoundModes {
     )
   }
 
-  private fun isDoNotDisturbOn(context: Context): Boolean {
+  /**
+   * The ringer's own mode. While Do Not Disturb is on, AudioManager reports silent, but the setting
+   * has the real mode. Otherwise AudioManager is asked, as the setting changes half a second late.
+   */
+  fun ringerMode(context: Context): Int {
+    val reported = context.getSystemService(AudioManager::class.java).ringerMode
+    return if (isDoNotDisturbOn(context)) {
+      Settings.Global.getInt(context.contentResolver, Settings.Global.MODE_RINGER, reported)
+    } else {
+      reported
+    }
+  }
+
+  fun isDoNotDisturbOn(context: Context): Boolean {
     val filter = context.getSystemService(NotificationManager::class.java).currentInterruptionFilter
     return filter != INTERRUPTION_FILTER_ALL && filter != INTERRUPTION_FILTER_UNKNOWN
   }
