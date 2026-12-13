@@ -53,6 +53,31 @@ class ReadingControlOrderTest {
   private fun save(vararg shown: String) =
     ReadingControlOrder.save(context, prefs, shown.toList(), listOf(script.key))
 
+  private fun step(current: String, isNext: Boolean, vararg only: String) =
+    ReadingControlOrder.step(listOf("a", "b", "c", "d"), current, isNext, only.toSet())
+
+  @Test
+  fun aStepPassesOverTheControlsThatAreNotAllowed() {
+    assertEquals("d", step("a", true, "a", "d"))
+    assertEquals("a", step("d", false, "a", "d"))
+    assertEquals("b", step("a", true, "a", "b", "c", "d"))
+  }
+
+  @Test
+  fun aStepGoesAroundAtTheEnds() {
+    assertEquals("a", step("d", true, "a", "d"))
+    assertEquals("d", step("a", false, "a", "d"))
+    assertEquals("b", step("c", true, "b"))
+    assertEquals("b", step("b", true, "b"))
+  }
+
+  @Test
+  fun aStepFromAControlThatIsNotAvailableStartsAtTheEnd() {
+    assertEquals("a", step("gone", true, "a", "d"))
+    assertEquals("d", step("gone", false, "a", "d"))
+    assertEquals(null, step("a", true, "gone"))
+  }
+
   @Test
   fun withNothingSavedTheOrderIsTheDefaultWithScriptsLast() {
     assertEquals(

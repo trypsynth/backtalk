@@ -131,8 +131,10 @@ import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Class to handle changes to selector and calls from {@link GestureController}. */
@@ -1481,39 +1483,50 @@ public class SelectorController implements UserInputEventListener {
   /** Selects the previous or next setting. For selecting setting via gesture. */
   public void selectPreviousOrNextSetting(
       EventId eventId, AnnounceType announceType, boolean isNext) {
-    if (selectPreviousOrNext(eventId, announceType, isNext, true)) {
+    if (selectPreviousOrNext(eventId, announceType, isNext, true, /* only= */ null)) {
       analytics.onSelectorEvent();
     }
   }
 
   /**
-   * Selects the previous or next setting without overlay displayed. For selecting setting via
-   * gesture.
+   * Selects the previous or next setting that is in {@code only}, without overlay displayed. Passes
+   * over the others, and the controls of scripts, without selecting or announcing them.
    */
   public void selectPreviousOrNextSettingWithoutOverlay(
-      EventId eventId, AnnounceType announceType, boolean isNext) {
-    selectPreviousOrNext(eventId, announceType, isNext, false);
+      EventId eventId, AnnounceType announceType, boolean isNext, Set<Setting> only) {
+    selectPreviousOrNext(eventId, announceType, isNext, false, only);
+  }
+
+  private static Set<String> namesOf(Set<Setting> settings) {
+    Set<String> names = new HashSet<>();
+    for (Setting setting : settings) {
+      names.add(setting.name());
+    }
+    return names;
   }
 
   private boolean selectPreviousOrNext(
-      EventId eventId, AnnounceType announceType, boolean isNext, boolean showOverlay) {
+      EventId eventId,
+      AnnounceType announceType,
+      boolean isNext,
+      boolean showOverlay,
+      @Nullable Set<Setting> only) {
     lateSettingSwitch.runNow();
     List<Setting> settings = getFilteredSettings();
     List<ScriptReadingControl> controls = Scripts.readingControls();
     List<String> order = ReadingControlOrder.sort(context, prefs, settings, controls);
 
-    int settingsSize = order.size();
-    if (settingsSize == 0) {
+    @Nullable ScriptReadingControl currentControl = currentScriptControl(controls);
+    String current =
+        currentControl != null
+            ? currentControl.getKey()
+            : getCurrentSetting(context, prefs).name();
+    @Nullable String selected =
+        ReadingControlOrder.step(
+            order, current, isNext, only == null ? new HashSet<>(order) : namesOf(only));
+    if (selected == null) {
       return false;
     }
-
-    // Get the index of the selected setting.
-    @Nullable ScriptReadingControl currentControl = currentScriptControl(controls);
-    int index =
-        order.indexOf(
-            currentControl != null
-                ? currentControl.getKey()
-                : getCurrentSetting(context, prefs).name());
 
     // Only a sound theme gives this sound, so it plays nothing otherwise.
     pipeline.returnFeedback(
@@ -1521,23 +1534,6 @@ public class SelectorController implements UserInputEventListener {
         Feedback.part()
             .setSound(Feedback.Sound.create(isNext ? R.id.rotor_next : R.id.rotor_previous)));
 
-    // Change the selected setting.
-    // If the current settings is not valid, the index (-1) will fall-back to 0 or settingsSize - 1
-    // depending on isNext
-    if (isNext) {
-      index++;
-      if (index >= settingsSize || index < 0) {
-        // User has reached end of list so wrap to start of list.
-        index = 0;
-      }
-    } else { // Choose previous setting.
-      index--;
-      if (index >= settingsSize || index < 0) {
-        // User has reached start of list so wrap to end of list.
-        index = settingsSize - 1;
-      }
-    }
-    String selected = order.get(index);
     for (ScriptReadingControl control : controls) {
       if (control.getKey().equals(selected)) {
         selectScriptControl(eventId, control, announceType, showOverlay);
@@ -1546,11 +1542,6 @@ public class SelectorController implements UserInputEventListener {
     }
     setCurrentSetting(eventId, Setting.valueOf(selected), announceType, showOverlay);
     return true;
-  }
-
-  /** Returns whether the selected reading control comes from a script. */
-  public boolean isScriptControlSelected() {
-    return currentScriptControl(Scripts.readingControls()) != null;
   }
 
   private @Nullable ScriptReadingControl currentScriptControl(
@@ -1798,10 +1789,10 @@ public class SelectorController implements UserInputEventListener {
 
   /**
    * Filter settings based on device and the focused node. Filter out the settings turned off by
-   * users in selector preferences.
+   * users in selector preferences. This asks apps about the focused node, so call it only once for
+   * several settings.
    */
-  @VisibleForTesting
-  ImmutableList<Setting> getFilteredSettings() {
+  public ImmutableList<Setting> getFilteredSettings() {
     ImmutableList.Builder<Setting> filteredSettingsBuilder = ImmutableList.builder();
     @Nullable AccessibilityNodeInfoCompat node =
         accessibilityFocusMonitor.getAccessibilityFocus(false);

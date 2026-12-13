@@ -46,6 +46,7 @@ import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.input.TextEventFilter.KeyboardEchoType;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -304,29 +305,23 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
     if (!isSwitchGranularityValid()) {
       return false;
     }
-    Setting current = SelectorController.getCurrentSetting(service);
-    do {
-      selectorController.selectPreviousOrNextSettingWithoutOverlay(
-          EVENT_ID_UNTRACKED, AnnounceType.DESCRIPTION, isNext);
-      // A script's control doesn't work here. It leaves the current setting as it was, so it doesn't
-      // mean that every control was tried.
-    } while (selectorController.isScriptControlSelected()
-        || (!VALID_GRANULARITIES.contains(SelectorController.getCurrentSetting(service))
-            && current != SelectorController.getCurrentSetting(service)));
+    selectorController.selectPreviousOrNextSettingWithoutOverlay(
+        EVENT_ID_UNTRACKED, AnnounceType.DESCRIPTION, isNext, VALID_GRANULARITIES);
     return true;
   }
 
   private boolean isSwitchGranularityValid() {
+    Set<Setting> available = new HashSet<>(selectorController.getFilteredSettings());
     int validCursorGranularity = 0;
     int validNonCursorGranularity = 0;
     for (Setting setting : VALID_CURSOR_GRANULARITIES) {
-      if (selectorController.isSettingAvailable(setting)) {
+      if (available.contains(setting)) {
         validCursorGranularity++;
       }
     }
     for (Setting setting :
         ArrayUtils.concat(VALID_NON_CURSOR_GRANULARITIES, VALID_KEYBOARD_SETTINGS)) {
-      if (selectorController.isSettingAvailable(setting)) {
+      if (available.contains(setting)) {
         validNonCursorGranularity++;
       }
     }

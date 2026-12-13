@@ -52,6 +52,18 @@ object ReadingControlOrder {
     scripts: List<String>,
   ): List<String> = all(context, prefs, scripts).filter { it in ids }
 
+  /**
+   * The id after [current] in [order], or the one before it, that is in [only]. Goes around at the
+   * ends. If [current] isn't in [order], this starts from the end that [isNext] leads away from.
+   * Null if [order] has none of [only].
+   */
+  @JvmStatic
+  fun step(order: List<String>, current: String, isNext: Boolean, only: Set<String>): String? {
+    val ids = if (isNext) order else order.asReversed()
+    val start = ids.indexOf(current) + 1
+    return (ids.drop(start) + ids.take(start)).firstOrNull { it in only }
+  }
+
   /** Saves the order after the user changed that of [shown]. [scripts] are all the script ids. */
   fun save(
     context: Context,
