@@ -421,8 +421,6 @@
   <string name="voice_commands_dnd_on">Do Not Disturb turned on</string>
   <!-- Spoken after the voice command turns Do Not Disturb off. [CHAR_LIMIT=NONE] -->
   <string name="voice_commands_dnd_off">Do Not Disturb turned off</string>
-  <!-- Spoken when Do Not Disturb access is needed, before Android's settings open. [CHAR_LIMIT=NONE] -->
-  <string name="voice_commands_dnd_permission_required">Please grant Do Not Disturb access to use this voice command</string>
   <!-- Spoken when the voice command opens Android Settings. [CHAR_LIMIT=NONE] -->
   <string name="voice_commands_opening_settings">Opening Settings</string>
   <!-- Spoken when the voice command opens Backtalk settings. [CHAR_LIMIT=NONE] -->

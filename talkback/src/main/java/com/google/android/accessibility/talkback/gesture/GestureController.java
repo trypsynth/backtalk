@@ -95,6 +95,7 @@ import com.google.android.accessibility.talkback.Feedback.TriggerIntent.Action;
 import com.google.android.accessibility.talkback.Pipeline;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.TalkBackService;
+import com.google.android.accessibility.talkback.actor.SoundModes;
 import com.google.android.accessibility.talkback.actor.SpeechRateAndPitchActor;
 import com.google.android.accessibility.talkback.actor.SystemActionPerformer;
 import com.google.android.accessibility.talkback.analytics.TalkBackAnalytics;
@@ -730,6 +731,10 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_announce_status))) {
       result =
           pipeline.returnFeedback(eventId, Feedback.requestedSpeech(statusReader.describe()));
+    } else if (action.equals(service.getString(R.string.shortcut_value_change_sound_mode))) {
+      result = saySoundMode(SoundModes.changeSoundMode(service), eventId);
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_do_not_disturb))) {
+      result = saySoundMode(SoundModes.toggleDoNotDisturb(service), eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_inspect_item))) {
       AccessibilityNodeInfoCompat focused =
           accessibilityFocusMonitor.getAccessibilityFocus(false);
@@ -898,6 +903,22 @@ public class GestureController {
       this.captureFingerprintGestureIdToAnnouncements.putAll(
           captureFingerprintGestureIdToAnnouncements);
     }
+  }
+
+  /**
+   * Says what became of a change to the sound mode or Do Not Disturb, whole, even if Android's
+   * settings open at once to give access to them.
+   */
+  private boolean saySoundMode(String text, EventId eventId) {
+    return pipeline.returnFeedback(
+        eventId,
+        Feedback.speech(
+            text,
+            SpeakOptions.create()
+                .setQueueMode(
+                    SpeechController
+                        .QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH)
+                .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)));
   }
 
   /**

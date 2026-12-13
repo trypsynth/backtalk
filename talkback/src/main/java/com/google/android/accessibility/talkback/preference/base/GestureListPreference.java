@@ -546,6 +546,19 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
             resources.getString(R.string.shortcut_value_announce_status),
             TYPE_ACTION_ITEM));
 
+    if (!FormFactorUtils.isAndroidWear()) {
+      builder.add(
+          new ActionItem(
+              resources.getString(R.string.shortcut_change_sound_mode),
+              resources.getString(R.string.shortcut_value_change_sound_mode),
+              TYPE_ACTION_ITEM));
+      builder.add(
+          new ActionItem(
+              resources.getString(R.string.shortcut_toggle_do_not_disturb),
+              resources.getString(R.string.shortcut_value_toggle_do_not_disturb),
+              TYPE_ACTION_ITEM));
+    }
+
     builder.add(
         new ActionItem(
             resources.getString(R.string.shortcut_inspect_item),

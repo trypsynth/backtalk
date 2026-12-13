@@ -787,7 +787,6 @@
   <string name="voice_commands_open_backtalk_settings">Otwórz ustawienia Backtalka</string>
   <string name="voice_commands_dnd_on">Tryb „Nie przeszkadzać” włączony</string>
   <string name="voice_commands_dnd_off">Tryb „Nie przeszkadzać” wyłączony</string>
-  <string name="voice_commands_dnd_permission_required">Aby użyć tego polecenia głosowego, zezwól Backtalkowi na sterowanie trybem „Nie przeszkadzać”.</string>
   <string name="voice_commands_opening_settings">Otwieranie ustawień systemowych</string>
   <string name="voice_commands_opening_backtalk_settings">Otwieranie ustawień Backtalka</string>
   <string name="voice_commands_volume_set">Głośność multimediów: %1$d%%</string>

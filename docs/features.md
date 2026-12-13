@@ -338,6 +338,15 @@ To set what's said and in what order, go to Status readout.
 
 To hear the name of the Wi-Fi network, allow location access when Backtalk asks.
 
+### Sound mode and Do Not Disturb
+
+Two gesture actions change these without opening Quick Settings. They aren't assigned to a gesture by default:
+
+*   Change sound mode goes from ring to vibrate to silent, and back to ring. When an app makes the phone silent, Android usually turns on Do Not Disturb too. Backtalk tells you when that happens, and the next ring mode turns it off again.
+*   Turn Do Not Disturb on or off.
+
+The first time that silent or Do Not Disturb is needed, Backtalk opens the Android screen where you give it Do Not Disturb access.
+
 ### Gestures for one app
 
 A gesture can do something different in one app. For example, swipe right can move to the next item everywhere, and read from the top in your e-book reader.

@@ -55,4 +55,15 @@
     <string name="status_item_airplane_mode" tools:ignore="MissingTranslation">Airplane mode</string>
     <!-- Status readout settings: summary of the airplane mode item. [CHAR LIMIT=NONE] -->
     <string name="status_item_airplane_mode_summary" tools:ignore="MissingTranslation">Only when airplane mode is on</string>
+
+    <!-- Gesture action: goes from ring to vibrate to silent, and back to ring. [CHAR LIMIT=50] -->
+    <string name="shortcut_change_sound_mode" tools:ignore="MissingTranslation">Change sound mode</string>
+    <!-- Gesture action: turns Do Not Disturb on if it is off, and off if it is on. [CHAR LIMIT=50] -->
+    <string name="shortcut_toggle_do_not_disturb" tools:ignore="MissingTranslation">Turn Do Not Disturb on or off</string>
+    <!-- Spoken when the sound mode gesture sets the phone to ring. [CHAR LIMIT=NONE] -->
+    <string name="sound_mode_ring" tools:ignore="MissingTranslation">Ring</string>
+    <!-- Spoken when Android didn't let Backtalk turn Do Not Disturb off, for example because a schedule turned it on. [CHAR LIMIT=NONE] -->
+    <string name="do_not_disturb_still_on" tools:ignore="MissingTranslation">Do Not Disturb is still on. Turn it off in Quick Settings.</string>
+    <!-- Spoken as the screen opens where Backtalk can be allowed to change Do Not Disturb and silent mode. [CHAR LIMIT=NONE] -->
+    <string name="do_not_disturb_access_needed" tools:ignore="MissingTranslation">To use this, turn on Do Not Disturb access for Backtalk</string>
 </resources>

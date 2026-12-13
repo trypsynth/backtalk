@@ -6,6 +6,8 @@ When you make a change that users will notice, add a line for it to the top sect
 
 ## 0.3.0
 
+- Two new gesture actions: Change sound mode, which goes from ring to vibrate to silent, and Turn Do Not Disturb on or off. Assign them in the Gestures settings.
+- The voice command that turns off Do Not Disturb now also works when you turned it on yourself, on Android 15 and later. Before, Backtalk said that it was off, but it stayed on.
 - When a swipe scrolls a list up or down, Backtalk says the next item as soon as it's on the screen, instead of waiting for the list to stop. In many lists, that took over half a second. This needs Android 14 or later.
 - Swiping through Android's main settings page no longer skips items when the page scrolls, such as Storage and Battery when you swipe left. This also needs Android 14 or later.
 - A loading spinner, such as the one when you add a Google account, no longer makes Backtalk go silent until it restarts. It happened with Low-latency audio on.

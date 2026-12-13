@@ -17,7 +17,6 @@
 package com.google.android.accessibility.talkback.actor.voicecommands
 
 import android.accessibilityservice.AccessibilityService
-import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
@@ -26,6 +25,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import com.google.android.accessibility.talkback.Feedback
 import com.google.android.accessibility.talkback.Pipeline
 import com.google.android.accessibility.talkback.R
+import com.google.android.accessibility.talkback.actor.SoundModes
 import com.google.android.accessibility.talkback.actor.voicecommands.VoiceCommandActor.RECOGNITION_SPEECH_DELAY_MS
 import com.google.android.accessibility.talkback.monitor.BatteryMonitor
 import com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity
@@ -147,26 +147,8 @@ class SystemVoiceCommands(
   private fun handleDoNotDisturb(norm: String): Boolean {
     val isOn = dndDirection(norm) ?: return false
 
-    val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-    if (notificationManager != null) {
-      if (notificationManager.isNotificationPolicyAccessGranted) {
-        if (isOn) {
-          notificationManager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)
-          speakDelayed(context.getString(R.string.voice_commands_dnd_on))
-        } else {
-          notificationManager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
-          speakDelayed(context.getString(R.string.voice_commands_dnd_off))
-        }
-      } else {
-        speakDelayed(context.getString(R.string.voice_commands_dnd_permission_required))
-        val intent = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS).apply {
-          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(intent)
-      }
-      return true
-    }
-    return false
+    speakDelayed(SoundModes.setDoNotDisturb(context, isOn))
+    return true
   }
 
   private fun handleStatusAndBattery(norm: String): Boolean {
