@@ -29,6 +29,7 @@
     <string name="pref_development_builds_key" translatable="false">pref_development_builds</string>
     <string name="pref_whats_new_key" translatable="false">pref_whats_new_key</string>
     <string name="pref_show_exit_watermark_key">pref_show_exit_watermark</string>
+    <string name="pref_resume_on_screen_on_key" translatable="false">pref_resume_on_screen_on</string>
     <string name="pref_speech_rate_key">pref_rate_volume</string>
     <string name="pref_speech_rate_seekbar_key_int">pref_speech_rate_seekbar_key_int</string>
     <string name="pref_speech_pitch_key">pref_pitch_volume</string>
@@ -1579,6 +1580,7 @@
     <bool name="pref_auto_update_check_default">true</bool>
     <bool name="pref_development_builds_default">false</bool>
     <bool name="pref_show_exit_watermark_default">true</bool>
+    <bool name="pref_resume_on_screen_on_default">false</bool>
     <bool name="pref_cache_keyboard_keys_default">false</bool>
     <bool name="pref_vibration_default">true</bool>
     <bool name="pref_soundback_default">true</bool>

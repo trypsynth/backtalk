@@ -11,5 +11,8 @@
     <string name="dialog_button_pause_backtalk">Pozastavit</string>
     <string name="dialog_message_pause_backtalk">Když je Backtalk pozastaven, nemluví ani nereaguje na gesta a obrazovka funguje, jako by nebyl zapnutý žádný odečítač obrazovky.</string>
     <string name="message_resume_manual">Pro obnovení klepněte na oznámení Backtalk je pozastaven nebo třikrát rychle stiskněte tlačítko snížení hlasitosti.</string>
+    <string name="message_resume_screen_on">Pro obnovení klepněte na oznámení Backtalk je pozastaven, třikrát rychle stiskněte tlačítko snížení hlasitosti nebo obrazovku vypněte a znovu zapněte.</string>
+    <string name="title_pref_resume_on_screen_on">Obnovit, když se zapne obrazovka</string>
+    <string name="summary_pref_resume_on_screen_on">Pokud je Backtalk pozastaven</string>
     <string name="message_resume_key_combo">Můžete také stisknout <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
 </resources>

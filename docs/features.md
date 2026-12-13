@@ -578,7 +578,7 @@ To resume, do one of these:
 *   Select the "Backtalk is paused" notification.
 *   Press the keyboard shortcut again.
 
-Backtalk stays paused when the screen turns off and on, and when the phone is locked.
+Backtalk stays paused when the screen turns off and on, and when the phone is locked. To make it resume when the screen turns on, turn on Advanced settings > Resume when the screen turns on.
 
 ## Calls
 

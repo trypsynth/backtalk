@@ -4,6 +4,11 @@
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
       android:key="@string/pref_category_controls_key">
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_resume_on_screen_on_default"
+        android:key="@string/pref_resume_on_screen_on_key"
+        android:summary="@string/summary_pref_resume_on_screen_on"
+        android:title="@string/title_pref_resume_on_screen_on"/>
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_show_exit_watermark_default"
         android:key="@string/pref_show_exit_watermark_key"
         android:summary="@string/summary_pref_show_exit_watermark"

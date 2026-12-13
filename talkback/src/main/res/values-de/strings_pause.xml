@@ -27,6 +27,9 @@
     <string name="dialog_message_pause_backtalk">Während Backtalk pausiert ist, spricht es nicht und reagiert nicht auf Gesten. Der Bildschirm funktioniert so, als wäre kein Screenreader aktiv.</string>
     <!-- How to resume Backtalk when it only resumes from the notification or a shortcut. [CHAR LIMIT=NONE] -->
     <string name="message_resume_manual">Zum Fortsetzen die Benachrichtigung „Backtalk ist pausiert“ antippen oder die Leisertaste dreimal schnell drücken.</string>
+    <string name="message_resume_screen_on">Zum Fortsetzen die Benachrichtigung „Backtalk ist pausiert“ antippen, die Leisertaste dreimal schnell drücken oder den Bildschirm aus- und wieder einschalten.</string>
+    <string name="title_pref_resume_on_screen_on">Fortsetzen, wenn der Bildschirm eingeschaltet wird</string>
+    <string name="summary_pref_resume_on_screen_on">Wenn Backtalk pausiert ist</string>
     <!-- Added to the pause dialog when a keyboard shortcut is set for pausing and resuming Backtalk. [CHAR LIMIT=NONE] -->
     <string name="message_resume_key_combo">Du kannst auch <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g> drücken.</string>
 

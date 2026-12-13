@@ -27,6 +27,9 @@
     <string name="dialog_message_pause_backtalk">Backtalk 暂停期间不会说话或响应手势，屏幕如同没有开启屏幕阅读器。</string>
     <!-- How to resume Backtalk when it only resumes from the notification or a shortcut. [CHAR LIMIT=NONE] -->
     <string name="message_resume_manual">要恢复，请点按“Backtalk 已暂停”通知或快速按三下音量减。</string>
+    <string name="message_resume_screen_on">要恢复，请点按“Backtalk 已暂停”通知、快速按三下音量减，或关闭再打开屏幕。</string>
+    <string name="title_pref_resume_on_screen_on">屏幕亮起时恢复</string>
+    <string name="summary_pref_resume_on_screen_on">当 Backtalk 已暂停时</string>
     <!-- Added to the pause dialog when a keyboard shortcut is set for pausing and resuming Backtalk. [CHAR LIMIT=NONE] -->
     <string name="message_resume_key_combo">你也可以按 <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>。</string>
 

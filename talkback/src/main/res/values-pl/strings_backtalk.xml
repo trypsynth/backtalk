@@ -318,6 +318,9 @@
   <string name="dialog_button_pause_backtalk">Wstrzymaj</string>
   <string name="dialog_message_pause_backtalk">Po wstrzymaniu Backtalk nie odczytuje treści ani nie reaguje na gesty. Ekran obsługuje się tak, jak przy wyłączonym czytniku ekranu.</string>
   <string name="message_resume_manual">Aby wznowić Backtalka, kliknij powiadomienie „Backtalk jest wstrzymany” lub szybko naciśnij 3 razy przycisk zmniejszania głośności.</string>
+  <string name="message_resume_screen_on">Aby wznowić Backtalka, kliknij powiadomienie „Backtalk jest wstrzymany”, szybko naciśnij 3 razy przycisk zmniejszania głośności lub wyłącz i ponownie włącz ekran.</string>
+  <string name="title_pref_resume_on_screen_on">Wznawiaj po włączeniu ekranu</string>
+  <string name="summary_pref_resume_on_screen_on">Jeśli Backtalk jest wstrzymany</string>
   <string name="message_resume_key_combo">Możesz też nacisnąć <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
   <string name="title_pref_scripts">Skrypty</string>
   <string name="summary_pref_scripts">Zmieniaj sposób działania Backtalka w aplikacjach</string>

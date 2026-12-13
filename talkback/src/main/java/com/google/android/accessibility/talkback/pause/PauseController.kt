@@ -39,6 +39,7 @@ import com.google.android.accessibility.talkback.keyboard.KeyCombo
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager
 import com.google.android.accessibility.talkback.keyboard.KeyComboModel
 import com.google.android.accessibility.utils.Performance
+import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE
 import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_PHONE_CALL_ACTIVE
@@ -52,7 +53,8 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils
  * gestures and all its feedback. The service stays bound, so resuming is instant.
  *
  * Backtalk resumes from the ongoing notification, the pause keyboard shortcut, or three quick
- * presses of volume down, and from nothing else, so that it's always clear whether it is paused.
+ * presses of volume down. With a setting that's off by default, it also resumes when the screen
+ * turns on. Otherwise nothing else resumes it, so that it's always clear whether it is paused.
  *
  * The pause lives only in memory. If the service restarts while paused, Backtalk starts unpaused,
  * because a screen reader stuck paused after a crash would leave the user with no way back.
@@ -93,7 +95,10 @@ class PauseController(
   private val receiver =
     object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == ACTION_RESUME) resume()
+        when (intent.action) {
+          ACTION_RESUME -> resume()
+          Intent.ACTION_SCREEN_ON -> if (resumesOnScreenOn()) resume()
+        }
       }
     }
 
@@ -253,8 +258,20 @@ class PauseController(
     }
   }
 
+  private fun resumesOnScreenOn(): Boolean =
+    SharedPreferencesUtils.getBooleanPref(
+      SharedPreferencesUtils.getSharedPreferences(service),
+      service.resources,
+      R.string.pref_resume_on_screen_on_key,
+      R.bool.pref_resume_on_screen_on_default,
+    )
+
   private fun howToResume(): String {
-    val message = service.getString(R.string.message_resume_manual)
+    val message =
+      service.getString(
+        if (resumesOnScreenOn()) R.string.message_resume_screen_on
+        else R.string.message_resume_manual
+      )
     val keyCombo = pauseKeyCombo() ?: return message
     return message +
       " " +
@@ -283,7 +300,8 @@ class PauseController(
     if (receiverRegistered) {
       return
     }
-    val filter = IntentFilter(ACTION_RESUME)
+    val filter = IntentFilter(ACTION_RESUME).apply { addAction(Intent.ACTION_SCREEN_ON) }
+    // System broadcasts still arrive at a receiver that is not exported.
     ContextCompat.registerReceiver(service, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     receiverRegistered = true
   }
