@@ -32,9 +32,17 @@ A busy app can send hundreds of accessibility events at once. If a screen reader
 
 ### Scroll events are rate limited
 
-Android sends scroll events at most about every 100 ms. If a screen reader waits for the last scroll event before it looks for the next item, each swipe that scrolls a list is slow. On Android 14 and later, Backtalk checks once per frame where the item that it left is. It searches for the next item when that item stops moving.
+Android sends scroll events at most about every 100 ms. If a screen reader waits for the last scroll event before it looks for the next item, each swipe that scrolls a list is slow. On Android 14 and later, Backtalk checks once per frame where the item that it left is.
 
-Backtalk doesn't search while a list still moves. A list reuses the rows that leave the screen for the rows that come in, so a search during the scroll can miss an item.
+### A list reuses its rows while it scrolls
+
+A list reuses the rows that leave the screen for the rows that come in, so a search of the whole list during a scroll can miss an item. The search is also slow, because a list that's scrolling answers about once a frame.
+
+While a list scrolls up or down, Backtalk only looks at the row next to the item that it left. It moves focus there as soon as the whole row is on the screen. It does this only while the item that it left moves steadily the way the list scrolls, which shows that its row still holds the same item. Otherwise, Backtalk searches when that item stops moving.
+
+### A list scrolls past the next item
+
+A list inside another view that scrolls can count all its rows as one page. One example is Android's main settings page. A scroll then goes past the next item. When a scroll would carry the focused item off the screen, Backtalk stops the scroll.
 
 ### A list keeps scrolling after focus moves
 
