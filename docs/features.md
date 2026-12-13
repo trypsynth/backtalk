@@ -312,6 +312,14 @@ Keep turning to move further. If you often go past the reading control that you 
 
 The rotor also works in the [braille keyboard](#braille-keyboard).
 
+### Order of reading controls
+
+To put the reading controls in the order that you want, go to Reading controls > Order of reading controls. Use the Move up and Move down actions, or double-tap and hold a reading control and then drag it. The rotor and the gestures for the next and previous reading control follow this order.
+
+The list has the reading controls that are turned on, and those that your scripts add. A reading control that you turn off keeps its place for when you turn it on again. To go back to the default order, select Restore default order at the end of the list.
+
+This setting isn't on watches.
+
 ### Swipe and hold
 
 Each one-finger swipe has a second form. Swipe, keep your finger still for a moment, and then lift it. This doubles the number of one-finger gestures.

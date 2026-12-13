@@ -440,6 +440,11 @@ public class SelectorController implements UserInputEventListener {
       this.defaultValueResId = defaultValueResId;
     }
 
+    /** The preference key of the filter in the selector settings page. */
+    public int getPrefKeyResId() {
+      return prefKeyResId;
+    }
+
     /** Returns a Setting associated with the given preference value. */
     public static @Nullable Setting getSettingFromPrefValue(Context context, String prefValue) {
       for (Setting setting : values()) {
@@ -768,7 +773,25 @@ public class SelectorController implements UserInputEventListener {
     this.selectorEventNotifier = selectorEventNotifier;
     this.volumeMonitor = volumeMonitor;
 
-    // Initialize hidden Setting List. (no Setting should be hidden by v13.1).
+    hiddenSettings = findHiddenSettings(context);
+
+    // Initialize contextual Setting List by priority. The earlier the setting is added, the higher
+    // the priority is.
+    ImmutableList.Builder<ContextualSetting> contextualSettingsBuilder = ImmutableList.builder();
+    contextualSettingsBuilder.add(new RowColumnGranularity(collectionState, actorState));
+    contextualSettingsBuilder.add(new AdjustableWidgetSetting());
+    contextualSettingsBuilder.add(new ActionsSetting(nodeMenuCreator, accessibilityFocusMonitor));
+    contextualSettingsBuilder.add(new TypoGranularity(accessibilityFocusMonitor));
+    contextualSettings = contextualSettingsBuilder.build();
+
+    resetActionMenuToDefault();
+
+    prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+  }
+
+  /** Returns the settings that this device or version doesn't have. */
+  private static ImmutableList<Setting> findHiddenSettings(Context context) {
     ImmutableList.Builder<Setting> hiddenSettingsBuilder = ImmutableList.builder();
     if (FormFactorUtils.isAndroidWear()) {
       hiddenSettingsBuilder.add(GRANULARITY_TYPO);
@@ -793,21 +816,26 @@ public class SelectorController implements UserInputEventListener {
     if (!FeatureFlagReader.typingFocusTimeout(context)) {
       hiddenSettingsBuilder.add(CHANGE_TYPING_FOCUS_LATENCY);
     }
-    hiddenSettings = hiddenSettingsBuilder.build();
+    return hiddenSettingsBuilder.build();
+  }
 
-    // Initialize contextual Setting List by priority. The earlier the setting is added, the higher
-    // the priority is.
-    ImmutableList.Builder<ContextualSetting> contextualSettingsBuilder = ImmutableList.builder();
-    contextualSettingsBuilder.add(new RowColumnGranularity(collectionState, actorState));
-    contextualSettingsBuilder.add(new AdjustableWidgetSetting());
-    contextualSettingsBuilder.add(new ActionsSetting(nodeMenuCreator, accessibilityFocusMonitor));
-    contextualSettingsBuilder.add(new TypoGranularity(accessibilityFocusMonitor));
-    contextualSettings = contextualSettingsBuilder.build();
+  /** Returns the reading controls that the user turned on, for the settings. */
+  public static ImmutableList<Setting> settingsTurnedOn(Context context) {
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    ImmutableList<Setting> hiddenSettings = findHiddenSettings(context);
+    ImmutableList.Builder<Setting> settings = ImmutableList.builder();
+    for (Setting setting : SELECTOR_SETTINGS) {
+      if (!hiddenSettings.contains(setting) && isTurnedOn(context, prefs, setting)) {
+        settings.add(setting);
+      }
+    }
+    return settings.build();
+  }
 
-    resetActionMenuToDefault();
-
-    prefs = SharedPreferencesUtils.getSharedPreferences(context);
-    prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+  private static boolean isTurnedOn(Context context, SharedPreferences prefs, Setting setting) {
+    return prefs.getBoolean(
+        context.getString(setting.prefKeyResId),
+        context.getResources().getBoolean(setting.defaultValueResId));
   }
 
   /** Gets the Setting for by granularity resources ID. */
@@ -1472,8 +1500,9 @@ public class SelectorController implements UserInputEventListener {
     lateSettingSwitch.runNow();
     List<Setting> settings = getFilteredSettings();
     List<ScriptReadingControl> controls = Scripts.readingControls();
+    List<String> order = ReadingControlOrder.sort(context, prefs, settings, controls);
 
-    int settingsSize = settings.size() + controls.size();
+    int settingsSize = order.size();
     if (settingsSize == 0) {
       return false;
     }
@@ -1481,9 +1510,10 @@ public class SelectorController implements UserInputEventListener {
     // Get the index of the selected setting.
     @Nullable ScriptReadingControl currentControl = currentScriptControl(controls);
     int index =
-        currentControl != null
-            ? settings.size() + controls.indexOf(currentControl)
-            : settings.indexOf(getCurrentSetting(context, prefs));
+        order.indexOf(
+            currentControl != null
+                ? currentControl.getKey()
+                : getCurrentSetting(context, prefs).name());
 
     // Only a sound theme gives this sound, so it plays nothing otherwise.
     pipeline.returnFeedback(
@@ -1507,13 +1537,20 @@ public class SelectorController implements UserInputEventListener {
         index = settingsSize - 1;
       }
     }
-    if (index < settings.size()) {
-      setCurrentSetting(eventId, settings.get(index), announceType, showOverlay);
-    } else {
-      selectScriptControl(
-          eventId, controls.get(index - settings.size()), announceType, showOverlay);
+    String selected = order.get(index);
+    for (ScriptReadingControl control : controls) {
+      if (control.getKey().equals(selected)) {
+        selectScriptControl(eventId, control, announceType, showOverlay);
+        return true;
+      }
     }
+    setCurrentSetting(eventId, Setting.valueOf(selected), announceType, showOverlay);
     return true;
+  }
+
+  /** Returns whether the selected reading control comes from a script. */
+  public boolean isScriptControlSelected() {
+    return currentScriptControl(Scripts.readingControls()) != null;
   }
 
   private @Nullable ScriptReadingControl currentScriptControl(
@@ -1624,11 +1661,8 @@ public class SelectorController implements UserInputEventListener {
 
   /** Returns whether the {@link Setting} is available or not. */
   private boolean allowedSetting(Setting setting, @Nullable AccessibilityNodeInfoCompat node) {
-    String preferenceKey = context.getString(setting.prefKeyResId);
-
     // Check if the SwitchPreference is on for this setting.
-    if (!prefs.getBoolean(
-        preferenceKey, context.getResources().getBoolean(setting.defaultValueResId))) {
+    if (!isTurnedOn(context, prefs, setting)) {
       return false;
     }
 

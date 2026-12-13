@@ -294,13 +294,13 @@ class ScriptManager(
 
   override fun readingControls(): List<ScriptReadingControl> =
     bindings.controls.map { bound ->
-      val key = "${bound.runtime.id}/${bound.command.id}"
+      val key = ScriptBindings.controlKey(bound.runtime.id, bound.command)
       ScriptReadingControl(key, bound.command.title) { isNext ->
         runCommand(bound, "control", direction = if (isNext) "next" else "previous")
       }
     } +
       bindings.navigation.map { bound ->
-        val key = "${bound.runtime.id}/navigation/${bound.index}"
+        val key = ScriptBindings.navigationKey(bound.runtime.id, bound.index)
         ScriptReadingControl(key, bound.navigation.title) { isNext ->
           // The search visits every item on screen, so it stays off the main thread.
           onScriptThread {

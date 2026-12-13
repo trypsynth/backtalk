@@ -314,7 +314,7 @@ commands: [
 *   `gesture` is a gesture name or a list of them. The names are in [Gestures](#gestures).
 *   `keys` is keys or a list. Keys start with `backtalk`, Backtalk's modifier key, then any of `shift`, `ctrl`, `alt`, and `meta`, then a key: `'backtalk+shift+n'`. A second key can follow a comma: `'backtalk+t, s'`.
 *   `menu: true` adds the command to the Backtalk menu.
-*   `control: true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`.
+*   `control: true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`. It comes after Backtalk's own reading controls, until the user moves it in Reading controls > Order of reading controls.
 *   `voice` is a voice phrase or a list of phrases that trigger the command when spoken.
 
 Commands need the `input` permission. The user can turn each gesture, key, and voice trigger off on the script's page, or assign others. While a script runs, its gestures, keys, and exact or wildcard voice commands come before Backtalk's built-in actions (except call commands and the gesture assigned to "Turn all scripts on or off"); fuzzy voice matches run if Backtalk's built-in commands find nothing.

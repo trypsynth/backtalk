@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:key="@string/pref_category_manage_selector_menu_key">
+    <!-- Order of reading controls -->
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.preference.base.ReadingControlOrderFragment"
+        android:key="@string/pref_selector_order_key"
+        android:persistent="false"
+        android:summary="@string/summary_pref_selector_order"
+        android:title="@string/title_pref_selector_order" />
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
         android:key="@string/pref_show_selector_menu_reading_control_category_key"
         android:title="@string/menu_category_reading_controls">

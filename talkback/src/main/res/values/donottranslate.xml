@@ -376,6 +376,7 @@
 
     <string name="pref_manage_customize_menus_key" translatable="false">pref_manage_customize_menus</string>
     <string name="pref_category_manage_context_menu_key" translatable="false">pref_category_manage_context_menu</string>
+    <string name="pref_selector_order_key" translatable="false">pref_selector_order</string>
     <string name="pref_category_manage_selector_menu_key" translatable="false">pref_category_manage_selector_menu</string>
     <string name="pref_radial_menu_key" translatable="false">pref_radial_menu</string>
     <string name="pref_category_navigation_options_menu_key" translatable="false">pref_category_manage_navigation_options_menu</string>

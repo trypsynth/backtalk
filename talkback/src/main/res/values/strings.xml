@@ -2646,6 +2646,22 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
     <string name="template_item_details_order_dropped">Dropped <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
     <!-- Order of item details settings: text below the list that explains how to reorder it. [CHAR LIMIT=NONE] -->
     <string name="item_details_order_footer">Backtalk says an item\'s details in this order. To change it, touch and hold a detail, then drag it up or down. With Backtalk on, double-tap and hold, then drag. You can also use the Move up and Move down actions.</string>
+    <!-- Reading controls settings: opens the list that changes the order of the reading controls. [CHAR LIMIT=60] -->
+    <string name="title_pref_selector_order">Order of reading controls</string>
+    <!-- Reading controls settings: summary of the order of the reading controls. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_selector_order">Change which reading control comes next</string>
+    <!-- Order of reading controls settings: text below the list that explains how to reorder it. [CHAR LIMIT=NONE] -->
+    <string name="reading_control_order_footer">Backtalk goes through the reading controls in this order. Only the ones that are turned on are in the list, and some of them appear only where they\'re useful. To change the order, touch and hold a reading control, then drag it up or down. With Backtalk on, double-tap and hold, then drag. You can also use the Move up and Move down actions.</string>
+    <!-- Settings lists that can be reordered: button that goes back to the default order. [CHAR LIMIT=60] -->
+    <string name="restore_default_order">Restore default order</string>
+    <!-- Settings lists that can be reordered: title of the dialog that confirms going back to the default order. [CHAR LIMIT=60] -->
+    <string name="restore_default_order_dialog_title">Restore default order?</string>
+    <!-- Order of reading controls settings: message of the dialog that confirms going back to the default order. [CHAR LIMIT=NONE] -->
+    <string name="restore_reading_control_order_dialog_message">You will lose the order that you made. The reading controls that you turned on or off don\'t change.</string>
+    <!-- Settings lists that can be reordered: button that confirms going back to the default order. [CHAR LIMIT=20] -->
+    <string name="restore_default_order_dialog_button">Restore</string>
+    <!-- Settings lists that can be reordered: spoken after going back to the default order. [CHAR LIMIT=NONE] -->
+    <string name="default_order_restored">Default order restored</string>
 
     <!-- Label for preference specifying that TalkBack should announce time in the format used by the paired device. [CHAR LIMIT=120] -->
     <string name="pref_time_feedback_format_entries_default">Use device time format</string>

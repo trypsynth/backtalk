@@ -308,8 +308,11 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
     do {
       selectorController.selectPreviousOrNextSettingWithoutOverlay(
           EVENT_ID_UNTRACKED, AnnounceType.DESCRIPTION, isNext);
-    } while (!VALID_GRANULARITIES.contains(SelectorController.getCurrentSetting(service))
-        && current != SelectorController.getCurrentSetting(service));
+      // A script's control doesn't work here. It leaves the current setting as it was, so it doesn't
+      // mean that every control was tried.
+    } while (selectorController.isScriptControlSelected()
+        || (!VALID_GRANULARITIES.contains(SelectorController.getCurrentSetting(service))
+            && current != SelectorController.getCurrentSetting(service)));
     return true;
   }
 

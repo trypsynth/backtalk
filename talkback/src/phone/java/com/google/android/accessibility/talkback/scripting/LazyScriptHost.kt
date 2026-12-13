@@ -209,6 +209,10 @@ class LazyScriptHost(
   override fun readingControls(): List<ScriptReadingControl> =
     manager?.readingControls().orEmpty()
 
+  override fun allReadingControls(): List<Pair<String, String>> =
+    if (unavailable || store.allOff) emptyList()
+    else ScriptBindings.readingControls(store.all().filter { it.enabled }, store)
+
   override fun itemActions(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> =
     manager?.itemActions(node).orEmpty()
 

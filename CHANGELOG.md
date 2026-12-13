@@ -7,6 +7,7 @@ When you make a change that users will notice, add a line for it to the top sect
 ## 0.3.0
 
 - The rotor now works in the braille keyboard. Turn two fingers to select a reading control, and then swipe up or down to use it.
+- You can change the order of the reading controls, including those that scripts add. Go to Reading controls > Order of reading controls. Restore default order is at the end of the list.
 
 ## 0.2.1
 

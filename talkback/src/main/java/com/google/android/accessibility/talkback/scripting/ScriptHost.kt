@@ -78,6 +78,12 @@ interface ScriptHost {
 
   fun readingControls(): List<ScriptReadingControl>
 
+  /**
+   * The key and title of every reading control that scripts add, also those of scripts for an app
+   * that isn't in front, for the settings.
+   */
+  fun allReadingControls(): List<Pair<String, String>> = emptyList()
+
   fun itemActions(node: AccessibilityNodeInfoCompat): List<ScriptItemAction>
 
   /**
@@ -286,6 +292,8 @@ object Scripts {
 
   @JvmStatic
   fun readingControls(): List<ScriptReadingControl> = host?.readingControls().orEmpty()
+
+  fun allReadingControls(): List<Pair<String, String>> = host?.allReadingControls().orEmpty()
 
   @JvmStatic
   fun onVoiceCommand(command: String, fuzzyOnly: Boolean, fallback: Runnable): Boolean =

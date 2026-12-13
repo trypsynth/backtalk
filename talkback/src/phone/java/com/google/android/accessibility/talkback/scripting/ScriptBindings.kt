@@ -35,6 +35,31 @@ private constructor(
   companion object {
     val EMPTY = ScriptBindings(emptyMap(), emptyMap(), emptyList(), emptyList(), emptyList(), emptyMap())
 
+    fun controlKey(id: String, command: ScriptCommand) = "$id/${command.id}"
+
+    fun navigationKey(id: String, index: Int) = "$id/navigation/$index"
+
+    /** The key and title of the reading controls that [scripts] add, whether they run or not. */
+    fun readingControls(
+      scripts: List<InstalledScript>,
+      store: ScriptStore,
+    ): List<Pair<String, String>> {
+      val allowed = scripts.filter { it.has(ScriptPermission.INPUT) }
+      return allowed.flatMap { script ->
+        script.manifest.commands
+          .filter { command ->
+            CommandBinding.ReadingControl in store.bindingsOf(script.id, command) &&
+              store.isBindingOn(script.id, command.id, CommandBinding.ReadingControl)
+          }
+          .map { controlKey(script.id, it) to it.title }
+      } +
+        allowed.flatMap { script ->
+          script.manifest.navigation.mapIndexed { index, item ->
+            navigationKey(script.id, index) to item.title
+          }
+        }
+    }
+
     fun of(runtimes: List<ScriptRuntime>, store: ScriptStore): ScriptBindings {
       val gestures = HashMap<String, BoundCommand>()
       val keys = HashMap<ScriptInput.Keys, BoundCommand>()
