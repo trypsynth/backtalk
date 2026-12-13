@@ -23,6 +23,7 @@ import com.google.android.accessibility.utils.output.FeedbackController
 /** Stored settings for control sounds. They are off by default. */
 object ControlSoundsSettings {
   const val PREF_ON = "pref_control_sounds"
+  const val PREF_SPEAK_ROLES = "pref_control_sounds_speak_roles"
   const val PREF_3D = "pref_control_sounds_3d"
 
   const val VALUE_3D_WITH_HEADPHONES = "headphones"
@@ -30,6 +31,10 @@ object ControlSoundsSettings {
   const val VALUE_3D_NEVER = "never"
 
   @JvmStatic fun isOn(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_ON, false)
+
+  /** Whether to still say "button" and the like when a control's sound plays. */
+  @JvmStatic
+  fun speakRoles(prefs: SharedPreferences): Boolean = prefs.getBoolean(PREF_SPEAK_ROLES, false)
 
   /** How control sounds are placed, as a [FeedbackController] spatial mode. */
   @JvmStatic

@@ -271,6 +271,8 @@ To turn this on, go to Sound and vibration > Sound themes, and turn on Control s
 
 The sounds come from the sound theme that you're using. If the theme has no sound for a kind of control, Backtalk plays the usual focus sound and says the kind of control.
 
+To hear the sound and the word together, turn on "Still say the kind of control" in Sound and vibration. It's off by default, and it applies to every sound theme.
+
 ### 3D audio
 
 With control sounds on, each sound comes from where the item is on the screen. An item on the left sounds from the left, and an item near the top sounds from higher up.

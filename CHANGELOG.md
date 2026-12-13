@@ -8,6 +8,7 @@ When you make a change that users will notice, add a line for it to the top sect
 
 - Scripts can ask whether an incoming call rings with `backtalk.device.isRinging()`, for example to keep quiet while a locked phone rings.
 - Rotor turn per step has two smaller steps, 5 and 10 degrees, for example to change the volume quickly with a two-finger turn.
+- Still say the kind of control is back in Sound and vibration. Turn it on to hear a control's sound and the word for it, such as button. If you had it on before, it's on again.
 
 ## 0.2.0
 
