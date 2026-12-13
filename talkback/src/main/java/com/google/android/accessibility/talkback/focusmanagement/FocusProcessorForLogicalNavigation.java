@@ -188,6 +188,9 @@ public class FocusProcessorForLogicalNavigation {
   private static final long EARLY_SCROLL_RETRY_MS = 16;
   private static final int EARLY_SCROLL_SETTLED_CHECKS = 3;
   private static final int EARLY_SCROLL_MAX_CHECKS = 40;
+  // How often a scroll is stopped from carrying the item focused during it off the screen. Once is
+  // enough, unless the list goes on scrolling.
+  private static final int MAX_TIMES_KEPT_ON_SCREEN = 2;
 
   // Checks whether a page scroll has already moved the list, before its scroll event arrives.
   private final Handler earlyScrollCheckHandler = new Handler(Looper.getMainLooper());
@@ -196,6 +199,8 @@ public class FocusProcessorForLogicalNavigation {
   // come meanwhile wait for it: the list reuses the focused row for another item as it scrolls, so
   // a swipe from that row would move on from the wrong item.
   private @Nullable AutoScrollCallback pageScrollCallback;
+  // The page scroll whose item was focused while the list was still moving, until the list stops.
+  private @Nullable AutoScrollCallback settlingCallback;
   private final ArrayDeque<Pair<NavigationAction, EventId>> swipesAfterPageScroll =
       new ArrayDeque<>();
   private static final int MAX_SWIPES_AFTER_PAGE_SCROLL = 3;
@@ -205,6 +210,7 @@ public class FocusProcessorForLogicalNavigation {
       () -> {
         LogUtils.w(TAG, "Stopped waiting for the page scroll");
         pageScrollCallback = null;
+        settlingCallback = null;
         runSwipesAfterPageScroll();
       };
 
@@ -2786,82 +2792,265 @@ public class FocusProcessorForLogicalNavigation {
       AutoScrollCallback callback = scrollCallback;
       AccessibilityNodeInfoCompat scrollable = scrollableNodeInfo.getNode();
       earlyScrollCheckHandler.post(
-          () ->
-              checkScrollEarly(
-                  callback,
-                  scrollable,
-                  pivotBefore,
-                  /* lastBounds= */ null,
-                  /* unchangedChecks= */ 0,
-                  eventId,
-                  /* checksLeft= */ EARLY_SCROLL_MAX_CHECKS));
+          new PageScrollCheck(
+              callback, scrollable, pivotBefore, supportedNavigationAction, eventId));
     }
     return scrolled;
   }
 
   /**
-   * Continues the navigation as soon as the list has stopped scrolling, instead of waiting for the
-   * last scroll event. Android sends scroll events at most every 100 ms, and TalkBack then waits
-   * another 110 ms in case more come. This checks every {@link #EARLY_SCROLL_RETRY_MS} where the
-   * pivot is, and goes on once it has moved and then stayed put for {@link
-   * #EARLY_SCROLL_SETTLED_CHECKS} checks in a row.
+   * Continues the navigation without waiting for the last scroll event. Android sends scroll events
+   * at most every 100 ms, and TalkBack then waits another 110 ms in case more come. This checks
+   * every {@link #EARLY_SCROLL_RETRY_MS} where the pivot is.
    *
-   * <p>It doesn't go on while the list is still moving: a list reuses the views of rows that leave
-   * the screen for the rows that come in, so a search partway through the scroll can miss a row
-   * and skip it. If the pivot's row leaves the screen, or the list hasn't settled after {@code
-   * checksLeft} more checks, it leaves the navigation to the scroll event, which is ignored if this
-   * check already handled the scroll.
+   * <p>A list that scrolls up or down can take over half a second to stop, so the next item is
+   * focused while the list still moves, as soon as all of it is on the screen. A list reuses the
+   * views of rows that leave the screen for the rows that come in, so this is only done while the
+   * pivot moves steadily the way the list scrolls, which shows that its view still holds the same
+   * row. The next item is then in the row beside it, as a list never leaves out a row between two
+   * that it has. Looking only there matters: while a list scrolls, it answers about once a frame,
+   * so a search of the whole list would take longer than the scroll.
+   *
+   * <p>Otherwise, it goes on once the pivot has moved and then stayed put for {@link
+   * #EARLY_SCROLL_SETTLED_CHECKS} checks in a row. If the pivot's row leaves the screen, or the list
+   * hasn't settled after {@link #EARLY_SCROLL_MAX_CHECKS} checks, it leaves the navigation to the
+   * scroll event, which is ignored if this check already handled the scroll.
    */
-  private void checkScrollEarly(
-      AutoScrollCallback callback,
-      AccessibilityNodeInfoCompat scrollable,
-      Rect pivotBefore,
-      @Nullable Rect lastBounds,
-      int unchangedChecks,
-      EventId eventId,
-      int checksLeft) {
-    if (scrollCallback != callback) {
-      return;
+  private final class PageScrollCheck implements Runnable {
+    private final AutoScrollCallback callback;
+    private final AccessibilityNodeInfoCompat scrollable;
+    private final Rect pivotBefore;
+    private final NavigationAction action;
+    private final EventId eventId;
+
+    private int checksLeft = EARLY_SCROLL_MAX_CHECKS;
+    private int unchangedChecks = 0;
+    private @Nullable Rect lastBounds;
+    // Whether the pivot has only moved the way the list scrolls.
+    private boolean steady = true;
+    // The item that was focused while the list still moved.
+    private @Nullable AccessibilityNodeInfoCompat focused;
+    private int focusedHeight = 0;
+    private int timesKeptOnScreen = 0;
+
+    PageScrollCheck(
+        AutoScrollCallback callback,
+        AccessibilityNodeInfoCompat scrollable,
+        Rect pivotBefore,
+        NavigationAction action,
+        EventId eventId) {
+      this.callback = callback;
+      this.scrollable = scrollable;
+      this.pivotBefore = pivotBefore;
+      this.action = action;
+      this.eventId = eventId;
     }
-    AccessibilityNodeInfoCompat pivotNow = AccessibilityNodeInfoCompat.obtain(callback.pivot);
-    if (!pivotNow.refresh()) {
-      // The pivot's row has left the screen, so it can't show where the scroll stops.
-      LogUtils.d(TAG, "checkScrollEarly: pivot is gone, waiting for the scroll event");
-      return;
-    }
-    Rect bounds = new Rect();
-    pivotNow.getBoundsInScreen(bounds);
-    if (lastBounds == null && bounds.equals(pivotBefore)) {
-      // Not moving yet.
-      unchangedChecks = 0;
-    } else if (lastBounds != null && bounds.equals(lastBounds)) {
-      unchangedChecks++;
-    } else {
-      unchangedChecks = 0;
-      lastBounds = bounds;
-    }
-    if (unchangedChecks < EARLY_SCROLL_SETTLED_CHECKS) {
-      if (checksLeft > 0) {
-        Rect last = lastBounds;
-        int unchanged = unchangedChecks;
-        earlyScrollCheckHandler.postDelayed(
-            () ->
-                checkScrollEarly(
-                    callback, scrollable, pivotBefore, last, unchanged, eventId, checksLeft - 1),
-            EARLY_SCROLL_RETRY_MS);
+
+    @Override
+    public void run() {
+      if (focused != null ? settlingCallback != callback : scrollCallback != callback) {
+        return;
       }
-      return;
+      AccessibilityNodeInfoCompat followed =
+          AccessibilityNodeInfoCompat.obtain(focused != null ? focused : callback.pivot);
+      if (!followed.refresh()) {
+        // The row has left the screen, so it can't show where the scroll stops.
+        LogUtils.d(TAG, "PageScrollCheck: the row is gone");
+        if (focused != null) {
+          finishSettling();
+        }
+        return;
+      }
+      Rect bounds = new Rect();
+      followed.getBoundsInScreen(bounds);
+      if (focused != null) {
+        keepOnScreen(followed, bounds);
+      }
+      Rect previous = lastBounds == null ? pivotBefore : lastBounds;
+      if (bounds.equals(previous)) {
+        // If lastBounds is null, the list hasn't started to move yet.
+        unchangedChecks = lastBounds == null ? 0 : unchangedChecks + 1;
+      } else {
+        steady &= movesWithScroll(action.searchDirection, previous, bounds);
+        unchangedChecks = 0;
+        lastBounds = bounds;
+      }
+      if (unchangedChecks >= EARLY_SCROLL_SETTLED_CHECKS) {
+        if (focused != null) {
+          finishSettling();
+        } else {
+          finish(bounds);
+        }
+        return;
+      }
+      if (focused == null && lastBounds != null && steady) {
+        focusNextIfOnScreen(followed);
+      }
+      if (checksLeft-- > 0) {
+        earlyScrollCheckHandler.postDelayed(this, EARLY_SCROLL_RETRY_MS);
+      } else if (focused != null) {
+        finishSettling();
+      }
     }
-    int deltaX = pivotBefore.left - bounds.left;
-    int deltaY = pivotBefore.top - bounds.top;
-    LogUtils.d(TAG, "checkScrollEarly: scroll ended, deltaX=%s deltaY=%s", deltaX, deltaY);
-    // Android's node cache keeps the list's rows as they were until the scroll event reaches this
-    // thread, which can be up to 100 ms after the scroll ends, so read them from the app again.
-    if (BuildVersionUtils.isAtLeastU()) {
-      service.clearCachedSubtree(scrollable.unwrap());
+
+    /** Focuses the item after {@code pivot}, if the whole of its row is on the screen. */
+    private void focusNextIfOnScreen(AccessibilityNodeInfoCompat pivot) {
+      AccessibilityNodeInfoCompat next = findNextOnScreen(pivot);
+      // Check that the list hasn't reused the pivot's view meanwhile, and that nothing else has
+      // moved the focus.
+      if (next == null || !pivot.refresh() || !pivot.isAccessibilityFocused()) {
+        return;
+      }
+      Rect bounds = new Rect();
+      pivot.getBoundsInScreen(bounds);
+      steady &= movesWithScroll(action.searchDirection, lastBounds, bounds);
+      if (!steady) {
+        return;
+      }
+      LogUtils.d(TAG, "PageScrollCheck: next item is on the screen before the scroll ended");
+      focused = next;
+      settlingCallback = callback;
+      scrollCallback = null;
+      unchangedChecks = 0;
+      lastBounds = new Rect();
+      next.getBoundsInScreen(lastBounds);
+      focusedHeight = lastBounds.height();
+      setAccessibilityFocusInternal(
+          next,
+          NavigationAction.Builder.copy(action)
+              .setAutoScrollAttempt(action.autoScrollAttempt + 1)
+              .build(),
+          eventId);
     }
-    scrollable.refresh();
-    onAutoScrolled(scrollable, eventId, deltaX, deltaY);
+
+    /**
+     * Stops the scroll at the focused item if it is about to carry that item off the screen. A list
+     * inside another view that scrolls, as in Android's settings, can count all of its rows as one
+     * page, and scrolls past many of them.
+     */
+    private void keepOnScreen(AccessibilityNodeInfoCompat item, Rect bounds) {
+      if (timesKeptOnScreen < MAX_TIMES_KEPT_ON_SCREEN
+          && (!item.isVisibleToUser() || bounds.height() < focusedHeight)) {
+        LogUtils.d(TAG, "PageScrollCheck: the focused item is leaving the screen");
+        timesKeptOnScreen++;
+        showOnScreen(item, eventId);
+      }
+    }
+
+    /**
+     * Returns the item to focus in the row beside {@code pivot}, or null if not the whole of that
+     * row is on the screen, or if the pivot isn't itself a row or says which item comes next.
+     */
+    private @Nullable AccessibilityNodeInfoCompat findNextOnScreen(
+        AccessibilityNodeInfoCompat pivot) {
+      if (action.positionForScroll != null || setsTraversalOrder(pivot)) {
+        return null;
+      }
+      clearCachedRows();
+      AccessibilityNodeInfoCompat list = pivot.getParent();
+      if (list == null) {
+        return null;
+      }
+      boolean forward = action.searchDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+      // Look from the end that the scroll brings rows in at, as each row can take a frame to read.
+      int step = forward ? -1 : 1;
+      AccessibilityNodeInfoCompat row = null;
+      for (int i = forward ? list.getChildCount() - 1 : 0;
+          i >= 0 && i < list.getChildCount();
+          i += step) {
+        AccessibilityNodeInfoCompat child = list.getChild(i);
+        if (pivot.equals(child)) {
+          break;
+        }
+        row = child;
+      }
+      if (row == null || !row.isVisibleToUser() || setsTraversalOrder(row)) {
+        return null;
+      }
+      Rect listBounds = new Rect();
+      scrollable.getBoundsInScreen(listBounds);
+      Rect pivotBounds = new Rect();
+      pivot.getBoundsInScreen(pivotBounds);
+      Rect rowBounds = new Rect();
+      row.getBoundsInScreen(rowBounds);
+      if (!isWholeOnScreen(action.searchDirection, listBounds, rowBounds)) {
+        return null;
+      }
+      TraversalStrategy traversalStrategy =
+          TraversalStrategyUtils.getTraversalStrategy(row, focusFinder, action.searchDirection);
+      AccessibilityNodeInfoCompat next =
+          TraversalStrategyUtils.findFirstFocusInNodeTree(
+              traversalStrategy,
+              row,
+              action.searchDirection,
+              NavigationTarget.createNodeFilter(
+                  action.targetType, traversalStrategy.getSpeakingNodesCache()));
+      return next == null || Role.getRole(next) == Role.ROLE_WEB_VIEW ? null : next;
+    }
+
+    private static boolean setsTraversalOrder(AccessibilityNodeInfoCompat node) {
+      return node.getTraversalBefore() != null || node.getTraversalAfter() != null;
+    }
+
+    /** Continues the navigation now that the list has stopped with the pivot at {@code bounds}. */
+    private void finish(Rect bounds) {
+      int deltaX = pivotBefore.left - bounds.left;
+      int deltaY = pivotBefore.top - bounds.top;
+      LogUtils.d(TAG, "PageScrollCheck: scroll ended, deltaX=%s deltaY=%s", deltaX, deltaY);
+      clearCachedRows();
+      scrollable.refresh();
+      onAutoScrolled(scrollable, eventId, deltaX, deltaY);
+    }
+
+    /** Lets waiting swipes go ahead, now that the list has stopped after its item was focused. */
+    private void finishSettling() {
+      clearCachedRows();
+      settlingCallback = null;
+      endPageScroll(callback);
+    }
+
+    /**
+     * Android's node cache keeps the list's rows as they were until the scroll event reaches this
+     * thread, which can be up to 100 ms after the scroll ends, so read them from the app again.
+     */
+    private void clearCachedRows() {
+      if (BuildVersionUtils.isAtLeastU()) {
+        service.clearCachedSubtree(scrollable.unwrap());
+      }
+    }
+  }
+
+  /**
+   * Whether a row that went from {@code before} to {@code after} moved as a list that scrolls up or
+   * down for {@code searchDirection} moves its rows. A view that the list reuses for another row
+   * jumps the other way.
+   */
+  @VisibleForTesting
+  static boolean movesWithScroll(@SearchDirection int searchDirection, Rect before, Rect after) {
+    if (before.left != after.left) {
+      return false;
+    }
+    return switch (searchDirection) {
+      case TraversalStrategy.SEARCH_FOCUS_FORWARD ->
+          after.top <= before.top && after.bottom <= before.bottom;
+      case TraversalStrategy.SEARCH_FOCUS_BACKWARD ->
+          after.top >= before.top && after.bottom >= before.bottom;
+      default -> false;
+    };
+  }
+
+  /**
+   * Whether the whole of a row at {@code row} has come in at the edge of a list at {@code list}.
+   * Android cuts a row's bounds off at the list's edge, so a row that reaches it may go on past it.
+   */
+  @VisibleForTesting
+  static boolean isWholeOnScreen(@SearchDirection int searchDirection, Rect list, Rect row) {
+    if (row.isEmpty()) {
+      return false;
+    }
+    return searchDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD
+        ? row.bottom < list.bottom && row.top >= list.top
+        : row.top > list.top && row.bottom <= list.bottom;
   }
 
   /**
@@ -2979,9 +3168,13 @@ public class FocusProcessorForLogicalNavigation {
     }
   }
 
-  /** Whether a swipe's page scroll is still to be followed by focusing the item after it. */
+  /**
+   * Whether a swipe's page scroll is still to be followed by focusing the item after it, or the
+   * list is still moving after that item was focused early.
+   */
   private boolean isWaitingForPageScroll() {
-    return pageScrollCallback != null && pageScrollCallback == scrollCallback;
+    return pageScrollCallback != null
+        && (pageScrollCallback == scrollCallback || pageScrollCallback == settlingCallback);
   }
 
   /**

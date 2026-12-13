@@ -6,6 +6,8 @@ When you make a change that users will notice, add a line for it to the top sect
 
 ## 0.3.0
 
+- When a swipe scrolls a list up or down, Backtalk says the next item as soon as it's on the screen, instead of waiting for the list to stop. In many lists, that took over half a second. This needs Android 14 or later.
+- Swiping through Android's main settings page no longer skips items when the page scrolls, such as Storage and Battery when you swipe left. This also needs Android 14 or later.
 - A loading spinner, such as the one when you add a Google account, no longer makes Backtalk go silent until it restarts. It happened with Low-latency audio on.
 - Scripts can ask whether an incoming call rings with `backtalk.device.isRinging()`, for example to keep quiet while a locked phone rings.
 - Rotor turn per step has two smaller steps, 5 and 10 degrees, for example to change the volume quickly with a two-finger turn.
