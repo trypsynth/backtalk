@@ -223,6 +223,7 @@ A query finds items. It's an id as text, or an object with any of these; an item
 | `inside` | A query that one of the items around it must match: its parent, the parent's parent, and so on. `{ className: 'Button', inside: { textContains: 'play video' } }` matches every button in a video's row, and not the row itself. `inside` can't hold another `inside`. |
 | `has` | A query that one of the items inside it must match, up to 6 levels down and 60 items. `{ parentId: 'results', has: { textContains: 'Subscribe to' } }` matches a row in a list that holds a Subscribe button. `has` can't hold `has` or `inside`. Needs build 301. |
 | `longClickable`, `checkable`, `checked`, `selected`, `enabled`, `focusable`, `editable`, `scrollable`, `heading` | `true` or `false`, as `clickable`. `{ className: 'CheckBox', checked: false }` matches check boxes that aren't checked. Needs build 552. |
+| `visible` | `true` or `false`. Whether the item is on the screen now, and not scrolled off it. Needs build 608. |
 | `index` | The item's place among the items in its parent, from 0. A negative number counts from the end, so `-1` is the last. For items with no id and no text of their own to match. It breaks when the app adds or moves an item, so use it only when nothing else tells the item apart, and with other fields: `{ className: 'ImageView', parentId: 'toolbar', index: 0 }`. Needs build 552. |
 | `not` | A query that the item itself must not match. `{ className: 'View', textStartsWith: '@', not: { textContains: ' - ' } }` matches a channel's handle, and not a video whose title starts with "@". `not` can't hold `not`, `inside`, or `has`, and can't be in one. Needs build 547. |
 
@@ -240,7 +241,8 @@ Fields: `text`, `contentDescription`, `hint`, `stateDescription`, `id`, `classNa
 | `refresh()` | A new snapshot, or `null` if the item is gone. |
 | `equals(other)` | Whether two snapshots are the same item. |
 | `click()`, `longClick()`, `scrollForward()`, `scrollBackward()` | Performs the action. Returns a promise of whether it worked. |
-| `perform(action, args)` | Performs `click`, `longClick`, `scrollForward`, `scrollBackward`, `expand`, `collapse`, `dismiss`, `copy`, `cut`, `paste`, `select`, a custom action by its label, or any action by its number. |
+| `perform(action, args)` | Performs `click`, `longClick`, `scrollForward`, `scrollBackward`, `expand`, `collapse`, `dismiss`, `copy`, `cut`, `paste`, `select`, a custom action by its label, or any action by its number. From build 608, it also performs `showOnScreen`, which scrolls the item into view; `focusInput`, which moves input focus to it, as to a text field; and `imeEnter`, which presses the action key of the keyboard, such as Enter or Send, for a text field on Android 11 and later. |
+| `tap()` | Touches the middle of the item, as a finger would, for an item that ignores `click()`. Returns a promise of whether the app got the touch. It gives `false` for an item that isn't on the screen, for a text field or a slider, while the screen is magnified, and before Android 13. Try `click()` first: `if (!(await button.click())) await button.tap();`. Needs build 608. |
 | `setText(text)` | Replaces the text of an edit field. |
 | `focus()` | Moves Backtalk's focus to the item. |
 
@@ -267,7 +269,7 @@ Each of these takes a function and returns a function that removes it again.
 | `onEvent` | For every accessibility event. | `{ type, package, className, text, contentDescription, beforeText, password, windowId, time }`. |
 | `onSettingChange` | When the user changes one of the script's settings. | The key and the new value. |
 | `onButton` | When the user presses a button setting. | The key. |
-| `onActions` | When Backtalk builds the Actions menu for an item. | The item. Return a list of `{ title, run }`; `run` is called with the item. |
+| `onActions` | When Backtalk builds the Actions menu for an item. | The item. Return a list of `{ title, run }`; `run` is called with the item. Add `first: true` to put an action before the app's own actions instead of after them, from build 608. |
 
 `onFocus`, `onSpeech`, `onNotification`, `onAnnouncement`, and `onScreenOn` can change what's said. Return:
 
@@ -373,6 +375,7 @@ Sounds and vibration follow the user's Sound feedback and Vibration feedback set
 *   `backtalk.screen.focused()` is the item with Backtalk's focus.
 *   `backtalk.screen.inputFocused()` is the item with input focus, such as the text field with the cursor, or `null`. It's often a different item from the one Backtalk's focus is on. Needs build 575.
 *   `backtalk.screen.root()` is the top item of the active window.
+*   `backtalk.screen.windows()` is a list of the windows on the screen, the one in front first. Each is `{ type, title, active, root }`. `type` is `'app'`, `'keyboard'`, `'system'`, or `'other'`, and `title` can be `null`. `root` is the window's top item, so `window.root.find(query)` searches a window that isn't active, such as the keyboard or a popup. The windows of Backtalk and other accessibility services are left out. Needs build 608.
 *   `backtalk.screen.find(query)` and `backtalk.screen.findAll(query, limit = 50)` search the active window. A search looks at up to 3,000 items, returns up to 200, and stops when the script runs out of [time](#limits).
 *   `backtalk.screen.waitFor(query, { timeout = 3000 })` returns a promise of the first matching item in the active window, looking again every 150 milliseconds until it appears. It gives `null` when the time is up, which is at most 10 seconds. Use it after a press that opens something: `await button.click(); const field = await backtalk.screen.waitFor({ editable: true });`. Needs build 573.
 *   `backtalk.app` is `{ package, activity, window, meta }` for the app in front. `activity` is `null` until Backtalk has seen the app change window. `meta` holds the meta-data in the app's manifest that has a true or false, number, or text value, such as `backtalk.app.meta['com.example.flag']`. Needs build 315.

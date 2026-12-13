@@ -351,6 +351,34 @@ class DirectClickTest {
   }
 
   @Test
+  fun aTouchTellsThatTheAppGotItOnceTheFingerIsLifted() {
+    val results = mutableListOf<Boolean>()
+    assertTrue(directClick.touch(node) { results.add(it) })
+    pressGoesDown()
+    assertEquals(listOf<Boolean>(), results)
+
+    callbacks[1].onCompleted(gestures[1])
+    pass(5000)
+    assertEquals(listOf(true), results)
+  }
+
+  @Test
+  fun aTouchTheAppDoesNotGetClicksNothing() {
+    appGetsThePress = false
+    val results = mutableListOf<Boolean>()
+    directClick.touch(node) { results.add(it) }
+    pressGoesDown()
+    callbacks[1].onCompleted(gestures[1])
+
+    directClick.touch(otherNode) { results.add(it) }
+    callbacks[2].onCancelled(gestures[2])
+
+    pass(5000)
+    assertEquals(listOf(false, false), results)
+    assertEquals(listOf<AccessibilityNodeInfoCompat>(), usualClicks)
+  }
+
+  @Test
   fun shutdownLiftsAPressStillDownWithoutClicking() {
     directClick.click(node, null)
     directClick.shutdown()

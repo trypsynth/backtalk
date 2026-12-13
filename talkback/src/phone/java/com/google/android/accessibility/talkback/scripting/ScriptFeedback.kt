@@ -30,6 +30,7 @@ import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.telephony.TelephonyManager
@@ -44,6 +45,7 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.actor.SoundModes
 import com.google.android.accessibility.talkback.focusmanagement.record.FocusActionInfo
 import com.google.android.accessibility.talkback.speechcontrol.ExternalSpeech
+import com.google.android.accessibility.utils.FeatureSupport
 import com.google.android.accessibility.utils.Performance.EVENT_ID_UNTRACKED
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.monitor.ScreenMonitor
@@ -63,6 +65,7 @@ class ScriptFeedback(
   private val pipeline: Pipeline.FeedbackReturner,
   private val resumeBacktalk: Runnable,
   private val speaking: BooleanSupplier,
+  private val toucher: ItemToucher,
 ) {
   private val mainHandler = Handler(Looper.getMainLooper())
   // Sounds scripts are playing now. Android gives an app only so many audio tracks, and Backtalk's
@@ -183,6 +186,27 @@ class ScriptFeedback(
   fun focus(node: AccessibilityNodeInfoCompat, done: (Boolean) -> Unit) = onMain {
     val info = FocusActionInfo.builder().setSourceAction(FocusActionInfo.UNKNOWN).build()
     done(pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(node, info)))
+  }
+
+  /**
+   * Touches the item on the screen, and tells [done] whether the app got the touch. A script often
+   * asks for it from a gesture or the Actions menu, when Android still counts the finger as down or
+   * the menu still covers the item, so this tries again for a moment.
+   */
+  fun tap(node: AccessibilityNodeInfoCompat, done: (Boolean) -> Unit) {
+    if (FeatureSupport.supportGestureDetection()) {
+      onMain { tap(node, SystemClock.uptimeMillis() + TAP_WAIT_MS, done) }
+    } else {
+      done(false)
+    }
+  }
+
+  private fun tap(node: AccessibilityNodeInfoCompat, until: Long, done: (Boolean) -> Unit) {
+    when {
+      !paused && toucher.touch(node) { done(it) } -> Unit
+      SystemClock.uptimeMillis() >= until -> done(false)
+      else -> mainHandler.postDelayed({ tap(node, until, done) }, TAP_RETRY_MS)
+    }
   }
 
   fun openApp(packageName: String, done: (Boolean) -> Unit) = onMain { done(launch(packageName)) }
@@ -323,6 +347,8 @@ class ScriptFeedback(
     const val TAG = "ScriptFeedback"
     const val RELEASE_DELAY_MS = 200L
     const val MAX_PLAYING = 4
+    const val TAP_WAIT_MS = 1500L
+    const val TAP_RETRY_MS = 50L
     val SONIFICATION: AudioAttributes =
       AudioAttributes.Builder()
         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)

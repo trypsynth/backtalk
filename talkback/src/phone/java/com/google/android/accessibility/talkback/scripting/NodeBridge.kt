@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.scripting
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.json.JSONArray
 import org.json.JSONObject
@@ -128,11 +129,24 @@ class NodeBridge(private val showPasswords: Boolean) {
       )
     private val NAMES_BY_ID = ACTIONS.entries.associate { (name, id) -> id to name }
 
+    /**
+     * Actions a script can also name. Nearly every item has them, so they aren't listed in an
+     * item's actions, where a script may look for what sets the item apart.
+     */
+    private val UNLISTED_ACTIONS: Map<String, Int> =
+      mapOf(
+        "showOnScreen" to AccessibilityAction.ACTION_SHOW_ON_SCREEN.id,
+        "focusInput" to AccessibilityNodeInfo.ACTION_FOCUS,
+        // Only Android 11 and later know it. Older ones refuse it, which gives false.
+        "imeEnter" to android.R.id.accessibilityActionImeEnter,
+      )
+
     fun actionId(node: AccessibilityNodeInfoCompat, action: Any?): Int =
       when (action) {
         is Number -> action.toInt()
         is String ->
           ACTIONS[action]
+            ?: UNLISTED_ACTIONS[action]
             ?: node.actionList.firstOrNull { it.label?.toString().equals(action, true) }?.id
         else -> null
       } ?: apiError("Unknown action $action")

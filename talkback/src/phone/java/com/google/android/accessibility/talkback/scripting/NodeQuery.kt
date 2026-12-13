@@ -155,6 +155,7 @@ data class NodeQuery(
         "focusable" to { it.isFocusable },
         "editable" to { it.isEditable },
         "scrollable" to { it.isScrollable },
+        "visible" to { it.isVisibleToUser },
         "heading" to { it.isHeading },
       )
 

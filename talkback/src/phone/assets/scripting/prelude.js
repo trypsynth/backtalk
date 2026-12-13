@@ -118,6 +118,9 @@
     focus() {
       return promised(call('node.focus', { handle: this.handle }));
     }
+    tap() {
+      return promised(call('node.tap', { handle: this.handle }));
+    }
     perform(action, args) {
       return promised(call('node.action', { handle: this.handle, action, args }));
     }
@@ -305,6 +308,7 @@
   const offerActions = ({ node: snapshot }) => {
     const item = node(snapshot);
     const offered = new Map();
+    const first = [];
     for (const fn of handlers.actions) {
       const list = guard('onActions', fn, item);
       if (!Array.isArray(list)) continue;
@@ -312,13 +316,14 @@
         const title = typeof action?.title === 'string' ? action.title.trim() : '';
         if (title && typeof action.run === 'function' && !offered.has(title)) {
           offered.set(title, () => action.run(item));
+          if (action.first === true) first.push(title);
         }
       }
     }
     const offer = nextOffer++;
     offers.set(offer, offered);
     if (offers.size > MAX_OFFERS) offers.delete(offers.keys().next().value);
-    return { offer, titles: [...offered.keys()] };
+    return { offer, titles: [...offered.keys()], first };
   };
   const runAction = ({ offer, title }) => {
     const run = offers.get(offer)?.get(title);
@@ -683,6 +688,10 @@
       focused: () => node(call('screen.focused')),
       inputFocused: () => node(call('screen.inputFocused')),
       root: () => node(call('screen.root')),
+      windows: () =>
+        call('screen.windows').map((window) =>
+          Object.freeze({ ...window, root: node(window.root) }),
+        ),
       find: (query) => node(find(query, 1)[0]),
       findAll: (query, limit = 50) => find(query, limit).map(node),
       waitFor: (query, options) => waitFor(query, options),

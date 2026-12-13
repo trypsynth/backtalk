@@ -108,9 +108,12 @@ class ScriptItemActions(
     val data = jsonObject("node" to runtime.snapshotIfAllowed(node))
     val result = runtime.dispatch(HOOK, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
     val offer = result.optInt("offer")
+    val first = result.optJSONArray("first").strings().toSet()
     return result.optJSONArray("titles").strings().map { title ->
       val chosen = jsonObject("offer" to offer, "title" to title)
-      ScriptItemAction(title) { handler.post { runtime.dispatch("runAction", chosen) } }
+      ScriptItemAction(title, first = title in first) {
+        handler.post { runtime.dispatch("runAction", chosen) }
+      }
     }
   }
 

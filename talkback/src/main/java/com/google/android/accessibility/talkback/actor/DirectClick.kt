@@ -57,7 +57,7 @@ import kotlin.math.abs
  *
  * Everything runs on the main thread. At most one press is in flight, and whatever ends it, be it
  * the lift completing or being cancelled, a timeout or [shutdown], goes through [endPress], which
- * leaves nothing behind. A press that doesn't reach the app is clicked the usual way.
+ * leaves nothing behind. A press of [click] that doesn't reach the app is clicked the usual way.
  */
 class DirectClick
 @VisibleForTesting
@@ -88,10 +88,10 @@ internal constructor(
   }
 
   private class Press(
-    val node: AccessibilityNodeInfoCompat,
-    val eventId: EventId?,
     val point: Point,
     val stroke: StrokeDescription,
+    /** Called when the press has ended by itself, with whether the app got it. */
+    val onEnded: (Boolean) -> Unit,
   ) {
     // When the press went down, as gesture detection got it, or 0 until then. Every event of the
     // press carries it.
@@ -122,7 +122,20 @@ internal constructor(
    * clicks it the usual way.
    */
   @MainThread
-  fun click(node: AccessibilityNodeInfoCompat, eventId: EventId?): Boolean {
+  fun click(node: AccessibilityNodeInfoCompat, eventId: EventId?): Boolean =
+    touch(node) { reached ->
+      if (!reached) {
+        LogUtils.w(TAG, "Clicking the usual way")
+        clickTheUsualWay.click(node, eventId)
+      }
+    }
+
+  /**
+   * Touches [node] and nothing else. Returns false if it can't be touched now. Otherwise calls
+   * [onEnded] once the finger is lifted, with whether the app got the touch.
+   */
+  @MainThread
+  fun touch(node: AccessibilityNodeInfoCompat, onEnded: (Boolean) -> Unit): Boolean {
     if (press != null || !readyToPress.asBoolean) {
       return false
     }
@@ -132,7 +145,7 @@ internal constructor(
       return false
     }
     val stroke = StrokeDescription(pathTo(point), 0, 1, /* willContinue= */ true)
-    val press = Press(node, eventId, point, stroke)
+    val press = Press(point, stroke, onEnded)
     this.press = press
     latest = press
     val callback =
@@ -210,9 +223,9 @@ internal constructor(
     if (press.handedOver) {
       LogUtils.d(TAG, "Touched (%d, %d)", press.point.x, press.point.y)
     } else {
-      LogUtils.w(TAG, "The press did not reach the app, so clicking the usual way")
-      clickTheUsualWay.click(press.node, press.eventId)
+      LogUtils.w(TAG, "The press did not reach the app")
     }
+    press.onEnded(press.handedOver)
   }
 
   /** Android cancelled the press before it went down, as when a finger touched the screen. */
@@ -221,8 +234,8 @@ internal constructor(
       return
     }
     endPress()
-    LogUtils.w(TAG, "Android cancelled the press, so clicking the usual way")
-    clickTheUsualWay.click(press.node, press.eventId)
+    LogUtils.w(TAG, "Android cancelled the press")
+    press.onEnded(false)
   }
 
   private fun endPress() {

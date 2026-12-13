@@ -22,6 +22,16 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.utils.NodeOverrides
 import com.google.android.accessibility.utils.output.SpeechControllerImpl
 import com.google.android.accessibility.utils.output.SpeechControllerImpl.SpeechFilter
+import java.util.function.Consumer
+
+/** Touches an item on the screen, as a finger would. */
+fun interface ItemToucher {
+  /**
+   * Returns false if the item can't be touched now. Otherwise calls [onEnded] when the finger is
+   * lifted, with whether the app got the touch.
+   */
+  fun touch(node: AccessibilityNodeInfoCompat, onEnded: Consumer<Boolean>): Boolean
+}
 
 interface ScriptHost {
   fun onAccessibilityEvent(event: AccessibilityEvent)
@@ -136,7 +146,12 @@ class ScriptMenuItem(
   fun run(node: AccessibilityNodeInfoCompat?) = action(node)
 }
 
-class ScriptItemAction(val title: String, private val action: () -> Unit) {
+class ScriptItemAction(
+  val title: String,
+  /** Whether it comes before the app's own actions instead of after them. */
+  val first: Boolean = false,
+  private val action: () -> Unit,
+) {
   fun run() = action()
 }
 

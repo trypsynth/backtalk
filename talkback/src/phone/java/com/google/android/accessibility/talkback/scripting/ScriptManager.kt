@@ -23,6 +23,7 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.scripting.quickjs.QuickJsException
 import com.google.android.accessibility.talkback.R
@@ -372,6 +373,20 @@ class ScriptManager(
 
   fun activeRoot(): AccessibilityNodeInfoCompat? =
     service.rootInActiveWindow?.let(AccessibilityNodeInfoCompat::wrap)
+
+  /**
+   * The windows on the screen with their top items, the one in front first. Backtalk's own windows
+   * are left out, as scripts can't read them, and so are those of other accessibility services.
+   */
+  fun windows(): List<Pair<AccessibilityWindowInfo, AccessibilityNodeInfoCompat>> =
+    service.windows
+      .orEmpty()
+      .filter { it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY }
+      .mapNotNull { window ->
+        window.root
+          ?.takeIf { it.packageName?.toString() != service.packageName }
+          ?.let { window to AccessibilityNodeInfoCompat.wrap(it) }
+      }
 
   fun onHooksChanged() {
     val runtimes = loaded.values.filter { it.isLoaded }

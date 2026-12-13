@@ -44,6 +44,7 @@ class LazyScriptHost(
   private val feedback: Pipeline.FeedbackReturner,
   private val resume: Runnable,
   private val speaking: BooleanSupplier,
+  private val toucher: ItemToucher,
 ) : ScriptHost, ScriptStore.Listener {
   private val store = ScriptStore.get(service)
   // Outlives the engine, so that a restart still knows which activity is in front.
@@ -145,7 +146,8 @@ class LazyScriptHost(
   private fun start() {
     try {
       System.loadLibrary("backtalkquickjs")
-      manager = ScriptManager(service, ScriptFeedback(service, feedback, resume, speaking), activation)
+      val scriptFeedback = ScriptFeedback(service, feedback, resume, speaking, toucher)
+      manager = ScriptManager(service, scriptFeedback, activation)
     } catch (e: UnsatisfiedLinkError) {
       LogUtils.e(TAG, "Scripts are unavailable: %s", e)
       unavailable = true

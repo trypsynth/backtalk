@@ -86,6 +86,7 @@ public class CustomActionMenu implements NodeMenu {
   private static void addScriptItems(
       Context context, AccessibilityNodeInfoCompat node, List<ContextMenuItem> menu) {
     List<ScriptItemAction> actions = Scripts.itemActions(node);
+    int firstItems = 0;
     for (int i = 0; i < actions.size(); i++) {
       ScriptItemAction action = actions.get(i);
       ContextMenuItem item =
@@ -99,7 +100,11 @@ public class CustomActionMenu implements NodeMenu {
       item.setDeferredType(DeferredType.WINDOWS_STABLE);
       item.setSkipRefocusEvents(true);
       item.setCheckable(false);
-      menu.add(item);
+      if (action.getFirst()) {
+        menu.add(firstItems++, item);
+      } else {
+        menu.add(item);
+      }
     }
   }
 

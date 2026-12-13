@@ -27,5 +27,6 @@ object ScriptHostFactory {
     feedback: Pipeline.FeedbackReturner,
     resume: Runnable,
     speaking: BooleanSupplier,
-  ): ScriptHost? = LazyScriptHost(service, feedback, resume, speaking)
+    toucher: ItemToucher,
+  ): ScriptHost? = LazyScriptHost(service, feedback, resume, speaking, toucher)
 }

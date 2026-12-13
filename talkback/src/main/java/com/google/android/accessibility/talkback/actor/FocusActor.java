@@ -66,6 +66,7 @@ import com.google.android.libraries.accessibility.utils.log.LogUtils;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
+import kotlin.Unit;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -162,6 +163,20 @@ public class FocusActor implements UserInputEventListener {
   /** The direct click, whose presses gesture detection hands to the app. Null below Android 13. */
   public @Nullable DirectClick getDirectClick() {
     return directClick;
+  }
+
+  /**
+   * Touches {@code node} on the screen for a script, whether or not direct click is on. Returns
+   * false if it can't be touched now. Otherwise {@code onEnded} gets whether the app got the touch.
+   */
+  public boolean touchNode(AccessibilityNodeInfoCompat node, Consumer<Boolean> onEnded) {
+    return directClick != null
+        && directClick.touch(
+            node,
+            reached -> {
+              onEnded.accept(reached);
+              return Unit.INSTANCE;
+            });
   }
 
   /** Lifts a direct click's press still down. */

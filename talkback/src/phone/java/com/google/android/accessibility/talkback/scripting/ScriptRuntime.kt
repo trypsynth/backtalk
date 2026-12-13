@@ -22,6 +22,7 @@ import android.content.ClipboardManager
 import android.os.Handler
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.os.bundleOf
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.accessibility.scripting.quickjs.QuickJs
@@ -288,6 +289,18 @@ class ScriptRuntime(
     on("screen.focused", SCREEN) { nodes.snapshot(manager.focusedNode()) }
     on("screen.inputFocused", SCREEN) { nodes.snapshot(manager.inputFocusedNode()) }
     on("screen.root", SCREEN) { nodes.snapshot(manager.activeRoot()) }
+    on("screen.windows", SCREEN) {
+      JSONArray(
+        manager.windows().map { (window, root) ->
+          jsonObject(
+            "type" to windowType(window.type),
+            "title" to window.title?.toString(),
+            "active" to window.isActive,
+            "root" to nodes.snapshot(root),
+          )
+        }
+      )
+    }
     on("screen.find", SCREEN) { args ->
       val root = if (args.has("root")) nodes.node(args.getInt("root")) else manager.activeRoot()
       val query = args.optJSONObject("query") ?: JSONObject()
@@ -310,6 +323,15 @@ class ScriptRuntime(
     on("node.focus", ACTIONS) { args ->
       val node = node(args)
       promise { settle -> manager.feedback.focus(node) { settle(true, it) } }
+    }
+    on("node.tap", ACTIONS) { args ->
+      val node = node(args)
+      // Where the item is now, as the script may have got it before the screen scrolled.
+      if (node.refresh() && node.isVisibleToUser) {
+        promise { settle -> manager.feedback.tap(node) { settle(true, it) } }
+      } else {
+        resolved(false)
+      }
     }
     on("fetch", NETWORK) { args -> fetch(args) }
     on("clipboard.get", CLIPBOARD) {
@@ -516,6 +538,14 @@ class ScriptRuntime(
       )
     } else {
       node.performAction(NodeBridge.actionId(node, action))
+    }
+
+  private fun windowType(type: Int): String =
+    when (type) {
+      AccessibilityWindowInfo.TYPE_APPLICATION -> "app"
+      AccessibilityWindowInfo.TYPE_INPUT_METHOD -> "keyboard"
+      AccessibilityWindowInfo.TYPE_SYSTEM -> "system"
+      else -> "other"
     }
 
   private fun requirePermission(permission: ScriptPermission) =

@@ -28,5 +28,6 @@ object ScriptHostFactory {
     feedback: Pipeline.FeedbackReturner,
     resume: Runnable,
     speaking: BooleanSupplier,
+    toucher: ItemToucher,
   ): ScriptHost? = null
 }
