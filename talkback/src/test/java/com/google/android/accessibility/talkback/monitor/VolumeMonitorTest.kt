@@ -32,10 +32,13 @@ import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.utils.FormFactorUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.compat.media.AudioManagerCompatUtils
+import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP
+import com.google.android.accessibility.utils.output.FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP
 import com.google.android.accessibility.utils.output.SpeechController
 import com.google.common.collect.ImmutableList
 import java.time.Duration
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -89,8 +92,21 @@ class VolumeMonitorTest {
     )
     spoken.forEach {
       assertEquals(SpeechController.UTTERANCE_GROUP_VOLUME, it.options()!!.mUtteranceGroup)
-      assertEquals(SpeechController.QUEUE_MODE_INTERRUPT, it.options()!!.mQueueMode)
     }
+  }
+
+  @Test
+  fun aChangeWaitsForWhatIsBeingReadAndReplacesOnlyTheLastVolume() {
+    change(STREAM_MUSIC, 5, 4)
+    mute(true)
+
+    spoken.forEach {
+      assertEquals(SpeechController.QUEUE_MODE_QUEUE, it.options()!!.mQueueMode)
+      val flags = it.options()!!.mFlags
+      assertTrue(flags and FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP != 0)
+      assertTrue(flags and FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP != 0)
+    }
+    assertEquals(2, spoken.size)
   }
 
   @Test
@@ -114,15 +130,6 @@ class VolumeMonitorTest {
       listOf("Music volume set to 50 percent.", "Accessibility volume set to 50 percent."),
       texts(),
     )
-  }
-
-  @Test
-  fun continuousReadingIsNotInterrupted() {
-    monitor.setContinuousReading { true }
-
-    change(STREAM_MUSIC, 5, 4)
-
-    assertEquals(SpeechController.QUEUE_MODE_QUEUE, spoken.single().options()!!.mQueueMode)
   }
 
   @Test

@@ -160,7 +160,7 @@ Both need Speak container info turned on.
 
 ### Volume changes
 
-When you press a volume key, Backtalk says the new volume at once. If you hold the key, Backtalk says the first level, and then the level you end at.
+When you press a volume key, Backtalk says the new volume at once. If it's reading something, it finishes that first. If you hold the key, Backtalk says the first level, and then the level you end at.
 
 Backtalk doesn't say the volume when you connect or disconnect headphones.
 

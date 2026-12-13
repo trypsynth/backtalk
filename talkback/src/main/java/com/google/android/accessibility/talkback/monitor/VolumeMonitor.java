@@ -131,11 +131,6 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     volumeAnnouncer.setSliderFocused(sliderFocused);
   }
 
-  /** Backtalk: tells the monitor how to find out whether continuous reading is on. */
-  public void setContinuousReading(BooleanSupplier continuousReading) {
-    volumeAnnouncer.setContinuousReading(continuousReading);
-  }
-
   public void addVolumeChangedListener(VolumeChangedListener listener) {
     listeners.add(listener);
   }

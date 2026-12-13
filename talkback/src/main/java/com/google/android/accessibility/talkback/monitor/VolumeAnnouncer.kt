@@ -38,10 +38,10 @@ import com.google.android.accessibility.utils.output.SpeechController
 import java.util.function.BooleanSupplier
 
 /**
- * Says the new volume as soon as it changes, for [VolumeMonitor], and interrupts other speech,
- * except during continuous reading, which an interruption would stop. TalkBack waited until the
- * keys had been still for 2 seconds, and 2 seconds more after the first press. Each new level
- * replaces the one before it, if that one hasn't finished. Media is said while it plays too, where
+ * Says the new volume as soon as it changes, for [VolumeMonitor], or after the item being spoken, so
+ * that changing the volume doesn't cut off a long text. TalkBack waited until the keys had been
+ * still for 2 seconds, and 2 seconds more after the first press. Each new level replaces the one
+ * before it, if that one hasn't finished. Media is said while it plays too, where
  * TalkBack said it only when nothing played.
  */
 class VolumeAnnouncer(
@@ -87,9 +87,6 @@ class VolumeAnnouncer(
 
   /** Whether accessibility focus is on a slider, which says its own value. */
   var sliderFocused = BooleanSupplier { false }
-
-  /** Whether continuous reading is on, which an interruption would stop. */
-  var continuousReading = BooleanSupplier { false }
 
   private val announceAfterHold = Runnable {
     val change = heldChange
@@ -223,10 +220,7 @@ class VolumeAnnouncer(
   private fun speak(text: CharSequence) {
     val speakOptions =
       SpeechController.SpeakOptions.create()
-        .setQueueMode(
-          if (continuousReading.asBoolean) SpeechController.QUEUE_MODE_QUEUE
-          else SpeechController.QUEUE_MODE_INTERRUPT
-        )
+        .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)
         .setFlags(
           FeedbackItem.FLAG_SOURCE_IS_VOLUME_CONTROL or
             FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE or

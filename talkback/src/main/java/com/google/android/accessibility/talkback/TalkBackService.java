@@ -2582,15 +2582,13 @@ public class TalkBackService extends AccessibilityServiceCompat
     focuser.setMenuManager(menuManager);
 
     volumeMonitor = new VolumeMonitor(pipeline.getFeedbackReturner(), this, callStateMonitor);
-    // Backtalk: a focused slider that the user just moved says its own value, and continuous
-    // reading must not be cut off. A change from elsewhere, such as headphones, is still said.
+    // Backtalk: a focused slider that the user just moved says its own value. A change from
+    // elsewhere, such as headphones, is still said.
     volumeMonitor.setSliderFocused(
         () ->
             RecentUserInput.isRecent()
                 && Role.getRole(accessibilityFocusMonitor.getSupportedAdjustableNode())
                     == Role.ROLE_SEEK_CONTROL);
-    volumeMonitor.setContinuousReading(
-        () -> pipeline.getActorState().getContinuousRead().isActive());
     selectorController =
         new SelectorController(
             this,
