@@ -258,6 +258,10 @@ public class AccessibilityEventUtils {
       return 0.0f;
     }
     final int maxProgress = event.getItemCount();
+    if (maxProgress <= 0) {
+      // A progress bar that shows no amount, such as a loading spinner, has no maximum.
+      return 0.0f;
+    }
     final int progress = event.getCurrentItemIndex();
     final float percent = (progress / (float) maxProgress);
 

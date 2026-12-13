@@ -94,7 +94,9 @@ public final class EarconFeedbackUtils {
               ? rangeInfo.getCurrent()
               : AccessibilityNodeInfoUtils.getProgressPercent(srcNode);
     }
-    return Math.pow(2.0, ((value / 50.0) - 1));
+    double rate = Math.pow(2.0, ((value / 50.0) - 1));
+    // An app can report any value, even one that isn't a number.
+    return Double.isFinite(rate) ? rate : 1;
   }
 
   /**

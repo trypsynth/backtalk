@@ -130,8 +130,31 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       get() = frames.size
   }
 
-  private class PlayingClip(val clip: Clip, val left: Float, val right: Float, val step: Double) {
-    var position = 0.0
+  @VisibleForTesting
+  internal class PlayingClip(
+    private val clip: Clip,
+    private val left: Float,
+    private val right: Float,
+    private val step: Double,
+  ) {
+    private var position = 0.0
+
+    /** Mixes this clip's next [count] frames into [out], and returns whether it has more to play. */
+    fun mixInto(out: FloatArray, count: Int): Boolean {
+      val frames = clip.frames
+      val total = frames.size / 2
+      for (i in 0 until count) {
+        val index = position.toInt()
+        if (index >= total) break
+        val next = minOf(index + 1, total - 1)
+        val fraction = (position - index).toFloat()
+        out[i * 2] += (frames[index * 2] * (1 - fraction) + frames[next * 2] * fraction) * left
+        out[i * 2 + 1] +=
+          (frames[index * 2 + 1] * (1 - fraction) + frames[next * 2 + 1] * fraction) * right
+        position += step
+      }
+      return position < total
+    }
   }
 
   /** Converts decoded audio to a clip for this output. */
@@ -147,10 +170,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   /** Plays [clip] at [left] and [right] volumes from 0 to 1, and [rate], 1 for its own speed. */
   fun play(clip: Clip, left: Float, right: Float, rate: Float) {
     // A clip made for a player at another rate, before this one replaced it, still plays in tune.
-    val step = rate.toDouble().coerceIn(0.25, 4.0) * clip.rate / sampleRate
+    val step = stepFor(rate, clip.rate, sampleRate)
     synchronized(lock) {
       if (released || broken) return
-      clips += PlayingClip(clip, left, right, step)
+      clips += PlayingClip(clip, volumeFor(left), volumeFor(right), step)
       wake()
     }
   }
@@ -430,7 +453,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
    */
   fun openStream(id: String, volume: Float, pan: Float, listener: StreamListener): SpeechStream {
     synchronized(lock) {
-      val stream = SpeechStream(id, volume.coerceIn(0f, 1f), pan.coerceIn(-1f, 1f), listener)
+      val stream = SpeechStream(id, volumeFor(volume), panFor(pan), listener)
       if (released || broken) {
         // Shut down or given up on since it was got: said the usual way instead.
         stream.abandon(playerFailed = true)
@@ -743,28 +766,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
   /** Mixes the next burst of every sound and the speech stream at the head of the queue. */
   private fun mix(out: FloatArray) {
-    val iterator = clips.iterator()
-    while (iterator.hasNext()) {
-      val playing = iterator.next()
-      val frames = playing.clip.frames
-      val total = frames.size / 2
-      for (i in 0 until burstFrames) {
-        val position = playing.position
-        val index = position.toInt()
-        if (index >= total) break
-        val next = minOf(index + 1, total - 1)
-        val fraction = (position - index).toFloat()
-        out[i * 2] +=
-          (frames[index * 2] * (1 - fraction) + frames[next * 2] * fraction) * playing.left
-        out[i * 2 + 1] +=
-          (frames[index * 2 + 1] * (1 - fraction) + frames[next * 2 + 1] * fraction) * playing.right
-        playing.position += playing.step
-      }
-      if (playing.position >= total) iterator.remove()
-    }
+    clips.removeAll { !it.mixInto(out, burstFrames) }
     val head = if (held) null else streams.peekFirst()
     if (head != null && !head.mixInto(out, burstFrames)) streams.removeFirst()
-    for (i in out.indices) out[i] = out[i].coerceIn(-1f, 1f)
+    for (i in out.indices) out[i] = sampleFor(out[i])
   }
 
   private fun createTrack(): AudioTrack? =
@@ -898,6 +903,29 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
   companion object {
     private const val TAG = "LowLatencyAudio"
+
+    // coerceIn returns NaN unchanged, as NaN is neither below nor above anything. A clip with a NaN
+    // step never ends, and a NaN in the mix silences everything mixed with it, so that all speech
+    // is lost until Backtalk restarts. These keep NaN out.
+
+    /**
+     * How far a clip made at [clipRate] moves for each output frame, to play at [rate], 1 for its
+     * own speed. A rate that isn't a number plays at the clip's own speed.
+     */
+    @VisibleForTesting
+    internal fun stepFor(rate: Float, clipRate: Int, outputRate: Int): Double =
+      (if (rate.isNaN()) 1.0 else rate.toDouble().coerceIn(0.25, 4.0)) * clipRate / outputRate
+
+    /** A volume from 0 to 1. One that isn't a number is full, so that it's heard. */
+    @VisibleForTesting
+    internal fun volumeFor(volume: Float): Float = if (volume.isNaN()) 1f else volume.coerceIn(0f, 1f)
+
+    private fun panFor(pan: Float): Float = if (pan.isNaN()) 0f else pan.coerceIn(-1f, 1f)
+
+    /** A sample for the output. One that isn't a number, such as from a broken file, is silent. */
+    @VisibleForTesting
+    internal fun sampleFor(mixed: Float): Float = if (mixed.isNaN()) 0f else mixed.coerceIn(-1f, 1f)
+
     private const val DEFAULT_RATE = 48_000
     private const val DEFAULT_BURST = 192
     private const val QUEUED_BURSTS = 2
