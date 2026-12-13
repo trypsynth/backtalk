@@ -61,11 +61,13 @@ class ScreenTree private constructor(private val nodes: List<AccessibilityNodeIn
     return formatLine(
       id = id,
       className = node.className?.toString()?.substringAfterLast('.') ?: "View",
-      rawLabel = (node.contentDescription ?: node.text)?.toString(),
+      rawLabel =
+        label(node.contentDescription, node.text, node.hintText, node.isPassword)?.toString(),
       traits =
         listOfNotNull(
           "clickable".takeIf { node.isClickable },
           "editable".takeIf { node.isEditable },
+          "password".takeIf { node.isPassword },
           "checked".takeIf { node.isCheckable && node.isChecked },
           "not checked".takeIf { node.isCheckable && !node.isChecked },
           "scrollable".takeIf { node.isScrollable },
@@ -82,6 +84,18 @@ class ScreenTree private constructor(private val nodes: List<AccessibilityNodeIn
     private const val NEWLINE = "\n"
     private const val COMPACT_MAX_LINES = 120
     private const val COMPACT_MAX_LABEL_LENGTH = 60
+
+    /**
+     * The label of a node in the prompt. The text of a password field can be the password, if the
+     * app doesn't mask it, so that field gets its hint, such as "Password", and never its text.
+     */
+    @JvmStatic
+    internal fun label(
+      description: CharSequence?,
+      text: CharSequence?,
+      hint: CharSequence?,
+      isPassword: Boolean,
+    ): CharSequence? = description ?: if (isPassword) hint else text
 
     /** Formats one node as a line of the prompt, or null when the node adds nothing. */
     @JvmStatic

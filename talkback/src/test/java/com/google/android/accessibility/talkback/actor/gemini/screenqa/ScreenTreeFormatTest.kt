@@ -44,6 +44,19 @@ class ScreenTreeFormatTest {
   }
 
   @Test
+  fun passwordFieldsAreNamedWithoutTheirText() {
+    assertEquals("Password", ScreenTree.label(null, "hunter2", "Password", isPassword = true))
+    assertNull(ScreenTree.label(null, "hunter2", null, isPassword = true))
+    assertEquals("PIN", ScreenTree.label("PIN", "1234", "Enter it", isPassword = true))
+  }
+
+  @Test
+  fun otherFieldsAreNamedByTheirText() {
+    assertEquals("Anna", ScreenTree.label(null, "Anna", "Name", isPassword = false))
+    assertNull(ScreenTree.label(null, null, "Name", isPassword = false))
+  }
+
+  @Test
   fun compactLinesHaveNoCoordinates() {
     assertEquals("7: Button \"Send\" (clickable)", line("Send", listOf("clickable"), compact = true))
   }
