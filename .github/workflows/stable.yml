@@ -3,8 +3,8 @@ name: Stable release
 # Promotes the current development build to the rolling "stable" release, which the in-app updater
 # checks unless the user turned on Development builds. Run it by hand from the Actions tab once the
 # development build has been in use for a while without problems, and CHANGELOG.md in that build
-# has notes for the version. It publishes the same APKs that
-# are on the "dev" pre-release, without building them again, so stable users get exactly the build
+# has notes for the version. It publishes the same APK that
+# is on the "dev" pre-release, without building it again, so stable users get exactly the build
 # that development users have tried.
 on:
   workflow_dispatch:
@@ -49,20 +49,18 @@ jobs:
           # The offset as it was in the promoted commit, as the build job read it.
           offset=$(git show "$hash:version.gradle" | awk '/^def buildNumberOffset = /{print $4}')
           count=$(( $(git rev-list --count "$hash") + offset ))
-          # The dev tag moves before its APKs are replaced. If the release doesn't name this build
-          # yet, its APKs may still be the previous build's, so stop and try again later.
+          # The dev tag moves before its APK is replaced. If the release doesn't name this build
+          # yet, its APK may still be the previous build's, so stop and try again later.
           published=$(gh release view dev --json body --jq .body | awk '/^build: /{print $2; exit}')
           if [ "$published" != "$count" ]; then
             echo "The dev release holds build $published, but its tag is build $count. Try again when the development build has been published." >&2
             exit 1
           fi
-          gh release download dev --pattern 'backtalk*.apk' --dir apks
-          for apk in backtalk.apk backtalk-wear.apk backtalk-nogms.apk; do
-            if [ ! -s "apks/$apk" ]; then
-              echo "The dev release has no $apk." >&2
-              exit 1
-            fi
-          done
+          gh release download dev --pattern 'backtalk.apk' --dir apks
+          if [ ! -s "apks/backtalk.apk" ]; then
+            echo "The dev release has no backtalk.apk." >&2
+            exit 1
+          fi
           # What a person wrote for this version in CHANGELOG.md, as it is in the promoted commit.
           # Each note is a line that starts with "- " under the heading "## <version>".
           notes_of() {
@@ -126,10 +124,10 @@ jobs:
           if gh release view "$tag" > /dev/null 2>&1; then
             git tag -f "$tag" "$hash"
             git push -f origin "refs/tags/$tag"
-            gh release upload "$tag" apks/backtalk.apk apks/backtalk-wear.apk apks/backtalk-nogms.apk --clobber
+            gh release upload "$tag" apks/backtalk.apk --clobber
             gh release edit "$tag" --title "$title" --notes-file release-notes.md --prerelease=false --latest
           else
-            gh release create "$tag" apks/backtalk.apk apks/backtalk-wear.apk apks/backtalk-nogms.apk --latest --target "$hash" --title "$title" --notes-file release-notes.md
+            gh release create "$tag" apks/backtalk.apk --latest --target "$hash" --title "$title" --notes-file release-notes.md
           fi
           # A tag that stays on this version's commit. The release itself is the rolling "stable"
           # one, which the updater reads. It comes last, so that a run that failed can be run
