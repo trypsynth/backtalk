@@ -54,6 +54,14 @@ public class BrailleImeGestureController {
     return performAction(dotHoldSwipe);
   }
 
+  /** Selects the next reading control for a clockwise turn of two fingers, or the previous one. */
+  @CanIgnoreReturnValue
+  public boolean performRotorAction(boolean clockwise) {
+    return performAction(
+        clockwise ? BrailleImeAction.NEXT_GRANULARITY : BrailleImeAction.PREVIOUS_GRANULARITY,
+        /* isDefault= */ true);
+  }
+
   /** Receives gesture hold to perform action. */
   @CanIgnoreReturnValue
   public boolean performDotHoldAction(int pointersHeldCount) {
@@ -82,7 +90,11 @@ public class BrailleImeGestureController {
       BrailleImeLog.d(TAG, "No BrailleImeAction");
       return false;
     }
-    BrailleImeAction action = optionalBrailleImeAction.get();
+    return performAction(
+        optionalBrailleImeAction.get(), /* isDefault= */ currentActions.equals(defaultActions));
+  }
+
+  private boolean performAction(BrailleImeAction action, boolean isDefault) {
     // Checked before the action runs, because the action changes the text.
     boolean nothingToDelete =
         (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM
@@ -90,7 +102,7 @@ public class BrailleImeGestureController {
             && brailleImeActor.isNothingToDelete();
     boolean result = brailleImeActor.performAction(action);
     performFeedback(action, nothingToDelete);
-    performLogging(action, currentActions.equals(defaultActions));
+    performLogging(action, isDefault);
     return result;
   }
 

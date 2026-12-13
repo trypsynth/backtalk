@@ -1484,6 +1484,22 @@ public class BrailleIme extends InputMethodService {
         }
 
         @Override
+        public boolean supportsRotor() {
+          return true;
+        }
+
+        @Override
+        public void onRotorTurned(boolean clockwise) {
+          RecentUserInput.mark();
+          if (brailleImeGestureController.performRotorAction(clockwise)) {
+            showOnBrailleDisplay();
+            if (!brailleDisplayConnectedAndNotSuspended) {
+              escapeReminder.restartTimer();
+            }
+          }
+        }
+
+        @Override
         public boolean onDotHoldAndDotSwipe(DotHoldSwipe dotHoldSwipe) {
           RecentUserInput.mark();
           if (brailleImeGestureController.performDotHoldAndSwipeAction(dotHoldSwipe)) {

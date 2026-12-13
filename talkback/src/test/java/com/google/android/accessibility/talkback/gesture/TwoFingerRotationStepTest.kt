@@ -19,6 +19,7 @@ package com.google.android.accessibility.talkback.gesture
 import android.view.MotionEvent
 import android.view.MotionEvent.PointerCoords
 import android.view.MotionEvent.PointerProperties
+import com.google.android.accessibility.utils.gestures.TwoFingerRotationTracker
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.After

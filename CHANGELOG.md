@@ -4,6 +4,10 @@ The notes for each stable release, newest first. Backtalk shows them when it off
 
 When you make a change that users will notice, add a line for it to the top section, which is the next release. Write it for someone who uses Backtalk and doesn't read code: say what they can now do, or what no longer goes wrong. Each note is one line that starts with `- `, and Backtalk shows it as plain text, so leave out Markdown. A section's heading is `## ` and the version.
 
+## 0.3.0
+
+- The rotor now works in the braille keyboard. Turn two fingers to select a reading control, and then swipe up or down to use it.
+
 ## 0.2.1
 
 - Changing the volume no longer cuts off what Backtalk is reading. It says the new volume when it finishes.

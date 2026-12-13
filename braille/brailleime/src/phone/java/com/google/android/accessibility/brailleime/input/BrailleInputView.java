@@ -49,6 +49,7 @@ import com.google.android.accessibility.brailleime.Utils;
 import com.google.android.accessibility.brailleime.input.BrailleInputPlane.CustomOnGestureListener;
 import com.google.android.accessibility.brailleime.input.BrailleInputPlane.DotTarget;
 import com.google.android.accessibility.brailleime.input.MultitouchHandler.HoldRecognizer;
+import com.google.android.accessibility.utils.gestures.TwoFingerRotationTracker;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
@@ -115,6 +116,14 @@ public class BrailleInputView extends View
       return true;
     }
 
+    /** Whether turning two fingers around each other is the rotor rather than an invalid gesture. */
+    default boolean supportsRotor() {
+      return false;
+    }
+
+    /** Signals that two fingers turned by one step, clockwise as the user feels it. */
+    default void onRotorTurned(boolean clockwise) {}
+
     /** Signals that hold has been produced. Returns true if the action is consumed. */
     @CanIgnoreReturnValue
     boolean onHoldProduced(int pointersHeldCount);
@@ -165,11 +174,19 @@ public class BrailleInputView extends View
   }
 
   private static final String TAG = "BrailleInputView";
+
+  /**
+   * How far each finger has to move along the circle to turn the rotor. A finger that typed a dot
+   * moves less: see {@link MultitouchHandler}.
+   */
+  private static final int ROTOR_MIN_ARC_MM = 6;
+
   private static final boolean DRAW_DEBUG_BACKGROUND = false; // Leave as false in version control.
 
   private final Callback callback;
   private final InputViewCaption inputViewCaption;
   private final BrailleInputPlane inputPlane;
+  private final TwoFingerRotationTracker rotor;
   private CaptionText captionText;
 
   /** The size the dots are laid out in, which is turned from the screen's on a tablet. */
@@ -235,6 +252,14 @@ public class BrailleInputView extends View
     this.orientationAsDisplayed = orientation;
     this.options = options;
     this.inputPlane = getInputPlane(context);
+    float rotorMinArc = Utils.mmToPixels(getResources(), ROTOR_MIN_ARC_MM);
+    this.rotor =
+        new TwoFingerRotationTracker(
+            /* decisionDistancePx= */ rotorMinArc,
+            rotorMinArc,
+            // One finger can hold a dot while another swipes, which is a gesture of its own.
+            /* bothFingersMustMove= */ true,
+            this::onRotorStep);
     this.inputPlane.setTableTopMode(tabletopMode);
     this.tabletopMode = tabletopMode;
     if (tabletopMode) {
@@ -430,6 +455,10 @@ public class BrailleInputView extends View
             layoutExpectsPortOnRight() != turnedAround, callback.wasHeldUprightInScreenAway());
       }
     }
+    if (isRotorTurn(event)) {
+      invalidate();
+      return true;
+    }
     boolean result;
     Matrix layoutToScreen = layoutToScreen();
     if (layoutToScreen.isIdentity()) {
@@ -444,6 +473,34 @@ public class BrailleInputView extends View
     }
     invalidate();
     return result;
+  }
+
+  /**
+   * Whether the touch is two fingers turning around each other. From when that is clear until the
+   * last finger lifts, the touch belongs to the rotor and types nothing.
+   */
+  private boolean isRotorTurn(MotionEvent event) {
+    if (!callback.supportsRotor() || inputPlane.inTwoStepCalibration()) {
+      rotor.clear();
+      return false;
+    }
+    boolean wasTurning = rotor.isRotating();
+    if (!rotor.onMotionEvent(event)) {
+      return false;
+    }
+    if (!wasTurning) {
+      // The dots under the fingers were pressed until now.
+      MotionEvent cancel = MotionEvent.obtain(event);
+      cancel.setAction(MotionEvent.ACTION_CANCEL);
+      inputPlane.onTouchEvent(cancel);
+      cancel.recycle();
+    }
+    return true;
+  }
+
+  private void onRotorStep(boolean clockwiseOnScreen) {
+    // In screen-away mode, the fingers are behind the screen as the user sees it.
+    callback.onRotorTurned(clockwiseOnScreen == tabletopMode);
   }
 
   /**

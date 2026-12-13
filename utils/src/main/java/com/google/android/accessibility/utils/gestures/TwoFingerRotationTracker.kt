@@ -14,7 +14,7 @@
  * the License.
  */
 
-package com.google.android.accessibility.talkback.gesture
+package com.google.android.accessibility.utils.gestures
 
 import android.util.Log
 import android.view.MotionEvent
@@ -39,11 +39,16 @@ import kotlin.math.min
  *
  * Clockwise is clockwise as seen on the screen.
  */
-class TwoFingerRotationTracker(
+class TwoFingerRotationTracker
+@JvmOverloads
+constructor(
   // Movement of one finger, in pixels, after which the movement must look like a rotation.
   private val decisionDistancePx: Float,
   // The smallest movement along the circle, in pixels, that can start a rotation.
   private val minArcPx: Float,
+  // Whether a finger that stays nearly still rules out a rotation, for where one finger is held
+  // while another swipes.
+  private val bothFingersMustMove: Boolean = false,
   private val listener: Listener,
 ) {
 
@@ -220,7 +225,12 @@ class TwoFingerRotationTracker(
     val pivot = min(moved0, moved1) < max(moved0, moved1) * PIVOT_STILL_RATIO
     val commitDegrees = if (pivot) PIVOT_COMMIT_DEGREES else COMMIT_DEGREES
 
-    if (looksLikeRotation && abs(accumulated) >= commitDegrees && arc >= minArcPx) {
+    if (
+      looksLikeRotation &&
+        abs(accumulated) >= commitDegrees &&
+        arc >= minArcPx &&
+        !(pivot && bothFingersMustMove)
+    ) {
       debugLog("accepted", arc, translation, radial)
       state = State.ROTATING
       rotatingFingersDown = true
