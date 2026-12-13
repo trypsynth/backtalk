@@ -40,18 +40,21 @@ class BrailleKeyboardRotorTest {
 
   /**
    * Lands a finger at (0, 0) and one [apart] to its right, and moves each in a straight line by
-   * [first] and [second]. With [lag], the first finger starts that much of the way later.
+   * [first] and [second]. With [lag], the first finger starts that much of the way later. The first
+   * finger lands [heldMillis] before the second.
    */
   private fun move(
     apart: Float,
     first: Pair<Float, Float>,
     second: Pair<Float, Float>,
     lag: Float = 0f,
-    bothFingersMustMove: Boolean = true,
+    heldMillis: Long = 0,
   ): List<Boolean> {
     steps.clear()
     val tracker =
-      TwoFingerRotationTracker(6 * PX_PER_MM, 6 * PX_PER_MM, bothFingersMustMove) { steps.add(it) }
+      TwoFingerRotationTracker(6 * PX_PER_MM, 6 * PX_PER_MM, 10.5f * PX_PER_MM, HELD_MILLIS) {
+        steps.add(it)
+      }
     fun send(action: Int, progress: Float, time: Long) {
       val early = ((progress - lag) / (1 - lag)).coerceIn(0f, 1f)
       val points =
@@ -62,7 +65,7 @@ class BrailleKeyboardRotorTest {
       val event =
         MotionEvent.obtain(
           0,
-          time,
+          heldMillis + time,
           action,
           2,
           Array(2) { PointerProperties().apply { id = it } },
@@ -107,11 +110,23 @@ class BrailleKeyboardRotorTest {
   @Test
   fun aSwipeWithADotHeldIsNotATurn() {
     for (apart in listOf(15f, 25f, 50f)) {
-      assertEquals(NONE, move(apart, 0f to 0f, 0f to 30f))
-      assertEquals(NONE, move(apart, 0f to 2f, 0f to -30f))
+      assertEquals(NONE, move(apart, 0f to 0f, 0f to 30f, heldMillis = HELD_MILLIS))
+      assertEquals(NONE, move(apart, 0f to 2f, 0f to -30f, heldMillis = HELD_MILLIS))
     }
-    // Where no dots are held, this is a turn.
-    assertEquals(listOf(true), move(25f, 0f to 0f, 0f to 30f, bothFingersMustMove = false))
+  }
+
+  /** A hand often turns around its thumb in one direction, and moves both fingers in the other. */
+  @Test
+  fun aTurnAroundAFingerThatStaysStillWorksBothWays() {
+    for (apart in listOf(25f, 40f, 50f)) {
+      for (heldMillis in listOf(0L, 150L)) {
+        assertEquals(listOf(true), move(apart, 0f to 0f, 0f to 35f, heldMillis = heldMillis))
+        assertEquals(listOf(false), move(apart, 0f to 2f, 0f to -35f, heldMillis = heldMillis))
+        // The other finger is the still one.
+        assertEquals(listOf(true), move(apart, 0f to -35f, 0f to 0f, heldMillis = heldMillis))
+        assertEquals(listOf(false), move(apart, 0f to 35f, 0f to 2f, heldMillis = heldMillis))
+      }
+    }
   }
 
   @Test
@@ -127,6 +142,7 @@ class BrailleKeyboardRotorTest {
   private companion object {
     const val PX_PER_MM = 16f
     const val FRAMES = 40
+    const val HELD_MILLIS = 400L
     val NONE = emptyList<Boolean>()
   }
 }

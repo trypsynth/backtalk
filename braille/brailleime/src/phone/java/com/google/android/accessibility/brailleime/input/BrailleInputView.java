@@ -33,6 +33,7 @@ import android.os.SystemClock;
 import android.util.Size;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.View.OnAttachStateChangeListener;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
@@ -181,6 +182,12 @@ public class BrailleInputView extends View
    */
   private static final int ROTOR_MIN_ARC_MM = 6;
 
+  /**
+   * The same for a turn around a finger that stays nearly still, where the other finger moves about
+   * twice as far. It's larger so that a two-finger swipe where one finger starts late isn't a turn.
+   */
+  private static final float ROTOR_PIVOT_MIN_ARC_MM = 10.5f;
+
   private static final boolean DRAW_DEBUG_BACKGROUND = false; // Leave as false in version control.
 
   private final Callback callback;
@@ -257,8 +264,10 @@ public class BrailleInputView extends View
         new TwoFingerRotationTracker(
             /* decisionDistancePx= */ rotorMinArc,
             rotorMinArc,
-            // One finger can hold a dot while another swipes, which is a gesture of its own.
-            /* bothFingersMustMove= */ true,
+            /* pivotMinArcPx= */ rotorMinArc * ROTOR_PIVOT_MIN_ARC_MM / ROTOR_MIN_ARC_MM,
+            // Holding a dot while another finger swipes is a gesture of its own. A dot counts as
+            // held after this time: see MultitouchHandler.
+            /* heldFingerMillis= */ ViewConfiguration.getLongPressTimeout(),
             this::onRotorStep);
     this.inputPlane.setTableTopMode(tabletopMode);
     this.tabletopMode = tabletopMode;

@@ -656,7 +656,7 @@ Backtalk also changes these:
 
 *   The dots stay under your fingers whichever way you hold the phone, with auto-rotate on or off. The keyboard says where the charging port is when that changes, such as "Tabletop mode, charging port on the left".
 *   To lock the dots the way they are, hold dots 4, 5, and 6, and swipe up. Do the same again to unlock them.
-*   The rotor works here too. Turn two fingers to select a reading control, and then swipe up or down with one finger to move by it. Both fingers must move, because holding a dot while you swipe is a different gesture. Rotor turn per step in Gestures applies here too.
+*   The rotor works here too. Turn two fingers to select a reading control, and then swipe up or down with one finger to move by it. You can move both fingers, or turn one around the other. Put both fingers down at about the same time, because holding a dot and then swiping with another finger is a different gesture. Rotor turn per step in Gestures applies here too.
 *   The first page of the tutorial has a Skip tutorial button.
 *   Commands that move by character, word, or line always act on the text field.
 *   When you delete in an empty field, a soft vibration tells you that there was nothing to delete.

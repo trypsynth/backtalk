@@ -46,9 +46,11 @@ constructor(
   private val decisionDistancePx: Float,
   // The smallest movement along the circle, in pixels, that can start a rotation.
   private val minArcPx: Float,
-  // Whether a finger that stays nearly still rules out a rotation, for where one finger is held
-  // while another swipes.
-  private val bothFingersMustMove: Boolean = false,
+  // The same as minArcPx, for a turn where one finger stays nearly still.
+  private val pivotMinArcPx: Float = minArcPx,
+  // A finger that stays nearly still rules out a rotation when it landed this long before the
+  // other, in milliseconds, for where one finger is held while another swipes.
+  private val heldFingerMillis: Long = Long.MAX_VALUE,
   private val listener: Listener,
 ) {
 
@@ -93,6 +95,8 @@ constructor(
   private var peak = 0f
   // 1 if the last step was clockwise, -1 if counterclockwise.
   private var direction = 0
+  // Whether one finger was down long enough before the other landed to count as held.
+  private var fingerHeld = false
   // When the rotation was accepted, in event time.
   private var acceptedTime = 0L
   // False when one of the two rotating fingers was lifted. The rotation then waits for the rest.
@@ -175,6 +179,7 @@ constructor(
     startDistance = hypot(x1 - x0, y1 - y0)
     lastAngle = angleDegrees(x0, y0, x1, y1)
     accumulated = 0f
+    fingerHeld = event.eventTime - event.downTime >= heldFingerMillis
     state = State.TRACKING
     if (LogUtils.shouldLog(Log.DEBUG)) {
       Log.d(DEBUG_TAG, "Rotation tracking started: distance=%.0f".format(startDistance))
@@ -228,8 +233,8 @@ constructor(
     if (
       looksLikeRotation &&
         abs(accumulated) >= commitDegrees &&
-        arc >= minArcPx &&
-        !(pivot && bothFingersMustMove)
+        arc >= (if (pivot) pivotMinArcPx else minArcPx) &&
+        !(pivot && fingerHeld)
     ) {
       debugLog("accepted", arc, translation, radial)
       state = State.ROTATING
