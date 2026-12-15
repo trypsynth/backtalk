@@ -6,6 +6,7 @@ When you make a change that users will notice, add a line for it to the top sect
 
 ## 0.3.0
 
+- Switch to braille keyboard now says "Switched to braille keyboard", or "Already on braille keyboard" if the braille keyboard is already in use.
 - The rotor now works in the braille keyboard. Turn two fingers to select a reading control, and then swipe up or down to use it.
 - Changing the reading control in the braille keyboard is quicker, and you no longer hear the start of other reading controls, such as Headings, on the way.
 - You can change the order of the reading controls, including those that scripts add. Go to Reading controls > Order of reading controls. Restore default order is at the end of the list.

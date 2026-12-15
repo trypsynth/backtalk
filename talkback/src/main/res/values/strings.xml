@@ -3217,6 +3217,10 @@ Description: Explain that the feature is enabled for all images. [CHAR_LIMIT=NON
   <!-- Usage hint for no screen-search keyword. [CHAR_LIMIT=NONE] -->
   <string name="screen_search_no_keyword_hint_pre_r">No keyword yet. To start a new search, swipe left then down or open screen search from the Backtalk menu.</string>
 
+  <!-- Announced when the Switch to braille keyboard command has made the braille keyboard the current keyboard. [CHAR_LIMIT=50] -->
+  <string name="switched_to_braille_keyboard">Switched to braille keyboard</string>
+  <!-- Announced when the Switch to braille keyboard command is used and the braille keyboard is already the current keyboard. [CHAR_LIMIT=50] -->
+  <string name="already_on_braille_keyboard">Already on braille keyboard</string>
   <!-- Announced when can't switching to braille keyboard . [CHAR_LIMIT=150] -->
   <string name="switch_to_braille_keyboard_failure_msg">Braille keyboard isn\'t turned on. Go to Backtalk settings, set up Braille keyboard, and try again.</string>
   <!-- Announced when the popup window is shown. [CHAR_LIMIT=50]-->
