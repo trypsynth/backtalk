@@ -3935,6 +3935,18 @@ public class TalkBackService extends AccessibilityServiceCompat
               res.getString(R.string.pref_speak_container_element_positions_key),
               res.getBoolean(R.bool.pref_speak_container_element_positions_default));
       globalVariables.setSpeakCollectionInfo(speakCollectionInfo);
+      globalVariables.setSpeakListInfo(
+          VerbosityPreferences.getPreferenceValueBool(
+              prefs,
+              res,
+              res.getString(R.string.pref_speak_list_info_key),
+              res.getBoolean(R.bool.pref_speak_list_info_default)));
+      globalVariables.setSpeakTableInfo(
+          VerbosityPreferences.getPreferenceValueBool(
+              prefs,
+              res,
+              res.getString(R.string.pref_speak_table_info_key),
+              res.getBoolean(R.bool.pref_speak_table_info_default)));
 
       // Update preference: table column headers order/visibility.
       String tableColumnHeaders =

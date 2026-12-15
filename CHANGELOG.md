@@ -6,6 +6,7 @@ When you make a change that users will notice, add a line for it to the top sect
 
 ## 0.3.0
 
+- You can hear about lists but not tables and grids, or the other way round. In Verbosity, turn off Speak list info or Speak table info.
 - More of Backtalk is in Spanish, including voice profiles, sound themes, scripts and pause, and some old Spanish names that still said TalkBack now say Backtalk.
 - Switch to braille keyboard now says "Switched to braille keyboard", or "Already on braille keyboard" if the braille keyboard is already in use.
 - The rotor now works in the braille keyboard. Turn two fingers to select a reading control, and then swipe up or down to use it.

@@ -30,6 +30,20 @@
         android:summary="@string/summary_speak_container_element_positions"
         android:title="@string/pref_speak_container_element_positions_title" />
 
+    <!-- Lists, which need Speak container info -->
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_speak_list_info_default"
+        android:key="@string/pref_speak_list_info_key"
+        android:summary="@string/pref_speak_list_info_summary"
+        android:title="@string/pref_speak_list_info_title" />
+
+    <!-- Tables and grids, which need Speak container info -->
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_speak_table_info_default"
+        android:key="@string/pref_speak_table_info_key"
+        android:summary="@string/pref_speak_table_info_summary"
+        android:title="@string/pref_speak_table_info_title" />
+
     <!-- Table row and column numbers -->
     <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_table_speak_row_column_numbers_default"

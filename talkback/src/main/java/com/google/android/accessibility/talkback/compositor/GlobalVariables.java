@@ -55,6 +55,7 @@ import com.google.android.accessibility.utils.AccessibilityNodeInfoUtils;
 import com.google.android.accessibility.utils.FormFactorUtils;
 import com.google.android.accessibility.utils.KeyboardUtils;
 import com.google.android.accessibility.utils.Logger;
+import com.google.android.accessibility.utils.Role;
 import com.google.android.accessibility.utils.TimedFlags;
 import com.google.android.accessibility.utils.input.WindowsDelegate;
 import com.google.android.accessibility.utils.monitor.CollectionState;
@@ -184,6 +185,9 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   // Verbosity settings
   private boolean speakRoles = true;
   private boolean speakCollectionInfo = true;
+  // Lists, and tables and grids, can each be left out while Speak container info is on.
+  private boolean speakListInfo = true;
+  private boolean speakTableInfo = true;
 
   public static final String TABLE_HEADERS_BEFORE = "before";
   public static final String TABLE_HEADERS_AFTER = "after";
@@ -649,9 +653,32 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
     return isDescribingSwipeTarget;
   }
 
-  /** Returns if TalkBack speaks collection info. */
+  /**
+   * Returns if TalkBack speaks info about the current collection, which for a list or a table
+   * also depends on that kind's own setting.
+   */
   public boolean getSpeakCollectionInfo() {
+    if (!speakCollectionInfo) {
+      return false;
+    }
+    return switch (collectionState.getCollectionRole()) {
+      case Role.ROLE_LIST -> speakListInfo;
+      case Role.ROLE_GRID, Role.ROLE_STAGGERED_GRID -> speakTableInfo;
+      default -> true;
+    };
+  }
+
+  /** Returns if TalkBack speaks container info at all, for containers that aren't collections. */
+  public boolean getSpeakContainerInfo() {
     return speakCollectionInfo;
+  }
+
+  public void setSpeakListInfo(boolean value) {
+    speakListInfo = value;
+  }
+
+  public void setSpeakTableInfo(boolean value) {
+    speakTableInfo = value;
   }
 
   /** Sets if TalkBack speaks collection info. */

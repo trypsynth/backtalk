@@ -151,14 +151,21 @@ Verbosity > Order of item details sets the order in which Backtalk says an item'
 
 The order applies to every control, so with the default order a button is "Upload, button" everywhere.
 
-### Table and grid headers
+### Lists, tables, and grids
 
-Verbosity has two settings for tables and grids:
+Verbosity > Speak container info turns on or off what Backtalk says about lists, tables, grids, and other containers. While it's on, two switches below it leave out one kind:
+
+*   Speak list info: "In list", the position in the list, such as "3 of 10", and "Out of list".
+*   Speak table info: "In grid", the row and column, and "Out of grid". This covers tables too.
+
+For example, to hear about lists but not grids, turn off Speak table info.
+
+Verbosity has two more settings for tables and grids:
 
 *   Read column headers sets when headers are read: After cell data, Before cell data, or Do not read.
 *   Speak row and column numbers turns the row and column numbers on or off.
 
-Both need Speak container info turned on.
+Both need Speak container info and Speak table info turned on.
 
 ### Volume changes
 

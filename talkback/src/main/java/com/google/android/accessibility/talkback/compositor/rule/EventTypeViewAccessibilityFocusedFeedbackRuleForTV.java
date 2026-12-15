@@ -89,8 +89,9 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRuleForTV {
         .append(String.format(", speakRoles=%s", speakRoles));
 
     // Prepare collection transition state if the collection transition happened for feedback.
-    if (speakCollectionInfo) {
-      CharSequence collectionTransition = globalVariables.getCollectionTransitionDescription();
+    if (globalVariables.getSpeakContainerInfo()) {
+      CharSequence collectionTransition =
+          speakCollectionInfo ? globalVariables.getCollectionTransitionDescription() : "";
       if (!TextUtils.isEmpty(collectionTransition)) {
         outputJoinList.add(collectionTransition);
         logString.append(String.format("\n    collectionTransition={%s}", collectionTransition));
