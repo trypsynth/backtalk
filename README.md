@@ -45,6 +45,22 @@ On Android 13 and later, Android can refuse to turn on an accessibility service 
 3.  Open More options, and select Allow restricted settings.
 4.  Turn on Backtalk again.
 
+### If Android blocks the install
+
+Google Play Protect can block Backtalk as a harmful or suspected malicious app. It's cautious about any app with an accessibility service, because such an app can control the phone. The warning can name Play Protect or only Android System, and it might have no button to continue. To install Backtalk:
+
+1.  Open the Play Store, and select your profile picture.
+2.  Select Play Protect, and then Settings.
+3.  Pause or turn off Scan apps with Play Protect.
+4.  Install `backtalk.apk`.
+5.  Turn Scan apps with Play Protect on again.
+
+Updates install without the warning after that.
+
+On a Samsung phone, also turn off Auto Blocker in Settings > Security and privacy while you install, if it's on.
+
+If the install is still blocked, install the file from a computer with `adb install backtalk.apk`. This needs USB debugging, which is in developer options.
+
 ### Android TV
 
 The same `backtalk.apk` installs on Android TV and Google TV. Backtalk on a TV has only been tried on an emulator.
