@@ -615,7 +615,19 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_keyboard))) {
       String inputMethodInfoId = KeyboardUtils.getEnabledImeId(service, service.getPackageName());
       if (!TextUtils.isEmpty(inputMethodInfoId)) {
-        result = service.getSoftKeyboardController().switchToInputMethod(inputMethodInfoId);
+        if (inputMethodInfoId.equals(KeyboardUtils.getCurrentInputMethod(service))) {
+          result =
+              pipeline.returnFeedback(
+                  eventId,
+                  Feedback.speech(service.getString(R.string.already_on_braille_keyboard)));
+        } else {
+          result = service.getSoftKeyboardController().switchToInputMethod(inputMethodInfoId);
+          if (result) {
+            pipeline.returnFeedback(
+                eventId,
+                Feedback.speech(service.getString(R.string.switched_to_braille_keyboard)));
+          }
+        }
       } else {
         result =
             pipeline.returnFeedback(
