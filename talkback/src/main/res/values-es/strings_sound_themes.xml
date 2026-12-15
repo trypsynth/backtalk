@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="title_pref_sound_themes">Temas de sonido</string>
+  <string name="sound_themes_installed_category">Temas instalados</string>
+  <string name="sound_theme_backtalk_description">Sonidos y vibraciones de Backtalk, además de los sonidos que hayas añadido.</string>
+  <string name="sound_theme_in_use">En uso</string>
+  <string name="sound_theme_by">Por <xliff:g id="author" example="Bryan Smart">%1$s</xliff:g>
+    </string>
+  <string name="sound_theme_control_sounds_on">Activa los sonidos y las vibraciones de los controles.</string>
+  <string name="sound_theme_control_sounds_off">Desactiva los sonidos y las vibraciones de los controles.</string>
+  <string name="sound_theme_about">Acerca de este tema</string>
+  <string name="sound_theme_export">Guardar como archivo de tema</string>
+  <string name="sound_theme_remove">Eliminar</string>
+  <string name="sound_theme_remove_button">Eliminar</string>
+  <string name="sound_theme_export_failed">Backtalk no pudo guardar el archivo del tema.</string>
+  <string name="sound_themes_install_category">Instalar un tema</string>
+  <string name="title_pref_sound_theme_install_file">Desde un archivo</string>
+  <string name="title_pref_sound_theme_install_link">Desde un enlace</string>
+  <string name="title_pref_sound_theme_install_source">Desde una fuente</string>
+  <string name="sound_theme_sources">Fuentes de temas de sonido</string>
+  <string name="sound_theme_source_empty">No hay temas de sonido en esta fuente.</string>
+  <string name="sound_theme_source_failed">No se pudieron cargar los temas de sonido. <xliff:g id="reason" example="HTTP 404">%1$s</xliff:g>
+    </string>
+  <string name="sound_theme_install_label">Instalar tema de sonido</string>
+  <string name="sound_theme_install_and_use">Instalar y usar</string>
+  <string name="sound_theme_install">Instalar</string>
+  <string name="sound_theme_install_https_only">Los enlaces a temas de sonido deben empezar por https.</string>
+  <string name="title_pref_actions_sound_timing">Sonido de acciones disponibles</string>
+  <string name="title_pref_sound_scheme">Esquema de sonido</string>
+  <string name="title_pref_manage_sound_themes">Administrar temas de sonido</string>
+  <string name="summary_pref_manage_sound_themes">Crea, instala, exporta o elimina temas de sonido, y modifica sus ajustes y sonidos.</string>
+  <string name="title_pref_new_sound_theme">Tema nuevo</string>
+  <string name="summary_pref_new_sound_theme">Crea tu tema y escucha cada sonido al elegirlo.</string>
+  <string name="sound_theme_customisation">Personalización del sonido</string>
+</resources>

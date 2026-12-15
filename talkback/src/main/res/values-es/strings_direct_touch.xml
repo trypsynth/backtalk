@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="direct_touch_on">Modo de toque directo activado</string>
+  <string name="direct_touch_off">Modo de toque directo desactivado</string>
+  <string name="direct_touch_tile_label">Modo de toque directo</string>
+  <string name="title_pref_direct_touch">Modo de toque directo</string>
+  <string name="direct_touch_apps_category">Aplicaciones</string>
+  <string name="direct_touch_action_typing_on">Activar la escritura directa</string>
+  <string name="direct_touch_action_typing_off">Desactivar la escritura directa</string>
+  <string name="direct_touch_typing_summary_on">Escritura directa activada</string>
+</resources>

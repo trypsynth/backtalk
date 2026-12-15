@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="title_pref_status_readout">Lectura del estado del teléfono</string>
+  <string name="status_item_time">Hora</string>
+  <string name="status_item_battery">Batería</string>
+  <string name="status_item_battery_summary">Nivel de batería, estado de carga y modo de ahorro de batería</string>
+  <string name="status_item_wifi_summary">Nombre de la red e intensidad de la señal</string>
+  <string name="status_item_mobile">Red móvil</string>
+  <string name="status_item_mobile_summary">Operador, tipo de red e intensidad de la señal</string>
+  <string name="status_item_ringer">Timbre y No molestar</string>
+  <string name="status_item_ringer_summary">Solo cuando el timbre está en silencio o en vibración, o cuando está activado No molestar.</string>
+  <string name="status_item_airplane_mode">Modo avión</string>
+  <string name="status_item_airplane_mode_summary">Solo cuando está activado el modo avión.</string>
+  <string name="shortcut_change_sound_mode">Cambiar el modo de sonido</string>
+  <string name="shortcut_toggle_do_not_disturb">Activar o desactivar No molestar</string>
+  <string name="sound_mode_ring">Sonido activado</string>
+  <string name="do_not_disturb_still_on">No molestar sigue activado. Desactívalo en los ajustes rápidos.</string>
+  <string name="do_not_disturb_access_needed">Para usar esta función, permite que Backtalk controle el modo No molestar.</string>
+</resources>

@@ -206,4 +206,11 @@
   <string name="custom_gesture_try_another">Prueba con otro gesto. Para ver una lista de todos los gestos disponibles, ve al Centro de Ayuda del teclado braille de TalkBack. %s</string>
   <string name="custom_gesture_no_match">Los gestos no coinciden</string>
   <string name="custom_gesture_perform_again">Vuelve a hacer el gesto que quieres usar. %s</string>
+  <string name="title_pref_flip_dots_vertically">Intercambiar los puntos superiores e inferiores</string>
+  <string name="summary_pref_flip_dots_vertically">El punto 1 intercambia su posición con el punto 3, y el punto 4 con el punto 6.</string>
+  <string name="title_pref_tablet_held_up_faces_away">Teclado hacia fuera al sostener la tableta en alto</string>
+  <string name="summary_pref_tablet_held_up_faces_away">Si está desactivado, al sostener en alto la tableta o el teléfono desplegado se usa la disposición de mesa, con el teclado orientado hacia ti.</string>
+  <string name="title_pref_typing_sounds">Sonidos al escribir</string>
+  <string name="summary_pref_typing_sounds">Reproduce un sonido de tecla al escribir un carácter, un espacio o un salto de línea, o al borrar.</string>
+  <string name="title_pref_braille_keyboard_echo">Eco del teclado</string>
 </resources>

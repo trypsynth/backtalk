@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="title_pref_on_device_ai">Inteligencia artificial en el dispositivo</string>
+  <string name="summary_pref_on_device_ai">Describe imágenes y pantallas con un modelo en este teléfono, sin clave de API.</string>
+  <string name="pref_on_device_ai_enable">Usar inteligencia artificial en el dispositivo</string>
+  <string name="pref_on_device_ai_enable_summary">Este teléfono describe las imágenes y las capturas de pantalla sin enviarlas a Google. El proceso es más lento y consume más batería que el servicio en línea.</string>
+  <string name="pref_on_device_ai_enable_needs_model">Primero descarga o importa un modelo.</string>
+  <string name="pref_on_device_ai_not_enough_ram">Este modelo no está disponible: el teléfono no tiene suficiente memoria.</string>
+  <string name="pref_on_device_ai_model">Modelo</string>
+  <string name="on_device_ai_choose_model">Elegir un modelo</string>
+  <string name="pref_on_device_ai_download">Descargar modelo (%1$s)</string>
+  <string name="pref_on_device_ai_download_summary">Se descarga una vez desde Hugging Face. Después, esta función no envía datos por la red.</string>
+  <string name="on_device_ai_announce_done">Modelo descargado</string>
+  <string name="pref_on_device_ai_importing">Se está comprobando el archivo del modelo</string>
+  <string name="pref_on_device_ai_manage">Administrar modelos</string>
+  <string name="pref_on_device_ai_manage_none">No hay modelos descargados.</string>
+  <string name="title_pref_manage_models">Administrar modelos</string>
+  <string name="pref_on_device_ai_import">Usar un archivo de modelo guardado</string>
+  <string name="on_device_ai_import_done">Modelo instalado</string>
+  <string name="pref_on_device_ai_timeout">Tiempo límite para responder</string>
+  <string name="on_device_ai_choose_timeout">Tiempo límite para responder</string>
+  <string name="pref_on_device_ai_short_prompts">Descripciones de pantalla más breves</string>
+  <string name="pref_on_device_ai_gpu">Usar el procesador gráfico (GPU)</string>
+  <string name="pref_on_device_ai_gpu_summary">Puede ser más rápido y usar menos memoria. Desactiva esta opción si las respuestas fallan.</string>
+  <string name="on_device_ai_error_low_space">No hay suficiente espacio libre para este modelo.</string>
+  <string name="on_device_ai_metered_title">¿Descargar con datos móviles?</string>
+  <string name="on_device_ai_metered_download">Descargar</string>
+  <string name="on_device_ai_cancel">Cancelar</string>
+</resources>

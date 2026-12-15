@@ -318,4 +318,6 @@
   <string name="popup_message_history_consent_dialog_msg">Esto almacenará algunos mensajes, como notificaciones y alarmas, en TalkBack. Puedes cambiar este ajuste en cualquier momento.</string>
   <string name="popup_message_history_consent_dialog_positive_btn">Activar</string>
   <string name="popup_message_history_consent_dialog_negative_btn">No, gracias</string>
+  <string name="bd_preference_cursor_on_non_editable_title">Mostrar el cursor en elementos que no se pueden editar</string>
+  <string name="external_displays_title">Líneas braille de otras aplicaciones</string>
 </resources>

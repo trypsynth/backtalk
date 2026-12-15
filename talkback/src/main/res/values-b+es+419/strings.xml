@@ -96,7 +96,7 @@
   <string name="title_pref_category_manage_gestures">Gestos</string>
   <string name="title_pref_manage_labels">Etiquetas personalizadas</string>
   <string name="title_pref_manage_customize_menus">Editar menús</string>
-  <string name="title_pref_category_context_menu">Personalizar menú de TalkBack</string>
+  <string name="title_pref_category_context_menu">Menú de Backtalk</string>
   <string name="title_pref_category_selector_menu">Personalizar controles de lectura</string>
   <string name="title_pref_category_navigation_menu">Editar opciones de navegación</string>
   <string name="pref_category_context_menu_summary">Para usar el menú de TalkBack, presiona la pantalla con 3 dedos. También puedes deslizar el dedo hacia arriba y a la derecha, o bien hacia abajo y a la derecha.</string>
@@ -116,11 +116,11 @@
   <string name="title_pref_show_tos">Condiciones del Servicio</string>
   <string name="title_pref_show_privacy_policy">Política de Privacidad</string>
   <string name="title_pref_category_fingerprint_touch_shortcuts">Gestos del sensor de huellas dactilares</string>
-  <string name="title_pref_category_tutorial">Instructivo de TalkBack</string>
+  <string name="title_pref_category_tutorial">Tutorial de Backtalk</string>
   <string name="title_pref_category_help_no_tutorial">Ayuda</string>
   <string name="title_pref_category_typing">Escritura</string>
   <string name="title_pref_advanced_settings">Configuración avanzada</string>
-  <string name="title_pref_show_exit_watermark">Mostrar instrucciones para desactivar TalkBack</string>
+  <string name="title_pref_show_exit_watermark">Mostrar instrucciones para desactivar Backtalk</string>
   <string name="summary_pref_show_exit_watermark">Se muestra un mensaje cuando TalkBack está activado para ayudarte a desactivarlo rápidamente</string>
   <string name="talkback_exit_watermark_text">Se activó TalkBack. Mantén presionados 2 dedos en la pantalla durante 5 segundos para desactivarlo. Para dejar de mostrar este mensaje, presiona con 3 dedos para abrir el menú de TalkBack.</string>
   <string name="talkback_exit_watermark_hint_text">Se muestra un banner que indica que TalkBack está activado. Para desactivar TalkBack, presiona con 2 dedos la pantalla durante 5 segundos. Para quitar este banner, ve a la configuración de TalkBack.</string>
@@ -343,7 +343,7 @@
   <string name="title_pref_category_developer_settings">Configuración para desarrolladores</string>
   <string name="title_activity_dump_a11y_event">Seleccionar eventos para registrar</string>
   <string name="title_pref_dump_a11y_event">Filtrar el registro de eventos de accesibilidad</string>
-  <string name="pref_reduce_window_delay_title">Reducir el retraso del anuncio de ventana</string>
+  <string name="pref_reduce_window_delay_title">Desactivar las animaciones</string>
   <string name="title_pref_log_level">Nivel de generación de registros</string>
   <string name="title_pref_diagnosis_mode">Modo de diagnóstico</string>
   <string name="title_pref_tts_overlay">Mostrar la salida de voz</string>
@@ -362,7 +362,7 @@
 Controla la rapidez con la que habla TalkBack después de que se mueve el foco. Un retraso más corto hace que TalkBack se sienta más rápido, pero puede dificultar las acciones de presionar dos y tres veces.\n\n
 Los retrasos inferiores a 0.3 segundos cambiarán la acción de presionar dos veces para activar a presionar con dos dedos para activar.
       </string>
-  <string name="title_pref_talkback_gesture_detection">Controlar gestos en TalkBack</string>
+  <string name="title_pref_talkback_gesture_detection">Reconocer gestos en Backtalk</string>
   <string name="toast_pref_talkback_gesture_detection">Desactiva y vuelve a activar TalkBack para habilitar la opción.</string>
   <string name="title_pref_auto_image_captioning">Descripciones automáticas</string>
   <string name="title_pref_category_automatic_description_summary">Obtén descripciones detalladas de imágenes generadas por IA cuando selecciones \“Describir imagen\” en el menú de TalkBack.\n\nTambién puedes obtener descripciones automáticas cuando enfoques una imagen o un ícono. Las descripciones automáticas funcionan sin conexión a Internet.</string>
@@ -493,12 +493,12 @@ Los retrasos inferiores a 0.3 segundos cambiarán la acción de presionar dos ve
   <string name="shortcut_speech_rate_decrease">Disminuir la velocidad de habla</string>
   <string name="shortcut_toggle_selection">Iniciar o finalizar el modo de selección</string>
   <string name="shortcut_show_tutorial">Abrir instructivo</string>
-  <string name="shortcut_toggle_braille_contracted_mode">Cambiar entre contraído (grado 2) y no contraído (grado 1)</string>
-  <string name="shortcut_toggle_braille_on_screen_overlay">Ocultar o mostrar braille en pantalla para pantallas braille</string>
+  <string name="shortcut_toggle_braille_contracted_mode">Alternar entre braille contraído (grado 2) y no contraído (grado 1)</string>
+  <string name="shortcut_toggle_braille_on_screen_overlay">Mostrar u ocultar en pantalla la salida de la línea braille conectada</string>
   <string name="shortcut_toggle_sound_feedback">Activa o desactiva las respuestas de sonido (íconos sonoros)</string>
   <string name="shortcut_show_learn_mode_page">Practicar combinaciones de teclas</string>
-  <string name="shortcut_announce_phonetic_pronunciation">Leer las letras con pronunciación fonética para el elemento destacado</string>
-  <string name="shortcut_cycle_punctuation_verbosity">Nivel de puntuación del ciclo</string>
+  <string name="shortcut_announce_phonetic_pronunciation">Leer con pronunciación fonética las letras del elemento enfocado</string>
+  <string name="shortcut_cycle_punctuation_verbosity">Cambiar el nivel de lectura de la puntuación</string>
   <string name="title_local_breakout_no_items">No hay elementos de menú.</string>
   <string name="title_web_breakout_next_section">Sección siguiente</string>
   <string name="title_web_breakout_next_list">Lista siguiente</string>
@@ -534,7 +534,7 @@ Los retrasos inferiores a 0.3 segundos cambiarán la acción de presionar dos ve
   <string name="title_show_screen_search">Búsqueda directa</string>
   <string name="title_show_voice_commands">Comandos por voz</string>
   <string name="title_show_keyboard_shortcuts">Combinaciones de teclas</string>
-  <string name="talkback_show_talkback_settings">Configuración de TalkBack</string>
+  <string name="talkback_show_talkback_settings">Ajustes de Backtalk</string>
   <string name="title_show_braille_display_settings">Configuración de la pantalla braille</string>
   <string name="title_granularity_default">Navegación predeterminada</string>
   <string name="title_action_dismiss">Descartar</string>

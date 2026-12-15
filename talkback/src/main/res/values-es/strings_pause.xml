@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="title_pause_backtalk">Pausar Backtalk</string>
+  <string name="summary_pause_backtalk">Suspende la voz, los gestos y la exploración táctil hasta que reanudes Backtalk.</string>
+  <string name="keycombo_menu_global_pause_backtalk">Pausar o reanudar Backtalk</string>
+  <string name="message_resume_screen_on">Para reanudar Backtalk, toca la notificación «Backtalk está en pausa», presiona rápidamente tres veces el botón para bajar el volumen o apaga y vuelve a encender la pantalla.</string>
+  <string name="title_pref_resume_on_screen_on">Reanudar al encender la pantalla</string>
+  <string name="summary_pref_resume_on_screen_on">Si Backtalk está en pausa</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="title_pref_control_sounds">Sonidos y vibraciones de los controles</string>
+  <string name="title_pref_control_sounds_speak_roles">Seguir anunciando el tipo de control</string>
+  <string name="summary_pref_control_sounds_speak_roles">Cuando se reproduce el sonido de un control, Backtalk también anuncia de qué tipo es, por ejemplo, «botón». Este ajuste se aplica a todos los temas de sonido.</string>
+  <string name="title_pref_control_sounds_3d">Audio en 3D</string>
+  <string name="individual_sound_control_button">Sonido de control: botón</string>
+  <string name="individual_sound_control_checkbox">Sonido de control: casilla</string>
+  <string name="individual_sound_control_radio_button">Sonido de control: botón de opción</string>
+  <string name="individual_sound_control_edit_text">Sonido de control: campo de edición</string>
+  <string name="individual_sound_control_combo_box">Sonido de control: lista desplegable</string>
+  <string name="individual_sound_control_slider">Sonido de control: deslizador</string>
+  <string name="individual_sound_control_link">Sonido de control: enlace</string>
+  <string name="individual_sound_control_image">Sonido de control: imagen</string>
+  <string name="individual_sound_control_clock">Sonido de control: reloj</string>
+  <string name="individual_sound_control_tab">Sonido de control: pestaña</string>
+  <string name="individual_sound_control_menu_item">Sonido de control: elemento de menú</string>
+  <string name="individual_sound_control_list_item">Sonido de control: elemento de lista</string>
+  <string name="individual_sound_control_tree_item">Sonido de control: elemento de una vista de árbol</string>
+</resources>

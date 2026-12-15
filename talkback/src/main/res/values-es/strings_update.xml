@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="title_pref_check_for_updates">Buscar actualizaciones</string>
+  <string name="title_pref_auto_update_check">Buscar actualizaciones automáticamente</string>
+  <string name="summary_pref_auto_update_check">Busca una vez al día y avisa si hay una compilación nueva.</string>
+  <string name="title_pref_development_builds">Compilaciones de desarrollo</string>
+  <string name="summary_pref_development_builds">Recibe los cambios en cuanto se publican, antes de que lleguen a una versión estable.</string>
+  <string name="title_pref_whats_new">Novedades</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="summary_pref_scripts">Cambia cómo funciona Backtalk en determinadas aplicaciones.</string>
+  <string name="script_install_label">Instalar script de Backtalk</string>
+  <string name="shortcut_toggle_scripts">Activar o desactivar todos los scripts</string>
+  <string name="script_author">Por <xliff:g id="author">%1$s</xliff:g>
+    </string>
+  <string name="script_install_no_permissions">No se requieren permisos.</string>
+  <string name="script_install_button">Instalar</string>
+  <string name="script_check_update">Buscar actualización</string>
+  <string name="script_enabled">Activar</string>
+  <string name="script_settings_category">Ajustes</string>
+  <string name="script_install_permissions_note">Puedes desactivarlos después.</string>
+  <string name="script_manage_category">Administrar</string>
+  <string name="script_log">Registro</string>
+  <string name="script_log_summary">Mensajes y errores desde que se inició Backtalk</string>
+  <string name="script_remove">Eliminar</string>
+  <string name="script_remove_message">Elimina su código, sus datos y sus ajustes.</string>
+  <string name="script_log_empty">El registro está vacío.</string>
+  <string name="script_log_clear">Borrar registro</string>
+  <string name="script_log_copy">Copiar registro</string>
+  <string name="script_log_copied">Registro copiado</string>
+  <string name="script_install_anyway">Instalar de todos modos</string>
+  <string name="shortcut_inspect_item">Inspeccionar el elemento enfocado</string>
+  <string name="shortcut_copy_screen_tree">Copiar la estructura de la pantalla</string>
+  <string name="summary_copy_screen_tree_menu">Copia en formato JSON los elementos de la pantalla para crear scripts.</string>
+  <string name="summary_inspect_item_menu">Lee y copia los detalles del elemento enfocado para crear scripts.</string>
+  <string name="script_binding_menu">Menú de Backtalk</string>
+  <string name="script_binding_turn_on">Activar</string>
+  <string name="script_binding_turn_off">Desactivar</string>
+  <string name="script_sources">Fuentes de scripts</string>
+  <string name="script_sources_none">No hay fuentes añadidas</string>
+  <string name="script_source_add">Añadir fuente</string>
+  <string name="script_source_add_button">Añadir</string>
+  <string name="script_source_loading">Cargando</string>
+  <string name="script_source_empty">Esta fuente no tiene scripts.</string>
+  <string name="script_source_remove">Eliminar fuente</string>
+</resources>

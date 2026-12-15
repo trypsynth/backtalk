@@ -39,4 +39,14 @@
   <string name="individual_vibration_gesture">Inicio de gesto</string>
   <string name="individual_vibration_typo">Error ortográfico</string>
   <string name="individual_vibration_notification">Anuncio</string>
+  <string name="individual_sound_screen_on">Pantalla encendida</string>
+  <string name="individual_sound_rotor_next">Ajuste siguiente</string>
+  <string name="individual_sound_rotor_previous">Ajuste anterior</string>
+  <string name="individual_sound_keyboard_show">Se mostró el teclado</string>
+  <string name="individual_sound_keyboard_hide">Teclado oculto</string>
+  <string name="individual_sound_direct_touch_enter">Modo de toque directo activado</string>
+  <string name="individual_sound_direct_touch_exit">Modo de toque directo desactivado</string>
+  <string name="individual_sound_wrap_forward">Se volvió al inicio de la lista</string>
+  <string name="individual_sound_wrap_back">Se volvió al final de la lista</string>
+  <string name="individual_sound_actions_available">Hay acciones disponibles</string>
 </resources>
