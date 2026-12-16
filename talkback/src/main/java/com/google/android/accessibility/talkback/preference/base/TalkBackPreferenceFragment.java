@@ -112,19 +112,6 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
         && !FeatureSupport.supportBrailleKeyboard(context)) {
       removePreference(R.string.pref_category_typing_key, R.string.pref_brailleime_key);
       removePreference(R.string.pref_category_typing_key, R.string.pref_brailledisplay_key);
-    } else {
-      boolean isMultiTouchSupported =
-          context
-              .getPackageManager()
-              .hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN_MULTITOUCH_JAZZHAND);
-      if (!isMultiTouchSupported) {
-        final Preference brailleKeyboardCategory =
-            findPreferenceByResId(R.string.pref_brailleime_key);
-        if (brailleKeyboardCategory != null) {
-          brailleKeyboardCategory.setEnabled(false);
-          brailleKeyboardCategory.setSummary(R.string.summary_pref_brailleime_disabled);
-        }
-      }
     }
 
     if (FormFactorUtils.isAndroidTv()) {
@@ -203,10 +190,24 @@ public class TalkBackPreferenceFragment extends TalkbackBaseFragment {
     }
   }
 
+  private void updateBrailleKeyboardPreference() {
+    Preference keyboard = findPreferenceByResId(R.string.pref_brailleime_key);
+    if (keyboard == null
+        || context.getPackageManager().hasSystemFeature(
+            PackageManager.FEATURE_TOUCHSCREEN_MULTITOUCH_JAZZHAND)) {
+      return;
+    }
+    TalkBackService service = TalkBackService.getInstance();
+    boolean available = service != null && service.isBrailleDisplayConnectedAndNotSuspended();
+    keyboard.setEnabled(available);
+    keyboard.setSummary(available ? null : getString(R.string.summary_pref_brailleime_disabled));
+  }
+
   @Override
   public void onResume() {
     super.onResume();
     updateSurveyOption();
+    updateBrailleKeyboardPreference();
     updatePhysicalKeyboardPreference();
     updateTtsOverlay();
 

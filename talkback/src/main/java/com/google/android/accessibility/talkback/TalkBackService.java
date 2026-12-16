@@ -1644,6 +1644,11 @@ public class TalkBackService extends AccessibilityServiceCompat
         && (node.isEditable() || Role.getRole(node) == Role.ROLE_EDIT_TEXT);
   }
 
+  /** Whether the braille keyboard can take input from a connected display. */
+  public boolean isBrailleDisplayConnectedAndNotSuspended() {
+    return brailleDisplay != null && brailleDisplay.isBrailleDisplayConnectedAndNotSuspended();
+  }
+
   private boolean isBrailleImeTouchInteracting() {
     return getBrailleImeForTalkBack() != null && getBrailleImeForTalkBack().isTouchInteracting();
   }
