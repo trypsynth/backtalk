@@ -14,7 +14,8 @@ public final class FeatureFlagReader {
 
   /** Whether to enable braille ime on device without five touch points. */
   public static boolean enableBrailleImeOnDeviceWithoutFivePointers(Context context) {
-    return false;
+    // BrailleIme still requires a connected, non-suspended display on these devices.
+    return true;
   }
 
   /** Whether to use gesture customization. */
