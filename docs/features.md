@@ -145,6 +145,8 @@ Verbosity > Speak letters phonetically sets how Backtalk says a letter when you 
 
 The same setting is in the on-screen keyboard settings.
 
+In Chinese, the word tells a character apart from others that sound the same, as in "大，大小的大". When your phone is set to Simplified Chinese, the words are in Simplified Chinese too.
+
 ### Order of item details
 
 Verbosity > Order of item details sets the order in which Backtalk says an item's name, type, and state. You can put the three in any order. To move one, use its Move up and Move down actions, or double-tap and hold it, then drag.

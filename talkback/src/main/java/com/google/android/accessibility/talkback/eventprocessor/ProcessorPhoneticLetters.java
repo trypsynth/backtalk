@@ -360,6 +360,8 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
 
   // Map a character to a phonetic letter. If the locale cannot be parsed, falls back to english.
   private @Nullable CharSequence getPhoneticLetter(String locale, String letter) {
+    // Backtalk: such as zh-CN for zh-Hans-CN, which no table is named.
+    locale = ChinesePhoneticLetters.tableLocale(locale);
     Locale parsedLocale = LocaleUtils.parseLocaleString(locale);
     if (parsedLocale == null) {
       parsedLocale = Locale.getDefault();
@@ -425,6 +427,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
       } catch (JSONException e) {
         LogUtils.e(TAG, e.toString());
       }
+      ChinesePhoneticLetters.addSimplified(service.getResources(), locale, map);
     }
     return map;
   }
