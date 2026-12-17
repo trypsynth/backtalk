@@ -18,6 +18,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - A paused Backtalk can resume by itself when the screen turns on again. Turn on Resume when the screen turns on in Advanced settings.
 - Swiping through a long conversation in Google Messages no longer skips messages that are under the box where you type.
 - Changing the media volume with the rotor or a gesture no longer says "Minimum" or "Maximum" at every step on some phones, such as Samsung's.
+- Scripts can use swipe and hold gestures, such as Swipe right and hold.
 
 ## 0.2.1
 
