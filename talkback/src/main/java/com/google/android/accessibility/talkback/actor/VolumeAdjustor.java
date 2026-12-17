@@ -24,6 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import com.google.android.accessibility.talkback.AccessibilityVolumeStep;
 import com.google.android.accessibility.talkback.Feedback.AdjustVolume.StreamType;
+import com.google.android.accessibility.talkback.MediaVolumeStep;
 import com.google.android.accessibility.utils.FormFactorUtils;
 
 /**
@@ -63,14 +64,7 @@ public class VolumeAdjustor {
     return switch (streamType) {
       // Bluetooth headphones ignore adjustStreamVolume for this stream, so set it instead.
       case STREAM_TYPE_ACCESSIBILITY -> AccessibilityVolumeStep.step(audioManager, decrease, 0);
-      case STREAM_TYPE_MEDIA -> {
-        int before = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-        audioManager.adjustStreamVolume(
-            AudioManager.STREAM_MUSIC,
-            decrease ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_RAISE,
-            0);
-        yield audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) != before;
-      }
+      case STREAM_TYPE_MEDIA -> MediaVolumeStep.step(audioManager, decrease);
       default -> false; // Not supported
     };
   }
