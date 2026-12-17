@@ -58,6 +58,12 @@ When the screen turns on, the app in front is busy. A request for the last focus
 
 ## What apps report
 
+### Compose leaves out what another view covers
+
+Compose doesn't report the part of a list that a view drawn over the list covers. In Google Messages, the compose bar is drawn over the bottom of the message list. A message under the bar has no children, or isn't reported at all, so a swipe passes it. Showing that message with ACTION_SHOW_ON_SCREEN doesn't scroll the list, because the message is inside the list's bounds.
+
+A swipe's target can be cut off at the far edge of a list, with a gap of at least 32 dp before it. Backtalk then shows the target first. That scrolls the list, and the covered message comes partly out from under the bar. Backtalk focuses the covered message when it comes on screen, or else the target. Seen on an Android 17 emulator with Google Messages.
+
 ### A part that's outside its row isn't hidden
 
 Some apps keep a part of a list row out of sight by moving it outside the row, and don't mark it as hidden. Android still reports it as visible to the user. This is why "Speak items before they scroll into view" is off by default: with it on, Backtalk can read text that isn't shown.

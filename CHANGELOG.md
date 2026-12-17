@@ -16,6 +16,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Turning off Speak volume changes in Verbosity now also works for gestures, reading controls, and keyboard shortcuts that change the volume, not just the volume keys. You still hear when the volume is at its minimum or maximum.
 - Backtalk no longer gets much louder while the phone rings. Its speech stays at the volume that you set. This needs Android 12 or later.
 - A paused Backtalk can resume by itself when the screen turns on again. Turn on Resume when the screen turns on in Advanced settings.
+- Swiping through a long conversation in Google Messages no longer skips messages that are under the box where you type.
 
 ## 0.2.1
 

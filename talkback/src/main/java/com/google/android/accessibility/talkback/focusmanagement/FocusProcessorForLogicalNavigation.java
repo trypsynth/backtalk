@@ -222,6 +222,9 @@ public class FocusProcessorForLogicalNavigation {
   // Object-wrapper around static-method getAccessibilityFocus(), for test-mocking.
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
 
+  // Shows a swipe's target first when a view of the app may cover an item before it.
+  private final CoveredItems coveredItems;
+
   @NonNull private final TextComposer compositor;
   private final GlobalVariables globalVariables;
 
@@ -243,6 +246,36 @@ public class FocusProcessorForLogicalNavigation {
     this.searchState = searchState;
     this.compositor = compositor;
     this.globalVariables = globalVariables;
+    coveredItems =
+        new CoveredItems(
+            service,
+            focusFinder,
+            accessibilityFocusMonitor,
+            new CoveredItems.Host() {
+              @Override
+              public boolean showOnScreen(AccessibilityNodeInfoCompat node, EventId eventId) {
+                return FocusProcessorForLogicalNavigation.this.showOnScreen(node, eventId);
+              }
+
+              @Override
+              public void focus(
+                  AccessibilityNodeInfoCompat node,
+                  NavigationAction navigationAction,
+                  EventId eventId) {
+                setAccessibilityFocusInternal(node, navigationAction, eventId);
+              }
+
+              @Override
+              public void navigate(NavigationAction navigationAction, EventId eventId) {
+                TraversalTreeCache.clear("covered item search");
+                onNavigationAction(navigationAction, eventId);
+              }
+
+              @Override
+              public void ended() {
+                runSwipesAfterPageScroll();
+              }
+            });
     isWindowNavigationSupported = !FormFactorUtils.isAndroidTv();
     filterWindowForWindowNavigation = new WindowNavigationFilter(service, searchState);
   }
@@ -1430,6 +1463,12 @@ public class FocusProcessorForLogicalNavigation {
     }
 
     AccessibilityNodeInfoCompat target = navigationResult.getNode();
+
+    if (target != null
+        && coveredItems.showTargetFirst(
+            pivot, target, navigationAction, logicalDirection, eventId)) {
+      return true;
+    }
 
     if ((target != null) && navigationAction.shouldScroll) {
       boolean scrolled =
@@ -3173,8 +3212,9 @@ public class FocusProcessorForLogicalNavigation {
    * list is still moving after that item was focused early.
    */
   private boolean isWaitingForPageScroll() {
-    return pageScrollCallback != null
-        && (pageScrollCallback == scrollCallback || pageScrollCallback == settlingCallback);
+    return coveredItems.isWaiting()
+        || (pageScrollCallback != null
+            && (pageScrollCallback == scrollCallback || pageScrollCallback == settlingCallback));
   }
 
   /**
