@@ -212,6 +212,18 @@
             </intent-filter>
         </service>
 
+        <!-- Quick settings tile that turns direct touch on or off for the app in front -->
+        <service
+            android:name="com.google.android.accessibility.talkback.directtouch.DirectTouchAppTileService"
+            android:exported="true"
+            android:icon="@drawable/icon"
+            android:label="@string/direct_touch_app_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- TalkBack Preferences -->
         <activity
             android:name="com.google.android.accessibility.talkback.preference.TalkBackPreferencesActivity"

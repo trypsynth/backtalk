@@ -638,9 +638,11 @@ When these are gone, touch goes back to the game. The on-screen keyboard always 
 *   If a game draws its own keyboard, open the Actions menu on the game in the Apps list, and select Turn on direct typing.
 *   If a keyboard speaks by itself, such as Advanced Braille Keyboard, turn it on in the Apps list. Touches on it then go straight to it in every app.
 
-### Quick settings tile
+### Quick settings tiles
 
 To turn direct touch off and on without leaving your game, add the Direct touch tile to quick settings.
+
+To turn direct touch on or off for the app you're in, add the Direct touch for this app tile. It works like the app's switch in the Apps list, and shows the app's name. Opening quick settings always takes touch back from the app, so you can reach the tile even while direct touch is on.
 
 ### For game developers
 

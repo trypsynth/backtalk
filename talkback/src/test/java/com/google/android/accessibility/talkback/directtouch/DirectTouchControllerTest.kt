@@ -37,6 +37,7 @@ import com.google.android.accessibility.utils.input.WindowEventInterpreter
 import com.google.android.accessibility.utils.monitor.DisplayMonitor
 import java.time.Duration
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -179,6 +180,7 @@ class DirectTouchControllerTest {
     ManifestsShadow.manifestRequests = 0
     ViewIdsShadow.lookups = 0
     ViewIdsShadow.marked.clear()
+    DirectTouchFrontApp.packageName = null
   }
 
   @Test
@@ -221,6 +223,19 @@ class DirectTouchControllerTest {
     // System UI.
     assertEquals(3, RootsShadow.rootRequests)
     assertEquals(1, ManifestsShadow.manifestRequests)
+  }
+
+  @Test
+  fun theAppUnderTheShadeIsKeptForTheTile() {
+    windowsChange(GAME, WINDOWS_CHANGE_ADDED, statusBar(), navigationBar(), game())
+    val underShade = game(inactive = true)
+    windowsChange(SHADE, WINDOWS_CHANGE_ADDED, statusBar(), navigationBar(), underShade, shade())
+
+    assertEquals(GAME_PACKAGE, DirectTouchFrontApp.packageName)
+
+    controller.shutdown()
+
+    assertNull(DirectTouchFrontApp.packageName)
   }
 
   @Test

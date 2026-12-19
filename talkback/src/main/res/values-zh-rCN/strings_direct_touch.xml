@@ -7,6 +7,8 @@
 
     <!-- Label of the quick settings tile that pauses and resumes direct touch. [CHAR LIMIT=20] -->
     <string name="direct_touch_tile_label">直接触摸</string>
+    <!-- Label of the quick settings tile that turns direct touch on or off for the app in front. The app's name shows under it. [CHAR LIMIT=30] -->
+    <string name="direct_touch_app_tile_label">此应用的直接触摸</string>
 
     <!-- Title of the direct touch settings screen. [CHAR LIMIT=40] -->
     <string name="title_pref_direct_touch">直接触摸</string>

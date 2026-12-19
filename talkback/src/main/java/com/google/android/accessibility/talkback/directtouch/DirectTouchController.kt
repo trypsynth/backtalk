@@ -260,6 +260,7 @@ class DirectTouchController(
 
   fun shutdown() {
     prefs.unregisterOnSharedPreferenceChangeListener(prefsListener)
+    DirectTouchFrontApp.packageName = null
     handler.removeCallbacks(reevaluate)
     handler.removeCallbacks(recheck)
     handler.removeCallbacks(regionRecheck)
@@ -316,6 +317,12 @@ class DirectTouchController(
     nativeItemRoots.keys.retainAll(windows.map { it.id }.toSet())
     val mainPackage = windows.firstOrNull { it.id == mainWindowId }?.let { rootPackage(it) }
     mainPackage?.let { noteFirstSight(it) }
+    // For the Direct touch for this app tile, which is used with the shade open.
+    if (
+      mainPackage != null && mainPackage !in IGNORED_PACKAGES && mainPackage != service.packageName
+    ) {
+      DirectTouchFrontApp.packageName = mainPackage
+    }
     val directTyping = mainPackage != null && DirectTouchSettings.isDirectTyping(prefs, mainPackage)
     val regionMode = mainPackage != null && isRegionApp(mainPackage)
     val allowed = mainPackage != null && shouldBeActive(windows, mainPackage, regionMode)
