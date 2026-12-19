@@ -66,7 +66,7 @@ wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", v
 
 # Gemineye
 gson = "com.google.code.gson:gson:2.15.0"
-protobuf-javalite = "com.google.protobuf:protobuf-javalite:4.36.2"
+protobuf-javalite = "com.google.protobuf:protobuf-javalite:4.37.1"
 flexbox = "com.google.android.flexbox:flexbox:3.0.0"
 
 # Apache
