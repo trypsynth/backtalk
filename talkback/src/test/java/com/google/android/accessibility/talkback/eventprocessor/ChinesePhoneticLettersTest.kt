@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.eventprocessor
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,6 +60,18 @@ class ChinesePhoneticLettersTest {
     assertEquals("发展的发", map["发"])
     assertEquals("着急的着", map["着"])
     assertTrue(map.size > 10000)
+  }
+
+  @Test
+  fun traditionalCharactersAreMarkedInTheZhCnTable() {
+    val map = mutableMapOf<String, String>()
+
+    ChinesePhoneticLetters.addSimplified(resources(), "zh-CN", map)
+
+    assertEquals("头发的发，繁体字", map["髮"])
+    assertEquals("发展的发，繁体字", map["發"])
+    // Written in Simplified Chinese as well, so left to the zh table.
+    assertNull(map["乾"])
   }
 
   @Test
