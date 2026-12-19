@@ -42,9 +42,18 @@ to_mainland = OpenCC("tw2sp")
 # Characters only, for a word whose mainland wording leaves out the character described.
 to_simplified = OpenCC("t2s")
 
-# Descriptions of common characters whose zh-TW one doesn't convert.
+# Descriptions of common characters whose zh-TW one doesn't convert, or converts to a word that
+# isn't the usual one on the mainland.
 OVERRIDES = {
+    # zh-TW describes 著 by 著作, which keeps 著 in Simplified Chinese.
     "着": "着急的着",
+    # OpenCC lists 鍾 before 鐘, and 裏 before 里, which gave 钟情 and 表里如一.
+    "钟": "时钟的钟",
+    "里": "这里的里",
+    # The mainland writes 沈重 as 沉重. 沈阳 comes from 瀋陽.
+    "沈": "沈阳的沈",
+    # From 籤詩, a Taiwanese temple word, rather than 簽名.
+    "签": "签名的签",
 }
 
 # The note that ends a description of a Simplified character, which says nothing in a table of
