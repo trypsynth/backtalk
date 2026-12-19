@@ -12,7 +12,7 @@ the same each time, and run the script from the repository's root:
     python3 tools/zh_cn_phonetic_letters/make_zh_cn_phonetic_letters.py
 
 It writes talkback/src/main/res/raw/phonetic_letters_zh_cn.json, which maps each Simplified
-character to its description. Backtalk adds it to the zh-CN table of phonetic_letters.json, which
+character, and each Traditional one, to its description. Backtalk adds it to the zh-CN table of phonetic_letters.json, which
 has only the Latin letters.
 
 Each Simplified character gets the description of the Traditional character that it comes from.
@@ -23,6 +23,13 @@ a rare character is written, are converted as they are, without the note that a 
 Simplified form of another. OVERRIDES replaces the few common characters whose zh-TW description
 doesn't convert, such as 着, which zh-TW describes by 著作, a word that keeps 著 in Simplified
 Chinese.
+
+A Traditional character gets its own zh-TW description in Simplified characters, followed by
+"，繁体字", so that 髮 is "头发的发，繁体字" and 发 is "发展的发". Without it, a phone set to
+Simplified Chinese would describe 髮 from the zh table, in Traditional wording, with nothing to
+tell it from 发. A character counts as Traditional when OpenCC converts it to another one and
+doesn't also list it as Simplified, as it does 乾 and 於, which the mainland writes in some words.
+苧 is left out too, because it's the Simplified form of 薴.
 """
 
 import json
@@ -56,6 +63,9 @@ OVERRIDES = {
     "签": "签名的签",
 }
 
+# What follows the description of a Traditional character.
+TRADITIONAL_NOTE = "，繁体字"
+
 # The note that ends a description of a Simplified character, which says nothing in a table of
 # Simplified characters.
 SIMPLIFIED_NOTE = re.compile(r"，?简体字$")
@@ -77,6 +87,17 @@ def traditional_forms():
         for line in lines:
             simplified, traditional = line.rstrip("\n").split("\t")
             forms[simplified] = traditional.split(" ")
+    return forms
+
+
+def simplified_forms():
+    """Maps each Traditional character to the Simplified ones it can be written as."""
+    dictionary = Path(str(opencc.__file__)).parent / "dictionary"
+    forms = {}
+    with open(dictionary / "TSCharacters.txt", encoding="utf-8") as lines:
+        for line in lines:
+            traditional, simplified = line.rstrip("\n").split("\t")
+            forms[traditional] = simplified.split(" ")
     return forms
 
 
@@ -129,6 +150,19 @@ def main():
                 descriptions[simplified] = describe(simplified, simplified, taiwan[simplified])
 
     descriptions.update(OVERRIDES)
+
+    simplified_of = simplified_forms()
+    for traditional in sorted(char for char in taiwan if is_han(char)):
+        simplified = to_simplified.convert(traditional)
+        if (
+            simplified == traditional
+            or traditional in simplified_of.get(traditional, [])
+            or traditional in descriptions
+        ):
+            continue
+        descriptions[traditional] = (
+            describe(traditional, simplified, taiwan[traditional]) + TRADITIONAL_NOTE
+        )
     OUTPUT.write_text(
         json.dumps(descriptions, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",

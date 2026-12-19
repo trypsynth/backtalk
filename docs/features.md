@@ -145,7 +145,7 @@ Verbosity > Speak letters phonetically sets how Backtalk says a letter when you 
 
 The same setting is in the on-screen keyboard settings.
 
-In Chinese, the word tells a character apart from others that sound the same, as in "大，大小的大". When your phone is set to Simplified Chinese, the words are in Simplified Chinese too.
+In Chinese, the word tells a character apart from others that sound the same, as in "大，大小的大". When your phone is set to Simplified Chinese, the words are in Simplified Chinese too, and a Traditional character is followed by "繁体字", as in "髮，头发的发，繁体字".
 
 ### Order of item details
 

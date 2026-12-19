@@ -26,7 +26,9 @@ import org.json.JSONObject
 
 /**
  * Picks the table of phonetic_letters.json for Chinese, and adds Backtalk's descriptions of
- * Simplified characters to the zh-CN table, which has only the Latin letters.
+ * Simplified characters to the zh-CN table, which has only the Latin letters. Traditional
+ * characters are described there too, with "，繁体字" after the word, so that 髮 can be told from
+ * 发.
  *
  * A phone set to Simplified Chinese usually gives its language as "zh-Hans-CN", and one set to
  * Traditional Chinese in Taiwan as "zh-Hant-TW". No table has those names, so the lookup fell back
@@ -52,7 +54,7 @@ object ChinesePhoneticLetters {
     }
   }
 
-  /** Adds the descriptions of Simplified characters to [map] if it's the table for [locale]. */
+  /** Adds the descriptions in Simplified Chinese to [map] if it's the table for [locale]. */
   @JvmStatic
   fun addSimplified(resources: Resources, locale: String, map: MutableMap<String, String>) {
     if (locale != SIMPLIFIED) {
