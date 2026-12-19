@@ -23,7 +23,12 @@ import android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
 import android.media.AudioManager
+import android.media.ToneGenerator
+import android.os.Handler
+import android.os.Looper
+import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
 import androidx.annotation.VisibleForTesting
@@ -46,6 +51,7 @@ object SoundModes {
     } catch (e: SecurityException) {
       return askForAccess(context)
     }
+    confirm(context, mode)
     if (mode != AudioManager.RINGER_MODE_SILENT) {
       return context.getString(
         if (mode == AudioManager.RINGER_MODE_VIBRATE) R.string.status_ringer_vibrate
@@ -61,6 +67,47 @@ object SoundModes {
       silent
     }
   }
+
+  /**
+   * Vibrates when the phone goes to vibrate, and beeps at the ringer's volume when it goes to ring,
+   * as Android's own sound mode button does. They play whatever Backtalk's sound and vibration
+   * settings are, since they show what the phone will now do when a call comes (#521).
+   */
+  private fun confirm(context: Context, mode: Int) {
+    when (mode) {
+      AudioManager.RINGER_MODE_VIBRATE -> vibrate(context)
+      AudioManager.RINGER_MODE_NORMAL -> beep()
+    }
+  }
+
+  private fun vibrate(context: Context) {
+    val vibrator = context.getSystemService(Vibrator::class.java)
+    if (vibrator == null || !vibrator.hasVibrator()) {
+      return
+    }
+    @Suppress("DEPRECATION") // The attributes overload is the one that reaches API 26.
+    vibrator.vibrate(VibrationEffect.createWaveform(VIBRATE_PATTERN, -1), VIBRATION_ATTRIBUTES)
+  }
+
+  private fun beep() {
+    val tone =
+      try {
+        ToneGenerator(AudioManager.STREAM_RING, ToneGenerator.MAX_VOLUME)
+      } catch (e: RuntimeException) {
+        // The audio system couldn't make a player. Ring is still said.
+        return
+      }
+    tone.startTone(ToneGenerator.TONE_PROP_BEEP, BEEP_MS)
+    Handler(Looper.getMainLooper()).postDelayed({ tone.release() }, BEEP_MS + 100L)
+  }
+
+  private const val BEEP_MS = 150
+  private val VIBRATE_PATTERN = longArrayOf(0, 40, 100, 40)
+  private val VIBRATION_ATTRIBUTES: AudioAttributes =
+    AudioAttributes.Builder()
+      .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+      .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+      .build()
 
   @VisibleForTesting
   fun nextRingerMode(mode: Int, canVibrate: Boolean): Int =

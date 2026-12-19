@@ -17,17 +17,24 @@
 package com.google.android.accessibility.talkback.actor
 
 import android.app.NotificationManager
+import android.media.AudioManager
 import android.media.AudioManager.RINGER_MODE_NORMAL
 import android.media.AudioManager.RINGER_MODE_SILENT
 import android.media.AudioManager.RINGER_MODE_VIBRATE
+import android.media.ToneGenerator
+import android.os.Vibrator
 import com.google.android.accessibility.talkback.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowToneGenerator
 
 /** The gesture actions for the sound mode and Do Not Disturb. */
 @RunWith(RobolectricTestRunner::class)
@@ -35,6 +42,13 @@ import org.robolectric.annotation.Config
 class SoundModesTest {
   private val context = RuntimeEnvironment.getApplication()
   private val notifications = context.getSystemService(NotificationManager::class.java)
+  private val audio = context.getSystemService(AudioManager::class.java)
+  private val vibrator = context.getSystemService(Vibrator::class.java)
+
+  @Before
+  fun setUp() {
+    shadowOf(vibrator).setHasVibrator(true)
+  }
 
   @Test
   fun soundModesGoFromRingToVibrateToSilentAndBack() {
@@ -46,6 +60,42 @@ class SoundModesTest {
   @Test
   fun aDeviceThatCannotVibrateSkipsVibrate() {
     assertEquals(RINGER_MODE_SILENT, SoundModes.nextRingerMode(RINGER_MODE_NORMAL, false))
+  }
+
+  @Test
+  fun goingToVibrateVibrates() {
+    audio.ringerMode = RINGER_MODE_NORMAL
+
+    SoundModes.changeSoundMode(context)
+
+    assertEquals(RINGER_MODE_VIBRATE, audio.ringerMode)
+    assertTrue(shadowOf(vibrator).isVibrating)
+    assertTrue(ShadowToneGenerator.getPlayedTones().isEmpty())
+  }
+
+  @Test
+  fun goingToRingBeeps() {
+    audio.ringerMode = RINGER_MODE_SILENT
+
+    SoundModes.changeSoundMode(context)
+
+    assertEquals(RINGER_MODE_NORMAL, audio.ringerMode)
+    assertEquals(
+      listOf(ToneGenerator.TONE_PROP_BEEP),
+      ShadowToneGenerator.getPlayedTones().map { it.type() },
+    )
+    assertFalse(shadowOf(vibrator).isVibrating)
+  }
+
+  @Test
+  fun goingToSilentGivesNeither() {
+    audio.ringerMode = RINGER_MODE_VIBRATE
+
+    SoundModes.changeSoundMode(context)
+
+    assertEquals(RINGER_MODE_SILENT, audio.ringerMode)
+    assertFalse(shadowOf(vibrator).isVibrating)
+    assertTrue(ShadowToneGenerator.getPlayedTones().isEmpty())
   }
 
   @Test
