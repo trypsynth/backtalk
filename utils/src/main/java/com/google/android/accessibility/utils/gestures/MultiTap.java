@@ -229,7 +229,13 @@ public class MultiTap extends GestureMatcher {
   protected boolean isValidUpEvent(MotionEvent upEvent) {
     long time = upEvent.getEventTime();
     long timeDelta = time - lastDownTime;
-    if (timeDelta > tapTimeout) {
+    // The last press can be longer than a tap: it only has to be shorter than the hold of a
+    // multi-tap and hold. Ending it at the tap timeout would leave presses between the two that do
+    // nothing.
+    boolean isLastTap = currentTaps + 1 == targetTaps;
+    int pressTimeout =
+        isLastTap ? Math.max(tapTimeout, ViewConfiguration.getLongPressTimeout()) : tapTimeout;
+    if (timeDelta > pressTimeout) {
       debugMotionEvent(TAG, "isValidUpEvent/tapTimeout's over. Gesture:%d", getGestureId());
       return false;
     }

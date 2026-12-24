@@ -23,6 +23,7 @@ When you make a change that users will notice, add a line for it to the top sect
 - Scripts can use swipe and hold gestures, such as Swipe right and hold.
 - With Speak letters phonetically on, Chinese characters are described in Simplified Chinese when your phone is set to Simplified Chinese, as in "大，大小的大". Before, they were described in Traditional Chinese.
 - On a phone set to Simplified Chinese, a Traditional character is described with "繁体字" after the word, as in "髮，头发的发，繁体字", so you can tell it from the Simplified one.
+- With Handle gestures in Backtalk on, a double-tap no longer fails when your finger stays down a little longer on the second tap.
 
 ## 0.2.1
 
