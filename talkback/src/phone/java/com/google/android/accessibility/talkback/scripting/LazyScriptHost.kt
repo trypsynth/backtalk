@@ -206,6 +206,11 @@ class LazyScriptHost(
 
   override fun menuItems(): List<ScriptMenuItem> = manager?.menuItems().orEmpty()
 
+  override fun addsMenuItems(): Boolean =
+    !unavailable &&
+      !store.allOff &&
+      ScriptBindings.addMenuItems(store.all().filter { it.enabled }, store)
+
   override fun readingControls(): List<ScriptReadingControl> =
     manager?.readingControls().orEmpty()
 

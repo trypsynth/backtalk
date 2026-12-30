@@ -381,6 +381,7 @@
     <string name="pref_category_manage_context_menu_key" translatable="false">pref_category_manage_context_menu</string>
     <string name="pref_selector_order_key" translatable="false">pref_selector_order</string>
     <string name="pref_category_manage_selector_menu_key" translatable="false">pref_category_manage_selector_menu</string>
+    <string name="pref_context_menu_order_key" translatable="false">pref_context_menu_order</string>
     <string name="pref_radial_menu_key" translatable="false">pref_radial_menu</string>
     <string name="pref_category_navigation_options_menu_key" translatable="false">pref_category_manage_navigation_options_menu</string>
     <string name="pref_show_context_menu_contextual_actions_category_key" translatable="false">pref_show_context_menu_contextual_actions_category</string>

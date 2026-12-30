@@ -241,6 +241,7 @@ public class TalkbackMenuProcessor {
     setSkipRefocusAndWindowAnnounce(menu, R.id.vibration_feedback, true);
 
     menu.sortItemsByOrder();
+    MenuOrder.apply(service, prefs, menu);
 
     return true;
   }

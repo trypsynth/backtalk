@@ -497,6 +497,12 @@ The Backtalk menu is shorter than TalkBack's. These items are off by default: Ac
 *   Direct click touches the focused item as a finger does. See [Direct click](#direct-click).
 *   Voice profile lists your voice profiles. See [Voice profiles](#voice-profiles).
 
+### Order of menu items
+
+To put the items in the order that you want, go to Backtalk menu > Order of menu items. Use the Move up and Move down actions, or double-tap and hold an item and then drag it. In the circle menu, the first item is at the top, and the others follow clockwise.
+
+The list has the items that are turned on. An item that you turn off keeps its place for when you turn it on again. The commands that scripts add move together, as Script commands. To go back to the default order, select Restore default order at the end of the list.
+
 ### Circle menu
 
 The Backtalk menu can show as a circle in the middle of the screen. Each item is a slice of the circle. Slide your finger to an item, and lift to select it. To close the menu, lift in the middle.

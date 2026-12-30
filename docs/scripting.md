@@ -313,7 +313,7 @@ commands: [
 
 *   `gesture` is a gesture name or a list of them. The names are in [Gestures](#gestures).
 *   `keys` is keys or a list. Keys start with `backtalk`, Backtalk's modifier key, then any of `shift`, `ctrl`, `alt`, and `meta`, then a key: `'backtalk+shift+n'`. A second key can follow a comma: `'backtalk+t, s'`.
-*   `menu: true` adds the command to the Backtalk menu.
+*   `menu: true` adds the command to the Backtalk menu. The user can move the commands of all scripts, as one group, in Backtalk menu > Order of menu items.
 *   `control: true` adds it to the reading controls. Swiping up or down with the control selected runs the command with `direction` set to `'previous'` or `'next'`. It comes after Backtalk's own reading controls, until the user moves it in Reading controls > Order of reading controls.
 *   `voice` is a voice phrase or a list of phrases that trigger the command when spoken.
 

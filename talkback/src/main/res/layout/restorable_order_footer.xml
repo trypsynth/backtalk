@@ -9,9 +9,9 @@
     android:paddingBottom="16dp">
 
   <TextView
+      android:id="@+id/order_footer_text"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:text="@string/reading_control_order_footer"
       android:textAppearance="?android:attr/textAppearanceSmall" />
 
   <Button

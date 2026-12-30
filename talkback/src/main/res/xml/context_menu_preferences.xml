@@ -7,6 +7,13 @@
         android:key="@string/pref_radial_menu_key"
         android:summary="@string/summary_pref_radial_menu"
         android:title="@string/title_pref_radial_menu" />
+    <!-- Order of menu items -->
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.preference.base.MenuOrderFragment"
+        android:key="@string/pref_context_menu_order_key"
+        android:persistent="false"
+        android:summary="@string/summary_pref_context_menu_order"
+        android:title="@string/title_pref_context_menu_order" />
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
         android:key="@string/pref_show_context_menu_contextual_actions_category_key"
         android:title="@string/context_menu_category_contextual_actions">

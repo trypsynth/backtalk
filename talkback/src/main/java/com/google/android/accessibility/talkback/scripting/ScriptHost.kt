@@ -76,6 +76,12 @@ interface ScriptHost {
 
   fun menuItems(): List<ScriptMenuItem>
 
+  /**
+   * Whether any script adds items to the Backtalk menu, also one for an app that isn't in front,
+   * for the settings.
+   */
+  fun addsMenuItems(): Boolean = false
+
   fun readingControls(): List<ScriptReadingControl>
 
   /**
@@ -289,6 +295,8 @@ object Scripts {
   }
 
   @JvmStatic fun menuItems(): List<ScriptMenuItem> = host?.menuItems().orEmpty()
+
+  fun addsMenuItems(): Boolean = host?.addsMenuItems() == true
 
   @JvmStatic
   fun readingControls(): List<ScriptReadingControl> = host?.readingControls().orEmpty()

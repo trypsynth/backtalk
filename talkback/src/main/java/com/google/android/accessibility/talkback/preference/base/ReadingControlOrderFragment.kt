@@ -17,21 +17,18 @@
 package com.google.android.accessibility.talkback.preference.base
 
 import android.os.Bundle
-import android.view.View
-import android.widget.Button
 import androidx.preference.Preference
 import com.google.android.accessibility.talkback.R
-import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils
 import com.google.android.accessibility.talkback.scripting.Scripts
 import com.google.android.accessibility.talkback.selector.ReadingControlOrder
 import com.google.android.accessibility.talkback.selector.SelectorController
 import com.google.android.accessibility.utils.PreferenceSettingsUtils
 import com.google.android.accessibility.utils.SharedPreferencesUtils
-import com.google.android.accessibility.utils.material.A11yAlertDialogWrapper
 
 /** Puts the reading controls that are turned on in order, with those that scripts add. */
-class ReadingControlOrderFragment : ReorderFragment() {
-  override val footerLayout = R.layout.reading_control_order_footer
+class ReadingControlOrderFragment : RestorableOrderFragment() {
+  override val footerText = R.string.reading_control_order_footer
+  override val restoreMessage = R.string.restore_reading_control_order_dialog_message
 
   private var settingTitles = emptyMap<String, String>()
 
@@ -66,27 +63,7 @@ class ReadingControlOrderFragment : ReorderFragment() {
   override fun save(order: List<String>) =
     ReadingControlOrder.save(requireContext(), prefs, order, scriptIds())
 
-  override fun bindFooter(footer: View) {
-    footer.findViewById<Button>(R.id.restore_default_order).setOnClickListener {
-      A11yAlertDialogWrapper.materialDialogBuilder(requireContext(), parentFragmentManager)
-        .setTitle(R.string.restore_default_order_dialog_title)
-        .setMessage(R.string.restore_reading_control_order_dialog_message)
-        .setPositiveButton(R.string.restore_default_order_dialog_button) { dialog, _ ->
-          dialog.dismiss()
-          restoreDefault()
-        }
-        .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.cancel() }
-        .create()
-        .show()
-    }
-  }
-
-  private fun restoreDefault() {
-    val context = context ?: return
-    ReadingControlOrder.restoreDefault(context, prefs)
-    reload()
-    PreferencesActivityUtils.announceText(getString(R.string.default_order_restored), context)
-  }
+  override fun forgetOrder() = ReadingControlOrder.restoreDefault(requireContext(), prefs)
 
   private fun scriptIds(): List<String> = Scripts.allReadingControls().map { it.first }
 }

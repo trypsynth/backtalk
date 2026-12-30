@@ -60,6 +60,16 @@ private constructor(
         }
     }
 
+    /** Whether any of [scripts] adds a command to the Backtalk menu, whether it runs or not. */
+    fun addMenuItems(scripts: List<InstalledScript>, store: ScriptStore): Boolean =
+      scripts.any { script ->
+        script.has(ScriptPermission.INPUT) &&
+          script.manifest.commands.any { command ->
+            CommandBinding.MenuItem in store.bindingsOf(script.id, command) &&
+              store.isBindingOn(script.id, command.id, CommandBinding.MenuItem)
+          }
+      }
+
     fun of(runtimes: List<ScriptRuntime>, store: ScriptStore): ScriptBindings {
       val gestures = HashMap<String, BoundCommand>()
       val keys = HashMap<ScriptInput.Keys, BoundCommand>()

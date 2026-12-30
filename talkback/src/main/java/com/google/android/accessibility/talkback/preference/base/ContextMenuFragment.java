@@ -20,11 +20,13 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
 import com.google.android.accessibility.talkback.R;
 import com.google.android.accessibility.talkback.actor.ImageCaptioner;
 import com.google.android.accessibility.talkback.actor.gemini.GeminiConfiguration;
 import com.google.android.accessibility.talkback.flags.FeatureFlagReader;
 import com.google.android.accessibility.talkback.preference.PreferencesActivityUtils;
+import com.google.android.accessibility.utils.FeatureSupport;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 
 /** Panel holding a set of context menu preferences. */
@@ -96,12 +98,22 @@ public class ContextMenuFragment extends TalkbackBaseFragment {
         };
     prefs.registerOnSharedPreferenceChangeListener(listener);
 
-    // For screen overview menu item.
+    hideUnsupportedItems(this);
+
+    collapseCategories();
+  }
+
+  /** Hides the switches of menu items that this device doesn't support. */
+  static void hideUnsupportedItems(PreferenceFragmentCompat fragment) {
+    Context context = fragment.requireContext();
+    // For screen overview menu item, which doesn't need what describing an image does.
     Preference screenOverviewPreference =
-        findPreference(
+        fragment.findPreference(
             context.getString(R.string.pref_show_context_menu_summarize_view_setting_key));
     if (screenOverviewPreference != null) {
-      boolean visible = ImageCaptioner.supportsImageCaption(context);
+      boolean visible =
+          FeatureSupport.canTakeScreenShotByAccessibilityService()
+              && GeminiConfiguration.screenOverviewEnabled(context);
       screenOverviewPreference.setVisible(visible);
       if (visible && GeminiConfiguration.isScreenQnaActionsEnabled(context)) {
         screenOverviewPreference.setSummary(R.string.summary_screen_overview);
@@ -110,7 +122,7 @@ public class ContextMenuFragment extends TalkbackBaseFragment {
 
     // For describe-image menu item.
     Preference describeImagePreference =
-        findPreference(
+        fragment.findPreference(
             context.getString(R.string.pref_show_context_menu_image_caption_setting_key));
     if (describeImagePreference != null) {
       describeImagePreference.setVisible(ImageCaptioner.supportsImageCaption(context));
@@ -118,14 +130,12 @@ public class ContextMenuFragment extends TalkbackBaseFragment {
 
     // For Keyboard shortcuts menu item.
     Preference keyboardShortcutsPreference =
-        findPreference(
+        fragment.findPreference(
             context.getString(R.string.pref_show_context_menu_show_keyboard_shortcuts_setting_key));
     if (keyboardShortcutsPreference != null) {
       keyboardShortcutsPreference.setVisible(
           FeatureFlagReader.enableShowKeyboardShortcutsDialog(context));
     }
-
-    collapseCategories();
   }
 
   @Override

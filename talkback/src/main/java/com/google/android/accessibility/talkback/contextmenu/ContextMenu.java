@@ -28,6 +28,7 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -360,6 +361,10 @@ public class ContextMenu implements Menu {
   }
 
   /** Sorts menu items by order. */
+  public void sortItems(Comparator<ContextMenuItem> comparator) {
+    Collections.sort(items, comparator);
+  }
+
   public void sortItemsByOrder() {
     Collections.sort(
         items, (item1, item2) -> Integer.valueOf(item1.getOrder()).compareTo(item2.getOrder()));

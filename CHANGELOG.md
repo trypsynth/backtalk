@@ -6,6 +6,7 @@ When you make a change that users will notice, add a line for it to the top sect
 
 ## 0.3.1
 
+- You can change the order of the items in the Backtalk menu, both as a list and as a circle. Go to Backtalk menu > Order of menu items. Restore default order is at the end of the list.
 - With Handle gestures in Backtalk on, a double-tap no longer fails when your finger stays down a little longer on the second tap.
 
 ## 0.3.0
