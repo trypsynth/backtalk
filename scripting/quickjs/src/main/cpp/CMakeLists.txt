@@ -22,7 +22,7 @@ include(FetchContent)
 FetchContent_Declare(
   quickjs
   URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.19.0.tar.gz
-  URL_HASH SHA256=28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd
+  URL_HASH SHA256=99e20b45dc75293abad3a795957de1a5302e16bdbc707c93550aaf20c9891baf
 )
 set(QJS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(quickjs)
