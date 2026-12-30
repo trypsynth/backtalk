@@ -23,6 +23,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
+import com.google.android.accessibility.braille.brailledisplay.BrailleDisplayLog;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -34,6 +35,8 @@ import java.util.Set;
  * only ask to be one; Backtalk uses it once the user allows it in Backtalk, not before.
  */
 public final class ExternalDisplayApps {
+  private static final String TAG = "ExternalDisplayApps";
+
   /** The action of a display app's service. */
   public static final String ACTION_BRAILLE_DISPLAY = "fyi.quin.backtalk.action.BRAILLE_DISPLAY";
 
@@ -110,8 +113,15 @@ public final class ExternalDisplayApps {
   }
 
   static boolean holdsPermission(Context context, String app) {
-    return context.getPackageManager().checkPermission(permissionBrailleDisplay(context), app)
-        == PackageManager.PERMISSION_GRANTED;
+    try {
+      return context.getPackageManager().checkPermission(permissionBrailleDisplay(context), app)
+          == PackageManager.PERMISSION_GRANTED;
+    } catch (RuntimeException e) {
+      // Lenovo's Android throws for an app that isn't installed, such as one that was just
+      // uninstalled, where others say that it doesn't hold the permission.
+      BrailleDisplayLog.w(TAG, "Couldn't check the permission of " + app, e);
+      return false;
+    }
   }
 
   /** The name the user knows the app by, or its package name if it has none. */

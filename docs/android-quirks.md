@@ -199,6 +199,10 @@ The standard lets a display send its keys and receive its cells in separate HID 
 
 A Focus display that's connected over classic Bluetooth can miss an update. During reading, Backtalk sends the current braille again after 3 seconds without an update. It stops after one minute without a command from the display.
 
+### A permission check on an uninstalled app fails
+
+When an app is uninstalled, Backtalk checks whether it was one that can be a braille display. Android says that an app that isn't installed doesn't hold a permission. Lenovo's Android 16, seen on a Tab Plus, throws an exception from `PackageManager.checkPermission` instead. Backtalk takes that as a no.
+
 ### Which way the braille keyboard faces
 
 Gravity can't tell whether a device that's held up faces you or faces away. The braille keyboard remembers how you last held the device, and uses that when you lay it flat. For a tablet, the Tablet held up faces away setting gives the answer. To follow a turn on a table, the keyboard needs the game rotation vector sensor.
