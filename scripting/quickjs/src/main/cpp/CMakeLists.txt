@@ -21,7 +21,7 @@ include(FetchContent)
 # copyright lines changed.
 FetchContent_Declare(
   quickjs
-  URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.18.0.tar.gz
+  URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.19.0.tar.gz
   URL_HASH SHA256=28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd
 )
 set(QJS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
